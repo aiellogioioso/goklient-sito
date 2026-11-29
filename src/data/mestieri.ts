@@ -807,8 +807,8 @@ export const mestieri: Mestiere[] = [
     codice: "C26",
     titolo: "goKlient per centri estetici",
     sottotitolo: "Richiami, abbonamenti, compleanni: ogni cliente torna al momento giusto.",
-    breve: "Il richiamo del trattamento, le sedute rimaste dell'abbonamento, gli auguri di compleanno: goKlient te li ricorda.",
-    completo: "Le clienti abituali tornano se le richiami al momento giusto. Con goKlient ognuna ha la sua scheda: ti ricorda quando è ora del richiamo, quante sedute restano dell'abbonamento, il compleanno con il buono omaggio. Per la sposa prepari la proposta con la prova trucco; per le aziende, i buoni regalo. Il listino dei trattamenti lo mandi con una lettera già pronta.",
+    breve: "Segna la data del prossimo richiamo, degli auguri o dell'abbonamento che finisce: quel giorno la ritrovi fra le scadenze.",
+    completo: "Le clienti abituali tornano se le richiami al momento giusto. Con goKlient ognuna ha la sua scheda, con le note e le scadenze. Dopo una seduta segni la data del prossimo richiamo: quel giorno la ritrovi fra le scadenze, insieme agli auguri di compleanno con il buono omaggio o all'abbonamento che sta finendo. Per la sposa prepari la proposta con la prova trucco; per le aziende, i buoni regalo. Il listino dei trattamenti lo mandi con una lettera già pronta.",
     clienti: ["Cliente abituale", "Cliente occasionale", "Cliente con abbonamento", "Sposa", "Azienda (buoni regalo)"],
     scadenze: [
       { nome: "Richiamo trattamento", esempio: "È ora del richiamo del trattamento" },
@@ -838,8 +838,8 @@ export const mestieri: Mestiere[] = [
     codice: "C27",
     titolo: "goKlient per negozi di abbigliamento e calzature",
     sottotitolo: "Il capo tenuto da parte, la taglia in arrivo, la prevendita dei saldi.",
-    breve: "È arrivata la taglia che mancava: goKlient ti ricorda chi avvisare.",
-    completo: "La clientela affezionata vuole sapere quando arriva la collezione nuova. Con goKlient ogni cliente ha la sua scheda: ti ricorda il capo tenuto da parte, l'orlo pronto in sartoria, la taglia che mancava, la prova dell'abito per la cerimonia. Quando parte la prevendita dei saldi, inviti tutti con una lettera già pronta, ognuno con il suo nome. Per le aziende, il preventivo delle divise.",
+    breve: "Segna chi aspetta la taglia o il capo tenuto da parte: quando arriva il giorno, lo ritrovi fra le scadenze.",
+    completo: "La clientela affezionata vuole sapere quando arriva la collezione nuova. Con goKlient ogni cliente ha la sua scheda, con le note e le scadenze: il capo tenuto da parte, l'orlo pronto in sartoria, la taglia che mancava, la prova dell'abito per la cerimonia. Le segni con la loro data e le ritrovi quando arriva il giorno. Quando parte la prevendita dei saldi, inviti tutti con una lettera già pronta, ognuno con il suo nome. Per le aziende, il preventivo delle divise.",
     clienti: ["Cliente abituale", "Cliente occasionale", "Cliente per cerimonia", "Azienda (divise)"],
     scadenze: [
       { nome: "Avvisare dei nuovi arrivi", esempio: "È arrivata la collezione nuova" },
@@ -869,8 +869,8 @@ export const mestieri: Mestiere[] = [
     codice: "C28",
     titolo: "goKlient per negozi di casa e regalo e liste nozze",
     sottotitolo: "Liste nozze, bomboniere, forniture ai locali: ogni cliente con le sue date.",
-    breve: "La lista nozze da aggiornare, le bomboniere da confermare, il servizio arrivato: goKlient ti ricorda chi avvisare.",
-    completo: "Gli sposi vogliono sapere chi ha già regalato che cosa; ristoranti e bed and breakfast tornano per il ricambio di piatti e bicchieri. Con goKlient ognuno ha la sua scheda: ti ricorda di aggiornare la lista nozze, di concordare la consegna, di confermare le bomboniere, di proporre i regali aziendali di Natale. Per ogni occasione c'è una lettera già pronta.",
+    breve: "La lista nozze da aggiornare, le bomboniere da confermare, il servizio arrivato: segni la data e la ritrovi fra le scadenze.",
+    completo: "Gli sposi vogliono sapere chi ha già regalato che cosa; ristoranti e bed and breakfast tornano per il ricambio di piatti e bicchieri. Con goKlient ognuno ha la sua scheda, con le note e le scadenze: aggiornare la lista nozze, concordare la consegna, confermare le bomboniere, proporre i regali aziendali di Natale. Le segni con la loro data e le ritrovi quando arriva il giorno. Per ogni occasione c'è una lettera già pronta.",
     clienti: ["Privato", "Sposi (lista nozze)", "Ristorante", "Hotel e B&B", "Azienda (regali)"],
     scadenze: [
       { nome: "Lista nozze", esempio: "Aggiornare gli sposi sui regali già scelti" },
