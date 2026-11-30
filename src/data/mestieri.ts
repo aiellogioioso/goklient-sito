@@ -259,7 +259,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per torrefazioni",
     sottotitolo: "Bar, ristoranti, uffici: i chili di caffè e la macinatura giusta.",
     breve: "Quanti chili servono questa settimana? E la macinatura da regolare? Lo segni sulla scheda del bar.",
-    completo: "Il bar finisce il caffè sempre di venerdì. Con goKlient segni di chiamare prima, di far provare la miscela nuova al banco e di passare a regolare la macinatura. Le proposte d'ordine si compongono dal listino, con miscele, monorigine e accessori.",
+    completo: "Il bar finisce il caffè sempre di venerdì. Con goKlient segni quando chiamare prima, far provare la miscela nuova al banco e passare a regolare la macinatura. Le proposte d'ordine si compongono dal listino, con miscele, monorigine e accessori.",
     clienti: ["Bar", "Ristorante", "Ufficio", "Negozio", "Privato"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quanti chili di caffè servono" },
