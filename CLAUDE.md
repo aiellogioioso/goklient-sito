@@ -28,7 +28,8 @@ Rispondi e scrivi in italiano. Chi lavora qui: Giovanni (proprietario del sito) 
 
 ## Regole dei testi
 
-- Mai la parola **"errore"**. La parola **"CRM"** solo nel `title` e nella `description` delle pagine.
+- Mai la parola **"errore"**. Mai la parola **"CRM"** nelle pagine, nemmeno nel `title` e nella `description`.
+  I titoli dei mestieri sono "App per … - goKlient" (decisione di Eugenio del 30/11/2026, PR #15).
 - Tono: frasi brevi, "tu", parole del mestiere e non dell'informatica. Niente "il migliore", niente concorrenti,
   nessun numero di utenti e nessuna recensione inventata.
 - Windows: sempre tramite `config.windowsDisponibile`, `testoWindows`, `rigaRequisiti`. Mai scritto a mano, mai una data.
