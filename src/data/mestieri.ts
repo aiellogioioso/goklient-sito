@@ -813,7 +813,6 @@ export const mestieri: Mestiere[] = [
     scadenze: [
       { nome: "Richiamo trattamento", esempio: "È ora del richiamo del trattamento" },
       { nome: "Fissare l'appuntamento", esempio: "Concordare giorno e ora della prossima seduta" },
-      { nome: "Rinnovo abbonamento", esempio: "Proporre il rinnovo dell'abbonamento" },
       { nome: "Auguri di compleanno", esempio: "Mandare gli auguri con il buono omaggio" },
       { nome: "Telefonare", esempio: "Sentire come si è trovata dopo il trattamento" },
       { nome: "Prova trucco", esempio: "Prova trucco prima del matrimonio" },
