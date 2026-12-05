@@ -289,7 +289,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per produttori di conserve e marmellate",
     sottotitolo: "Gusti che finiscono, produzione di stagione, cesti di Natale.",
     breve: "Segni quando sentire i negozi per i gusti da riordinare; a Natale c'è già la lettera per i cesti aziendali.",
-    completo: "Gastronomie, negozi, ristoranti e privati, ognuno con i suoi gusti preferiti. Con goKlient segui la produzione di stagione: listino, assaggi, consegne dei cartoni. Per le aziende, una lettera pronta per i cesti natalizi.",
+    completo: "Gastronomie, negozi, ristoranti e privati, ognuno con i suoi gusti preferiti. Con goKlient hai sotto mano la produzione di stagione: listino, assaggi, consegne dei cartoni. Per le aziende, una lettera pronta per i cesti natalizi.",
     clienti: ["Gastronomia", "GDO", "Ristorante", "Privato"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quali gusti stanno finendo" },
@@ -349,7 +349,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per pasticcerie",
     sottotitolo: "Bar, catering, hotel: i dolci giusti, al mattino giusto.",
     breve: "Le proposte d'ordine per le feste, il buffet da preventivare, la consegna del mattino: goKlient li mette in fila.",
-    completo: "Con goKlient segui bar, catering, negozi regalo, hotel e privati. Segni quando chiedere cosa serve per il fine settimana, portare i dolci nuovi da provare e preparare per tempo le proposte d'ordine per le feste. I preventivi per i buffet restano sulla scheda del cliente.",
+    completo: "Con goKlient hai in ordine i tuoi clienti: bar, catering, negozi regalo, hotel e privati. Segni quando chiedere cosa serve per il fine settimana, portare i dolci nuovi da provare e preparare per tempo le proposte d'ordine per le feste. I preventivi per i buffet restano sulla scheda del cliente.",
     clienti: ["Bar", "Catering", "Negozio Regalo", "Privato", "Hotel"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere cosa serve per il fine settimana" },
@@ -380,7 +380,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per acetaie e acetifici",
     sottotitolo: "Invecchiamenti, assaggi dalla botte e forniture per la ristorazione.",
     breve: "Gastronomie e ristoranti: segni quando sentirli per il riordino e lo ritrovi fra le scadenze.",
-    completo: "Con goKlient segui gastronomie, ristoranti, grande distribuzione e privati. Mandi il listino degli invecchiamenti, fai assaggiare la botte nuova, fissi la consegna delle casse. Per i ristoranti c'è una lettera pronta con le condizioni di fornitura.",
+    completo: "Con goKlient hai in ordine i tuoi clienti: gastronomie, ristoranti, grande distribuzione e privati. Mandi il listino degli invecchiamenti, fai assaggiare la botte nuova, fissi la consegna delle casse. Per i ristoranti c'è una lettera pronta con le condizioni di fornitura.",
     clienti: ["Gastronomia", "Ristorante", "GDO", "Privato"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quali bottiglie stanno finendo" },
@@ -441,7 +441,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per aziende agricole",
     sottotitolo: "Raccolta, carichi e prezzi di stagione per cooperative, mercati e distribuzione.",
     breve: "Quando comincia la raccolta, lo sanno tutti i tuoi clienti. E il giorno del carico è segnato.",
-    completo: "Con goKlient segui cooperative, grande distribuzione e mercati. Avvisi quando comincia la raccolta, mandi i prezzi di stagione, fissi il giorno del carico. Per negozi e gastronomie c'è una lettera di presentazione pronta, e un invito alla raccolta diretta.",
+    completo: "Con goKlient hai in ordine i tuoi clienti: cooperative, grande distribuzione e mercati. Avvisi quando comincia la raccolta, mandi i prezzi di stagione, fissi il giorno del carico. Per negozi e gastronomie c'è una lettera di presentazione pronta, e un invito alla raccolta diretta.",
     clienti: ["Cooperativa", "GDO", "Mercato"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quanto prodotto serve questa settimana" },
@@ -501,7 +501,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per vivai",
     sottotitolo: "Garden center, comuni, paesaggisti: forniture, consegne in cantiere e controlli.",
     breve: "Le piante messe a dimora hanno attecchito? Segni quando passare a vedere e quel giorno lo ritrovi fra le scadenze.",
-    completo: "Con goKlient segui garden center, comuni, hotel, paesaggisti e privati. Mandi le foto delle piante disponibili, prepari il preventivo per la fornitura del giardino, fissi la consegna in cantiere e torni a controllare. Per i rivenditori c'è una lettera pronta con le condizioni.",
+    completo: "Con goKlient hai in ordine i tuoi clienti: garden center, comuni, hotel, paesaggisti e privati. Mandi le foto delle piante disponibili, prepari il preventivo per la fornitura del giardino, fissi la consegna in cantiere e torni a controllare. Per i rivenditori c'è una lettera pronta con le condizioni.",
     clienti: ["Garden Center", "Comune", "Hotel", "Paesaggista", "Privato"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quali piante servono per la stagione" },
@@ -715,7 +715,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per erboristerie",
     sottotitolo: "Scaffale, prodotti di stagione e offerte, cliente per cliente.",
     breve: "Segni quando controllare lo scaffale o i lotti vicini alla scadenza, e lo ritrovi fra le scadenze.",
-    completo: "Con goKlient segui privati, farmacie ed erboristerie. Segni quando controllare lo scaffale, verificare i lotti vicini alla scadenza e preparare l'offerta per la stagione fredda. C'è anche una lettera pronta per invitare al laboratorio di erbe spontanee.",
+    completo: "Con goKlient hai in ordine i tuoi clienti: privati, farmacie ed erboristerie. Segni quando controllare lo scaffale, verificare i lotti vicini alla scadenza e preparare l'offerta per la stagione fredda. C'è anche una lettera pronta per invitare al laboratorio di erbe spontanee.",
     clienti: ["Privato", "Farmacia", "Erboristeria"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quali tisane stanno finendo" },
