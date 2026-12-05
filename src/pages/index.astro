@@ -132,7 +132,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             ? <a class="btn btn--primary hero__btn" href={config.googlePlayUrl}>Scarica goKlient e provala gratis</a>
             : <a class="btn btn--primary hero__btn" href="/scarica"><Icon name="scarica" /> Scarica goKlient e provala gratis</a>}
           <p class="small hero__cta-note">Subito la demo, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
-          <a class="btn btn--ghost hero__btn2" href="#mestieri">Trova il tuo mestiere fra 25 pronti <Icon name="freccia" /></a>
+          <a class="btn btn--ghost hero__btn2" href="#mestieri">Trova il tuo mestiere fra 28 pronti <Icon name="freccia" /></a>
         </div>
       </div>
 
@@ -141,7 +141,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <ul class="hero__trust">
           <li><Icon name="lucchetto" size={20} /> Dati su server in Italia</li>
           <li><Icon name="senzarete" size={20} /> Funziona anche senza rete</li>
-          <li><Icon name="mestiere" size={20} /> 25 mestieri già pronti</li>
+          <li><Icon name="mestiere" size={20} /> 28 mestieri già pronti</li>
         </ul>
         <p class="small hero__req">{rigaRequisiti}</p>
       </div>
@@ -185,14 +185,14 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   <section id="mestieri" class="section" aria-labelledby="mest-title">
     <div class="container">
       <div class="section-head section-head--center">
-        <span class="eyebrow">25 mestieri, ognuno con le sue parole</span>
-        <h2 id="mest-title">Funziona per ogni lavoro. Per 25 mestieri è già pronta.</h2>
+        <span class="eyebrow">28 mestieri, ognuno con le sue parole</span>
+        <h2 id="mest-title">Funziona per ogni lavoro. Per 28 mestieri è già pronta.</h2>
         <p class="lead">
           Il tuo mestiere non è fra questi? goKlient funziona lo stesso: parti dalle tipologie standard e dai ai
           clienti, alle scadenze e al listino i nomi che usi tu.
         </p>
         <p class="mest-breve">
-          I 25 mestieri sono esempi già pronti: scegli il tuo e goKlient crea i tipi di cliente, le scadenze e le
+          I 28 mestieri sono esempi già pronti: scegli il tuo e goKlient crea i tipi di cliente, le scadenze e le
           categorie del listino che usi davvero. Se non c'è, scegli le tipologie standard.
         </p>
       </div>
@@ -430,7 +430,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </p>
         <p class="demo-tile">
           <span class="icon-dot"><Icon name="demo" /></span>
-          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche fatte nella dimostrazione non restano.</span>
+          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi.</span>
         </p>
         <details class="more">
           <summary>Leggi di più</summary>
@@ -438,13 +438,12 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             <p>
               La prima volta che apri goKlient scegli: provarla subito con i dati d'esempio, senza account, oppure
               creare gratuitamente il tuo account e lavorare con i tuoi clienti. Nella dimostrazione scegli il tuo
-              mestiere (anche due o tre insieme) e trovi clienti, prodotti, eventi, scadenze e tre lettere già scritte
-              per il tuo lavoro. I nomi sono inventati e gli indirizzi finiscono con @demo.it.
+              mestiere (anche due o tre insieme) e trovi clienti, prodotti, eventi, scadenze, tre lettere già scritte
+              per il tuo lavoro e due preventivi d'esempio. I nomi sono inventati e gli indirizzi finiscono con @demo.it.
             </p>
             <p>
               Se configuri la tua casella di posta, puoi mandare a te stesso le lettere e i documenti della
-              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche fatte nella
-              dimostrazione non restano. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
+              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
               da lì parte la prova di {config.prezzi.giorniProva} giorni.
             </p>
           </div>
@@ -452,7 +451,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <div class="card demo-letters">
           <h3>Tre lettere pronte per il tuo mestiere</h3>
           <p>
-            Per ognuno dei 25 mestieri la dimostrazione prepara tre lettere vere, già scritte per quel lavoro: titoli,
+            Per ognuno dei 28 mestieri la dimostrazione prepara tre lettere vere, già scritte per quel lavoro: titoli,
             grassetti e colori, lo stemma del mestiere e una fotografia. Le apri, le modifichi come vuoi e le mandi per
             email a te stesso: vedi esattamente che cosa riceverebbe un tuo cliente.
           </p>
