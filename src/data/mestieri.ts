@@ -868,9 +868,9 @@ export const mestieri: Mestiere[] = [
     famiglia: "negozi",
     codice: "C28",
     titolo: "goKlient per negozi di casa e regalo e liste nozze",
-    sottotitolo: "Sposi, locali, aziende: ognuno con la sua scheda e le sue date.",
-    breve: "Gli sposi della lista nozze, i locali, le aziende: ognuno con la sua scheda e i promemoria che segni tu.",
-    completo: "Ogni cliente ha la sua scheda: gli sposi che hanno fatto da te la lista nozze, il ristorante o il bed and breakfast che torna per il ricambio, l'azienda dei regali di Natale. Ci scrivi le tue note e segni i promemoria con la loro data, per esempio la consegna dei regali o la conferma delle bomboniere, e li ritrovi fra le scadenze quando arriva il giorno. Il listino lo tieni nell'app con i prezzi; ai locali prepari il preventivo in PDF, e per ogni occasione c'è una lettera già pronta.",
+    sottotitolo: "Sposi, ristoranti e B&B, aziende: ognuno con la sua scheda e le sue date.",
+    breve: "Gli sposi della lista nozze, i ristoranti e i B&B, le aziende: ognuno con la sua scheda e i promemoria che segni tu.",
+    completo: "Ogni cliente ha la sua scheda: gli sposi che hanno fatto da te la lista nozze, il ristorante o il bed and breakfast che torna per il ricambio, l'azienda dei regali di Natale. Ci scrivi le tue note e segni i promemoria con la loro data, per esempio la consegna dei regali o la conferma delle bomboniere, e li ritrovi fra le scadenze quando arriva il giorno. Il listino lo tieni nell'app con i prezzi; a ristoranti e B&B prepari il preventivo in PDF, e per ogni occasione c'è una lettera già pronta.",
     clienti: ["Privato", "Sposi (lista nozze)", "Ristorante", "Hotel e B&B", "Azienda (regali)"],
     scadenze: [
       { nome: "Lista nozze", esempio: "Aggiornare gli sposi sui regali già scelti" },
