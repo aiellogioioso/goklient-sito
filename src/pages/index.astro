@@ -12,6 +12,37 @@ import { mestieri } from '../data/mestieri';
 import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
 const title = "goKlient - Clienti, proposte d'ordine e preventivi per chi lavora in proprio";
+// Scheda della societa' e dell'app per Google (piano SEO del 04/12/2026, nota 74 punto 7).
+// Solo dati gia' scritti sul sito: societa' e prezzi da config. Niente valutazioni o recensioni.
+const sitoHome = Astro.site ?? new URL('https://goklient.app');
+const prezzoNum = (t: string) => t.replace(',', '.');
+// La sede si legge da config.societa.sede ("Via ..., 34070 Comune (GO)"): se cambia forma, l'indirizzo non compare.
+const sedeParti = config.societa?.sede.match(/^(.+), (\d{5}) (.+) \(([A-Z]{2})\)$/) ?? null;
+const schedaGoogle = JSON.stringify([
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: config.societa?.ragioneSociale ?? 'goKlient',
+    url: new URL('/', sitoHome).href,
+    logo: new URL('/apple-touch-icon.png', sitoHome).href,
+    email: config.emailInfo,
+    ...(config.societa ? { vatID: `IT${config.societa.partitaIva}` } : {}),
+    ...(sedeParti ? { address: { '@type': 'PostalAddress', streetAddress: sedeParti[1], postalCode: sedeParti[2], addressLocality: sedeParti[3], addressRegion: sedeParti[4], addressCountry: 'IT' } } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'goKlient',
+    operatingSystem: 'Android',
+    applicationCategory: 'BusinessApplication',
+    inLanguage: 'it-IT',
+    url: new URL('/', sitoHome).href,
+    offers: [
+      { '@type': 'Offer', name: 'Abbonamento mensile', price: prezzoNum(config.prezzi.mensile.ivato), priceCurrency: 'EUR' },
+      { '@type': 'Offer', name: 'Abbonamento annuale', price: prezzoNum(config.prezzi.annuale.ivato), priceCurrency: 'EUR' },
+    ],
+  },
+]).replace(/</g, '\\u003c');
 const description =
   "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine, preventivi in PDF ed email. Prova gratis 30 giorni.";
 
@@ -117,6 +148,7 @@ function pezzi(f: Faq): Pezzo[] {
 const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(f));
 ---
 <Base title={title} description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={schedaGoogle} />
   <!-- 1.1 Apertura (nuova prima schermata del 13/11/2026) -->
   <section class="section section--brand hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
