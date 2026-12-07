@@ -165,7 +165,7 @@ export const mestieri: Mestiere[] = [
     giornata: "Il pomeriggio si decide il pescato di domani. In Home vedi quali ristoranti e pescherie sentire, e mentre parlate componi la proposta d'ordine dal listino. L'orario della consegna del mattino lo segni sulla scheda del cliente. Per le feste mandi a tutti la lettera pronta per le prenotazioni, ognuno con il suo nome.",
     domande: [
       { domanda: "Posso cambiare i prezzi del listino quando cambia il pescato?", risposta: "Sì. Il listino è tuo: aggiungi, togli e cambi i prezzi quando vuoi, anche dal telefono. Ai clienti scrivi con la lettera pronta \"Listino del pescato\", che completi con le novità del giorno." },
-      { domanda: "Funziona al mercato, dove il telefono prende poco?", risposta: "Sì. Le schede dei clienti, il listino e le proposte d'ordine già fatte sono sul telefono: le consulti anche senza rete. Le email le mandi quando torna il collegamento." },
+      { domanda: "Funziona al mercato, dove il telefono prende poco?", risposta: "Sì. Le schede dei clienti e il listino sono sul telefono, e anche senza rete prepari le proposte d'ordine. Il preventivo in PDF e le email li fai quando torna il collegamento: il numero del preventivo lo dà il cloud." },
       { domanda: "goKlient manda i messaggi WhatsApp ai ristoranti?", risposta: "No. goKlient ti mostra chi è ora di chiamare o di scrivere, e manda le email dalla tua casella con le lettere pronte. Le telefonate e i messaggi li fai tu." },
     ],
     clienti: ["Ristorante", "Pescheria", "GDO"],
@@ -346,7 +346,7 @@ export const mestieri: Mestiere[] = [
     domande: [
       { domanda: "Posso proporre i cesti di Natale alle aziende?", risposta: "Sì: c'è la lettera già pronta \"Cesti natalizi per aziende\". Scegli le aziende e la mandi a tutte, ognuna con il suo nome. L'offerta per il cesto la prepari dal listino, in PDF." },
       { domanda: "Vendo anche al mercato: posso tenere i clienti privati?", risposta: "Sì. Il privato che ti lascia il contatto ha la sua scheda. Per scrivergli ti serve il suo consenso: lo firma a dito sul telefono, dopo aver letto l'informativa." },
-      { domanda: "Funziona anche in fiera, senza rete?", risposta: "Sì. Le schede dei clienti, il listino e le proposte d'ordine già fatte sono sul telefono: le consulti anche senza rete. Le email le mandi quando torna il collegamento." },
+      { domanda: "Funziona anche in fiera, senza rete?", risposta: "Sì. Le schede dei clienti e il listino sono sul telefono, e anche senza rete prepari le proposte d'ordine. Il preventivo in PDF e le email li fai quando torna il collegamento: il numero del preventivo lo dà il cloud." },
     ],
     clienti: ["Gastronomia", "GDO", "Ristorante", "Privato"],
     scadenze: [
@@ -487,9 +487,9 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Il giro dei clienti, i campioni delle novità, le proposte d'ordine prese in visita.",
     breve: "Segni quando ripassare da ogni cliente: goKlient te lo mostra, cliente per cliente.",
     completo: "Ristoranti, gastronomie, enoteche, bar: il tuo lavoro è il giro. Segni quando ripassare, quando portare i campioni delle novità e quando mandare il listino aggiornato, e lo ritrovi fra le scadenze. Prepari la proposta d'ordine in visita sul telefono, anche dove non c'è rete, e la ritrovi la sera sul tablet.",
-    giornata: "La mattina apri goKlient e vedi da chi ripassare oggi. In visita prepari la proposta d'ordine sul telefono, scegliendo dal listino. Se il cliente vuole pensarci, prepari la bozza del preventivo; quando torna il collegamento la trasformi in PDF e gliela mandi. La sera ritrovi tutto sul tablet, e segni quando portare i campioni delle novità.",
+    giornata: "La mattina apri goKlient e vedi da chi ripassare oggi. In visita prepari la proposta d'ordine sul telefono, scegliendo dal listino, anche nel magazzino dove non c'è rete. Se il cliente vuole pensarci, prepari la bozza del preventivo; quando torna il collegamento la trasformi in PDF e gliela mandi. La sera ritrovi tutto sul tablet, e segni quando portare i campioni delle novità.",
     domande: [
-      { domanda: "Funziona in visita, dove non c'è rete?", risposta: "Sì. Le schede dei clienti, il listino e le proposte d'ordine già fatte sono sul telefono: le consulti anche senza rete. Il preventivo resta in bozza: il PDF numerato e l'email li fai quando torna il collegamento." },
+      { domanda: "Funziona in visita, dove non c'è rete?", risposta: "Sì. Le schede dei clienti e il listino sono sul telefono, e anche senza rete prepari le proposte d'ordine. Il preventivo in PDF e le email li fai quando torna il collegamento: il numero del preventivo lo dà il cloud." },
       { domanda: "Ho i clienti in un file Excel: li posso caricare?", risposta: "Sì. Li importi da un file Excel o CSV, dalla rubrica del telefono o da un file di testo esportato da un altro programma." },
       { domanda: "Posso avvisare tutti i ristoranti delle novità di stagione?", risposta: "Sì: c'è la lettera già pronta \"Le novità di stagione\". Scegli i clienti per tipo, per esempio tutti i ristoranti, e la mandi a tutti, ognuno con il suo nome." },
     ],
