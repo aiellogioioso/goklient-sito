@@ -649,7 +649,7 @@ export const mestieri: Mestiere[] = [
     domande: [
       { domanda: "Posso ricordarmi le revisioni e i tagliandi di ogni cliente?", risposta: "Sì. Sulla scheda del cliente segni \"Revisione\", \"Tagliando\" o \"Cambio gomme\" con la loro data e il preavviso che vuoi, da 1 a 30 giorni. Li ritrovi in Home e nello Scadenziario, con il nome e il telefono del cliente: goKlient te li mostra da solo quando si avvicinano, senza che tu debba cercarli." },
       { domanda: "goKlient manda gli SMS o i messaggi WhatsApp ai clienti?", risposta: "No. goKlient ti mostra chi è ora di chiamare o di scrivere, e manda le email dalla tua casella con le lettere pronte. Le telefonate e i messaggi li fai tu. Gli invii di SMS e WhatsApp a tanti clienti insieme passano da servizi a pagamento, e costano a ogni messaggio." },
-      { domanda: "Posso mandare il promemoria della revisione a tanti clienti insieme?", risposta: "Sì. Con la lettera già pronta \"Promemoria revisione e tagliando\" scegli i clienti e la mandi a tutti: ognuno la riceve con il suo nome." },
+      { domanda: "Posso mandare il promemoria della revisione a tanti clienti insieme?", risposta: "Sì. Con la lettera già pronta \"Promemoria revisione e tagliando\" scegli i clienti e la mandi a tutti: ognuno la riceve con il suo nome. Se i clienti sono raggruppati per tipo, per esempio le aziende con un parco auto, li scegli tutti con pochi tocchi." },
     ],
     clienti: ["Privato", "Azienda con parco auto", "Flotta a noleggio", "Concessionaria", "Officina partner"],
     scadenze: [
