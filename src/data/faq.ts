@@ -46,6 +46,8 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
         [{ testo: 'il mestiere più vicino', href: '/mestieri' }]),
       faq('6b', `Che cosa trovo nella dimostrazione del mio mestiere?`,
         `Clienti, prodotti, eventi e scadenze d'esempio e, per ognuno dei 25 mestieri, tre lettere già scritte per quel lavoro, con titoli, grassetti e colori, lo stemma del mestiere e una fotografia. Le apri, le modifichi e, se configuri la tua casella di posta, le mandi a te stesso per email: vedi esattamente come arriverebbero a un tuo cliente.`),
+      faq('6e', `Dove scrivo le cose da ricordare di un cliente?`,
+        `Nella sua pagina di appunti, fino a 20.000 caratteri, divisa in capitoli. Il campo breve "Etichetta" resta per raggruppare i clienti. Per un file che tieni su Google Drive, OneDrive o Dropbox incolli nella nota il link di condivisione e lo riapri con un tocco. goKlient tiene solo il link: il file resta dov'è, e per aprirlo serve la rete.`),
     ],
   },
   {
