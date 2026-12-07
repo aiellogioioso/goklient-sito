@@ -46,6 +46,10 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
         [{ testo: 'il mestiere più vicino', href: '/mestieri' }]),
       faq('6b', `Che cosa trovo nella dimostrazione del mio mestiere?`,
         `Clienti, prodotti, eventi e scadenze d'esempio e, per ognuno dei 25 mestieri, tre lettere già scritte per quel lavoro, con titoli, grassetti e colori, lo stemma del mestiere e una fotografia. Le apri, le modifichi e, se configuri la tua casella di posta, le mandi a te stesso per email: vedi esattamente come arriverebbero a un tuo cliente.`),
+      faq('6c', `goKlient mi avvisa delle scadenze anche con l'app chiusa?`,
+        `Sì, sul telefono Android, se lo attivi da Scadenziario, Parametri, "Avviso del mattino sul telefono". Il giorno della scadenza, se lo attivi, goKlient ti manda di mattina una notifica sul telefono Android con i clienti da sentire, anche se l'app è chiusa. Nei giorni prima le scadenze vicine le trovi in Home e nello Scadenziario. Su alcuni telefoni, per esempio Honor e Huawei, serve un passo in più nelle impostazioni: goKlient te lo spiega quando attivi l'avviso.`),
+      faq('6d', `Posso far ripetere una scadenza ogni anno?`,
+        `Per una scadenza che torna ogni anno, con un tocco la copi nel calendario del telefono e lì scegli la ripetizione. Se poi cambi la data in goKlient, nel calendario la correggi a mano.`),
     ],
   },
   {
