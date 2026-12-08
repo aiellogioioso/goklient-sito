@@ -140,7 +140,7 @@ Che cosa fare:
       faq('30', `goKlient fa anche le fatture?`,
         `No. goKlient fa proposte d'ordine e preventivi, ma non emette fatture e non incassa i pagamenti dei tuoi clienti. Per le fatture continui a usare il programma che usi oggi. Il preventivo accettato non diventa ancora un ordine da solo: la proposta d'ordine resta nell'evento da cui sei partito, e il passaggio automatico è allo studio.`),
       faq('31', `Il logo della mia azienda compare nel preventivo?`,
-        `Sì, se lo hai inserito in Altro, Parametri della App, Logo. Il logo resta sull'apparecchio dove lo hai inserito: se usi goKlient anche su un tablet, inseriscilo anche lì. Senza logo il preventivo esce senza immagine.`),
+        `Sì, se lo hai inserito in Altro, Parametri della App, Logo. Lo inserisci una volta sola: dopo la sincronizzazione lo ritrovi su tutti i tuoi apparecchi. Senza logo il preventivo esce senza immagine.`),
     ],
   },
   {
