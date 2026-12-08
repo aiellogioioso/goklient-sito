@@ -63,7 +63,7 @@ const cinque = [
     titolo: 'I tuoi clienti in una lista sola',
     breve: 'Cerca per nome, azienda, città o note. Un pallino colorato ti dice chi richiamare prima.',
     completo:
-      'Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto a ogni cliente un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana.',
+      'Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto a ogni cliente un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana. Ogni cliente ha la sua pagina di appunti, fino a 20.000 caratteri, divisa in capitoli: le misure, il sopralluogo, gli accordi. Ci scrivi tutto quello che il tuo mestiere deve ricordare. Se tieni disegni, progetti o foto su Google Drive, OneDrive o Dropbox, nella nota incolli il link al file e lo riapri con un tocco.',
     img: {
       src: '/img/schermate/p6-contatti-badge.webp',
       h: 771,
@@ -209,6 +209,22 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           />
           <figcaption>Le scadenze, prima che scadano</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- Novita': pagina di appunti e link ai file (nota 89, da unire con la versione che la contiene) -->
+  <section class="section section--alt" aria-labelledby="appunti-title">
+    <div class="container container--narrow">
+      <div class="section-head section-head--center">
+        <span class="badge"><Icon name="testo" size={18} /> Novità</span>
+        <h2 id="appunti-title">Tutto quello che riguarda un cliente, in un posto solo</h2>
+        <p class="lead">
+          Ogni cliente ha la sua pagina di appunti, fino a 20.000 caratteri, divisa in capitoli: le misure, il
+          sopralluogo, gli accordi. E ci colleghi disegni, progetti, foto e documenti, anche molto grandi: li tieni
+          su Google Drive, OneDrive o Dropbox, incolli il link nella nota e li riapri con un tocco.
+        </p>
+        <p class="small">La nota, con i suoi link, la ritrovi su tutti i tuoi apparecchi. I file restano dove sono: si aprono dove hai accesso al tuo Drive, OneDrive o Dropbox, e serve la rete.</p>
       </div>
     </div>
   </section>

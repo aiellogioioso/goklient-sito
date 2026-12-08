@@ -50,6 +50,8 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
         `Sì, sul telefono Android, se lo attivi da Scadenziario, Parametri, "Avviso del mattino sul telefono". Il giorno della scadenza, se lo attivi, goKlient ti manda di mattina una notifica sul telefono Android con i clienti da sentire, anche se l'app è chiusa. Nei giorni prima le scadenze vicine le trovi in Home e nello Scadenziario. Su alcuni telefoni, per esempio Honor e Huawei, serve un passo in più nelle impostazioni: goKlient te lo spiega quando attivi l'avviso.`),
       faq('6d', `Posso far ripetere una scadenza ogni anno?`,
         `Per una scadenza che torna ogni anno, con un tocco la copi nel calendario del telefono e lì scegli la ripetizione. Se poi cambi la data in goKlient, nel calendario la correggi a mano.`),
+      faq('6e', `Dove scrivo le cose da ricordare di un cliente?`,
+        `Nella sua pagina di appunti, fino a 20.000 caratteri, divisa in capitoli. Il campo breve "Etichetta" resta per raggruppare i clienti. Per un file che tieni su Google Drive, OneDrive o Dropbox incolli nella nota il link di condivisione e lo riapri con un tocco. goKlient tiene solo il link: il file resta dov'è. La nota, con i suoi link, la ritrovi su tutti i tuoi apparecchi; il file si apre su quelli che hanno accesso al tuo Drive, OneDrive o Dropbox, e serve la rete.`),
     ],
   },
   {
