@@ -70,8 +70,8 @@ export const config = {
 } as const;
 
 export const testoWindows = config.windowsDisponibile
-  ? 'Disponibile anche per computer Windows.'
-  : 'Arriverà presto anche la versione per Windows.';
+  ? 'Disponibile anche per computer Windows, con lo stesso abbonamento.'
+  : 'Arriverà presto anche la versione per Windows, compresa nello stesso abbonamento.';
 
 export const rigaRequisiti = `Telefono e tablet Android 11 o successivo. ${testoWindows}`;
 

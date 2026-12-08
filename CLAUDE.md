@@ -28,7 +28,8 @@ Rispondi e scrivi in italiano. Chi lavora qui: Giovanni (proprietario del sito) 
 
 ## Regole dei testi
 
-- Mai la parola **"errore"**. La parola **"CRM"** solo nel `title` e nella `description` delle pagine.
+- Mai la parola **"errore"**. Mai la parola **"CRM"** nelle pagine, nemmeno nel `title` e nella `description`.
+  I titoli dei mestieri sono "App per … - goKlient" (decisione di Eugenio del 30/11/2026, PR #15).
 - Tono: frasi brevi, "tu", parole del mestiere e non dell'informatica. Niente "il migliore", niente concorrenti,
   nessun numero di utenti e nessuna recensione inventata.
 - Windows: sempre tramite `config.windowsDisponibile`, `testoWindows`, `rigaRequisiti`. Mai scritto a mano, mai una data.
@@ -43,7 +44,7 @@ Rispondi e scrivi in italiano. Chi lavora qui: Giovanni (proprietario del sito) 
 - Fino a **4 apparecchi** (non 10). Account goKlient **obbligatorio e gratuito**; la dimostrazione si prova subito,
   senza account; con l'account parte la prova di 30 giorni, senza carta.
 - "**Proposta d'ordine**" quando si descrive la funzione (prima la proposta d'ordine, poi il preventivo). "Ordini"
-  resta solo per gli ordini veri dei clienti e per i tipi d'esempio dell'app ("Ordine in cantina").
+  resta solo per gli ordini veri dei clienti. I tipi d'esempio dell'app si chiamano "Proposta ..." ("Proposta in cantina").
 - Il cloud è compreso nell'abbonamento. Su Google Play non si vende.
 - Pagine legali e banner dei cookie: li prepara lo studio legale. Non costruire un banner, lasciargli il posto.
 

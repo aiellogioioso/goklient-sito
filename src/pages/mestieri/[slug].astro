@@ -46,6 +46,17 @@ const imgH = 1395;
 const alt = `Una delle tre lettere che la demo prepara per ${m.nome}: intestazione con lo stemma del mestiere, testo con titoli e colori e una fotografia. Azienda e recapiti sono di fantasia.`;
 
 const vicini = m.vicini.map(perKey);
+// Percorso Home > Mestieri > questo mestiere, per i risultati di Google (piano SEO del 04/12/2026, nota 74 punto 7).
+const sito = Astro.site ?? new URL('https://goklient.app');
+const percorso = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', sito).href },
+    { '@type': 'ListItem', position: 2, name: 'Mestieri', item: new URL('/mestieri', sito).href },
+    { '@type': 'ListItem', position: 3, name: m.nome, item: new URL(`/mestieri/${m.slug}`, sito).href },
+  ],
+}).replace(/</g, '\\u003c');
 
 // Testimonianze (sez. 11): solo quelle del mestiere di questa pagina.
 const norm = (t: string) => t.trim().toLowerCase();
@@ -54,6 +65,7 @@ const testimonianze = config.testimonianze.filter((t) =>
 );
 ---
 <Base title={m.seoTitle} description={m.seoDescription}>
+  <script is:inline slot="head" type="application/ld+json" set:html={percorso} />
   {faqMestiere && <script is:inline slot="head" type="application/ld+json" set:html={faqMestiere} />}
   <!-- a. Apertura -->
   <section class="section section--brand s-hero">
@@ -71,10 +83,10 @@ const testimonianze = config.testimonianze.filter((t) =>
           <DownloadButtons />
         </div>
         <figure class="scena">
-          <div class="scena__foglio">
+          <a class="scena__foglio" href={m.immagine}>
             <img src={m.immagine} alt={alt} width={imgW} height={imgH} loading="eager" decoding="async" />
-          </div>
-          <figcaption class="small">Una delle tre lettere pronte nella demo per {m.tessera}: la mandi a te stesso per email e vedi come arriva a un cliente.</figcaption>
+          </a>
+          <figcaption class="small">Una delle tre lettere pronte nella demo per {m.tessera}: la mandi a te stesso per email e vedi come arriva a un cliente. <a href={m.immagine}>Apri la lettera a grandezza piena</a>.</figcaption>
         </figure>
       </div>
     </div>
@@ -101,7 +113,7 @@ const testimonianze = config.testimonianze.filter((t) =>
     <div class="container">
       <div class="section-head">
         <h2 id="scadenze-titolo">I promemoria del tuo mestiere</h2>
-        <p class="lead">Già pronti: li scegli tu quando segni un evento, con la sua data, e li ritrovi fra le scadenze.</p>
+        <p class="lead">Già pronti: li scegli tu quando segni un evento, con la sua data, e li ritrovi fra le scadenze. Sul telefono Android, se lo attivi, il giorno della scadenza goKlient ti avvisa di mattina, anche con l'app chiusa. E con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria, e te li ricorda il telefono.</p>
       </div>
       <ul class="grid grid-3 scadenze">
         {m.scadenze.map((s) => {
@@ -206,7 +218,7 @@ const testimonianze = config.testimonianze.filter((t) =>
           clienti, prodotti, scadenze e le tre lettere d'esempio, da mandare a te stesso per email. Puoi combinarlo
           con altri due mestieri.
         </p>
-        <p class="small">Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche fatte nella dimostrazione non restano.</p>
+        <p class="small">Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi.</p>
         <div class="btn-row s-demo-btn">
           <a class="btn btn--primary" href="/scarica"><Icon name="demo" /> Prova la demo per {m.tessera}</a>
         </div>
@@ -228,7 +240,7 @@ const testimonianze = config.testimonianze.filter((t) =>
     <div class="container">
       <div class="vicini__head">
         <h2 id="vicini-titolo">Altri mestieri vicini</h2>
-        <a class="vicini__tutti" href="/mestieri">Tutti i 25 mestieri <Icon name="freccia" size={20} /></a>
+        <a class="vicini__tutti" href="/mestieri">Tutti i 28 mestieri <Icon name="freccia" size={20} /></a>
       </div>
       <ul class="tessere">
         {vicini.map((v) => (
@@ -253,9 +265,10 @@ const testimonianze = config.testimonianze.filter((t) =>
   /* La lettera della demo, come un foglio appoggiato */
   .scena { margin: 0 auto; max-width: 440px; width: 100%; }
   .scena__foglio {
-    background: #fff; border-radius: 6px; box-shadow: var(--shadow-lg); overflow: hidden;
-    transform: rotate(1.2deg);
+    display: block; background: #fff; border-radius: 6px; box-shadow: var(--shadow-lg); overflow: hidden;
+    transform: rotate(1.2deg); cursor: zoom-in;
   }
+  .scena__foglio:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
   .scena__foglio img { display: block; width: 100%; height: auto; }
   .scena figcaption { margin: 16px 4px 0; text-align: center; color: var(--ink-2); }
   @media (max-width: 899px) { .scena { max-width: min(380px, 86vw); } .scena__foglio { transform: none; } }

@@ -11,9 +11,40 @@ import { config, testoWindows, rigaRequisiti } from '../config';
 import { mestieri } from '../data/mestieri';
 import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
-const title = "goKlient - Clienti, proposte d'ordine e preventivi per chi lavora in proprio";
+const title = "goKlient - Clienti, proposte d'ordine e preventivi";
+// Scheda della societa' e dell'app per Google (piano SEO del 04/12/2026, nota 74 punto 7).
+// Solo dati gia' scritti sul sito: societa' e prezzi da config. Niente valutazioni o recensioni.
+const sitoHome = Astro.site ?? new URL('https://goklient.app');
+const prezzoNum = (t: string) => t.replace(',', '.');
+// La sede si legge da config.societa.sede ("Via ..., 34070 Comune (GO)"): se cambia forma, l'indirizzo non compare.
+const sedeParti = config.societa?.sede.match(/^(.+), (\d{5}) (.+) \(([A-Z]{2})\)$/) ?? null;
+const schedaGoogle = JSON.stringify([
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: config.societa?.ragioneSociale ?? 'goKlient',
+    url: new URL('/', sitoHome).href,
+    logo: new URL('/apple-touch-icon.png', sitoHome).href,
+    email: config.emailInfo,
+    ...(config.societa ? { vatID: `IT${config.societa.partitaIva}` } : {}),
+    ...(sedeParti ? { address: { '@type': 'PostalAddress', streetAddress: sedeParti[1], postalCode: sedeParti[2], addressLocality: sedeParti[3], addressRegion: sedeParti[4], addressCountry: 'IT' } } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'goKlient',
+    operatingSystem: 'Android',
+    applicationCategory: 'BusinessApplication',
+    inLanguage: 'it-IT',
+    url: new URL('/', sitoHome).href,
+    offers: [
+      { '@type': 'Offer', name: 'Abbonamento mensile', price: prezzoNum(config.prezzi.mensile.ivato), priceCurrency: 'EUR' },
+      { '@type': 'Offer', name: 'Abbonamento annuale', price: prezzoNum(config.prezzi.annuale.ivato), priceCurrency: 'EUR' },
+    ],
+  },
+]).replace(/</g, '\\u003c');
 const description =
-  "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine, preventivi in PDF ed email. Prova gratis 30 giorni.";
+  "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
 
 const w = config.windowsDisponibile;
 const apparecchi = w ? 'telefono, tablet e computer' : 'telefono e tablet';
@@ -42,9 +73,9 @@ const cinque = [
   {
     icon: 'scadenze',
     titolo: 'Le scadenze, prima che scadano',
-    breve: 'Metti una data al richiamo o alla consegna: la Home ti avvisa per tempo.',
+    breve: 'Metti una data al richiamo o alla consegna: la Home ti avvisa per tempo, e con un tocco la copi nel calendario del telefono.',
     completo:
-      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando.",
+      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se lo attivi, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
     img: null,
   },
   {
@@ -90,7 +121,7 @@ const cinque = [
 // ATTENZIONE (brief, riga 456): sul cloud si dice solo cio' che sta nell'ultimo punto, niente "cifrati con la tua chiave".
 const puntiDati = [
   'Il tuo archivio vive sul tuo apparecchio. Se attivi il cloud, è separato da quello di ogni altro utente: nessuno vede i tuoi clienti.',
-  'La copia di sicurezza su file è cifrata: si apre solo con goKlient, anche se perdi la chiavetta.',
+  'La copia di sicurezza su file è cifrata: non si legge aprendola con un altro programma, ma va custodita come un documento con i dati dei tuoi clienti.',
   'La password della tua casella di posta non viaggia mai nel cloud.',
   'Chi non vuole più ricevere email viene escluso da solo dagli invii di gruppo.',
   'Prima di cancellare un archivio, goKlient fa da sola una copia di sicurezza.',
@@ -117,6 +148,7 @@ function pezzi(f: Faq): Pezzo[] {
 const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(f));
 ---
 <Base title={title} description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={schedaGoogle} />
   <!-- 1.1 Apertura (nuova prima schermata del 13/11/2026) -->
   <section class="section section--brand hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
@@ -132,7 +164,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             ? <a class="btn btn--primary hero__btn" href={config.googlePlayUrl}>Scarica goKlient e provala gratis</a>
             : <a class="btn btn--primary hero__btn" href="/scarica"><Icon name="scarica" /> Scarica goKlient e provala gratis</a>}
           <p class="small hero__cta-note">Subito la demo, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
-          <a class="btn btn--ghost hero__btn2" href="#mestieri">Trova il tuo mestiere fra 25 pronti <Icon name="freccia" /></a>
+          <a class="btn btn--ghost hero__btn2" href="#mestieri">Trova il tuo mestiere fra 28 pronti <Icon name="freccia" /></a>
         </div>
       </div>
 
@@ -141,7 +173,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <ul class="hero__trust">
           <li><Icon name="lucchetto" size={20} /> Dati su server in Italia</li>
           <li><Icon name="senzarete" size={20} /> Funziona anche senza rete</li>
-          <li><Icon name="mestiere" size={20} /> 25 mestieri già pronti</li>
+          <li><Icon name="mestiere" size={20} /> 28 mestieri già pronti</li>
         </ul>
         <p class="small hero__req">{rigaRequisiti}</p>
       </div>
@@ -201,14 +233,14 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   <section id="mestieri" class="section" aria-labelledby="mest-title">
     <div class="container">
       <div class="section-head section-head--center">
-        <span class="eyebrow">25 mestieri, ognuno con le sue parole</span>
-        <h2 id="mest-title">Funziona per ogni lavoro. Per 25 mestieri è già pronta.</h2>
+        <span class="eyebrow">28 mestieri, ognuno con le sue parole</span>
+        <h2 id="mest-title">Funziona per ogni lavoro. Per 28 mestieri è già pronta.</h2>
         <p class="lead">
           Il tuo mestiere non è fra questi? goKlient funziona lo stesso: parti dalle tipologie standard e dai ai
           clienti, alle scadenze e al listino i nomi che usi tu.
         </p>
         <p class="mest-breve">
-          I 25 mestieri sono esempi già pronti: scegli il tuo e goKlient crea i tipi di cliente, le scadenze e le
+          I 28 mestieri sono esempi già pronti: scegli il tuo e goKlient crea i tipi di cliente, le scadenze e le
           categorie del listino che usi davvero. Se non c'è, scegli le tipologie standard.
         </p>
       </div>
@@ -415,7 +447,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <p class="lead">Sul tuo apparecchio, nel tuo archivio, con le copie di sicurezza.</p>
           <p>
             L'archivio sta sul tuo apparecchio. Il cloud è una scelta e il tuo archivio è separato da quello di chiunque
-            altro. La copia di sicurezza su file è protetta e si apre solo con goKlient.
+            altro. La copia di sicurezza su file è cifrata: custodiscila come un documento con i dati dei tuoi clienti.
           </p>
           <p class="dati__link">
             <a href="/privacy">Leggi come trattiamo i dati <Icon name="freccia" size={20} /></a>
@@ -446,7 +478,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </p>
         <p class="demo-tile">
           <span class="icon-dot"><Icon name="demo" /></span>
-          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche fatte nella dimostrazione non restano.</span>
+          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi.</span>
         </p>
         <details class="more">
           <summary>Leggi di più</summary>
@@ -454,13 +486,12 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             <p>
               La prima volta che apri goKlient scegli: provarla subito con i dati d'esempio, senza account, oppure
               creare gratuitamente il tuo account e lavorare con i tuoi clienti. Nella dimostrazione scegli il tuo
-              mestiere (anche due o tre insieme) e trovi clienti, prodotti, eventi, scadenze e tre lettere già scritte
-              per il tuo lavoro. I nomi sono inventati e gli indirizzi finiscono con @demo.it.
+              mestiere (anche due o tre insieme) e trovi clienti, prodotti, eventi, scadenze, tre lettere già scritte
+              per il tuo lavoro e due preventivi d'esempio. I nomi sono inventati e gli indirizzi finiscono con @demo.it.
             </p>
             <p>
               Se configuri la tua casella di posta, puoi mandare a te stesso le lettere e i documenti della
-              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche fatte nella
-              dimostrazione non restano. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
+              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
               da lì parte la prova di {config.prezzi.giorniProva} giorni.
             </p>
           </div>
@@ -468,7 +499,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <div class="card demo-letters">
           <h3>Tre lettere pronte per il tuo mestiere</h3>
           <p>
-            Per ognuno dei 25 mestieri la dimostrazione prepara tre lettere vere, già scritte per quel lavoro: titoli,
+            Per ognuno dei 28 mestieri la dimostrazione prepara tre lettere vere, già scritte per quel lavoro: titoli,
             grassetti e colori, lo stemma del mestiere e una fotografia. Le apri, le modifichi come vuoi e le mandi per
             email a te stesso: vedi esattamente che cosa riceverebbe un tuo cliente.
           </p>
