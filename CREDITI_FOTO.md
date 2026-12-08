@@ -37,3 +37,10 @@ azzerati; azienda, nomi e indirizzi sono di fantasia.
 | Sport | `sport` | nuova il 19/11 | greg_rosenke | https://unsplash.com/it/foto/manubri-neri-e-grigi-sul-pavimento-8DcwvlVXIVw |
 | Vivai | `vivai` | confermata il 19/11 | anniespratt | https://unsplash.com/it/foto/varie-piante-in-vaso-esposte-allinterno-di-una-serra-TLaK2RKOsgs |
 | Vino | `vino` | foto di proprieta' (vigneto delle lettere storiche, ripulito dai riferimenti aziendali) | - | - |
+| Centro estetico | `estetica` | verificata il 26/11 | orhakim | https://unsplash.com/it/foto/un-salone-di-bellezza-con-un-sacco-di-manicure-alle-pareti-GxS92Kl-4DA |
+| Abbigliamento e calzature | `moda` | verificata il 26/11, ritagliata per escludere le due persone ai lati | hugo_cmt | https://unsplash.com/it/foto/uno-scaffale-di-vestiti-e-scarpe-in-un-negozio-JGtPrdnMgQc |
+| Casa e regalo | `casa` | verificata il 26/11 | claybanks | https://unsplash.com/it/foto/tavolo-da-pranzo-con-piatti-bianchi-UQwpRxPY80I |
+
+Le tre foto del 29/11/2026 (centro estetico, abbigliamento, casa e regalo) sono state scelte con Eugenio una alla
+volta il 26/11: pagine aperte, "Foto gratuita su Unsplash", nessuna Unsplash+ (nota 47 della sessione dell'app,
+repository dell'app, `_docs/sito/47_risposta_app_lettere_foto_home_29_11.md`).
