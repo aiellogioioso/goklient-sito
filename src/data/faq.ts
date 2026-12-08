@@ -46,6 +46,10 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
         [{ testo: 'il mestiere più vicino', href: '/mestieri' }]),
       faq('6b', `Che cosa trovo nella dimostrazione del mio mestiere?`,
         `Clienti, prodotti, eventi e scadenze d'esempio e, per ognuno dei 28 mestieri, tre lettere già scritte per quel lavoro, con titoli, grassetti e colori, lo stemma del mestiere e una fotografia, e due preventivi d'esempio, uno già numerato e uno in bozza da aprire e modificare. Le apri, le modifichi e, se configuri la tua casella di posta, le mandi a te stesso per email: vedi esattamente come arriverebbero a un tuo cliente.`),
+      faq('6c', `goKlient mi avvisa delle scadenze anche con l'app chiusa?`,
+        `Sì, sul telefono Android, se lo attivi da Scadenziario, Parametri, "Avviso del mattino sul telefono". Il giorno della scadenza, se lo attivi, goKlient ti manda di mattina una notifica sul telefono Android con i clienti da sentire, anche se l'app è chiusa. Nei giorni prima le scadenze vicine le trovi in Home e nello Scadenziario. Su alcuni telefoni, per esempio Honor e Huawei, serve un passo in più nelle impostazioni: goKlient te lo spiega quando attivi l'avviso.`),
+      faq('6d', `Posso far ripetere una scadenza ogni anno?`,
+        `Per una scadenza che torna ogni anno, con un tocco la copi nel calendario del telefono e lì scegli la ripetizione. Se poi cambi la data in goKlient, nel calendario la correggi a mano.`),
     ],
   },
   {
@@ -97,7 +101,7 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
       faq('18b', `Ho cambiato o ripristinato il telefono: occupo un posto in più?`,
         `Sì, il telefono nuovo, o lo stesso dopo un ripristino o una nuova installazione, conta come un apparecchio nuovo. Dall'app apri l'elenco dei tuoi apparecchi e togli quello che non usi più: il posto si libera subito. Puoi farlo in qualsiasi momento, senza scriverci.`),
       faq('19', `Posso dare l'accesso a un collaboratore?`,
-        `goKlient è pensata per una persona con più apparecchi: l'archivio è legato al tuo account. Non ci sono utenti diversi con permessi diversi. Chi conosce email e password del tuo account vede e modifica tutto.`),
+        `goKlient è pensata per una persona con più apparecchi: l'archivio è legato al tuo account. Non ci sono utenti diversi con permessi diversi. Chi conosce email e password del tuo account vede e modifica tutto. Un collaboratore può lavorare con il tuo account sul suo apparecchio, che conta fra i tuoi ${apparecchi}, purché non modifichiate gli stessi clienti nello stesso momento: per la stessa scheda vale la modifica più recente.`),
       faq('20', `Che cosa succede se modifico lo stesso cliente su due apparecchi?`,
         `Vale la modifica più recente, per tutta la scheda. Se il cloud rifiuta una tua modifica perché ne ha già una più recente, l'app te lo dice e ti invita a rifarla. Consiglio: prima di modificare lo stesso cliente da un altro apparecchio, premi "Sincronizza ora".`),
       faq('21', `Ho dimenticato la password del cloud. Ho perso i dati?`,
@@ -140,7 +144,7 @@ Che cosa fare:
       faq('30', `goKlient fa anche le fatture?`,
         `No. goKlient fa proposte d'ordine e preventivi, ma non emette fatture e non incassa i pagamenti dei tuoi clienti. Per le fatture continui a usare il programma che usi oggi. Il preventivo accettato non diventa ancora un ordine da solo: la proposta d'ordine resta nell'evento da cui sei partito, e il passaggio automatico è allo studio.`),
       faq('31', `Il logo della mia azienda compare nel preventivo?`,
-        `Sì, se lo hai inserito in Altro, Parametri della App, Logo. Il logo resta sull'apparecchio dove lo hai inserito: se usi goKlient anche su un tablet, inseriscilo anche lì. Senza logo il preventivo esce senza immagine.`),
+        `Sì, se lo hai inserito in Altro, Parametri della App, Logo. Lo inserisci una volta sola: dopo la sincronizzazione lo ritrovi su tutti i tuoi apparecchi. Senza logo il preventivo esce senza immagine.`),
     ],
   },
   {
@@ -160,7 +164,7 @@ Che cosa fare:
     titolo: 'Costi',
     domande: [
       faq('33', `Quanto costa?`,
-        `goKlient Professional costa ${m.imponibile} euro + IVA al mese (${m.ivato} euro IVA inclusa) oppure ${a.imponibile} euro + IVA all'anno (${a.ivato} euro IVA inclusa): con l'annuale hai due mesi gratis. Puoi provarlo gratis per ${giorniProva} giorni con tutte le funzioni, dalla creazione del tuo account gratuito, senza carta: la dimostrazione con i dati d'esempio non consuma la prova. Puoi disdire quando vuoi e resti abbonato fino alla fine del periodo già pagato. Il cloud è incluso. Per inviare le email usi la tua casella di posta, non serve un servizio di invio a pagamento. La licenza è personale e vale fino a ${apparecchi} apparecchi fra Android e Windows. Se cambi apparecchio, togli tu stesso quello vecchio dall'app e fai posto al nuovo, in qualsiasi momento.${w ? '' : ` La versione per Windows arriverà presto ed è già compresa nell'abbonamento.`}`,
+        `goKlient Professional costa ${m.imponibile} euro + IVA al mese (${m.ivato} euro IVA inclusa) oppure ${a.imponibile} euro + IVA all'anno (${a.ivato} euro IVA inclusa): con l'annuale hai due mesi gratis. Puoi provarlo gratis per ${giorniProva} giorni con tutte le funzioni, dalla creazione del tuo account gratuito, senza carta: la dimostrazione con i dati d'esempio non consuma la prova. Puoi disdire quando vuoi e resti abbonato fino alla fine del periodo già pagato. Il cloud è incluso. Per inviare le email usi la tua casella di posta, non serve un servizio di invio a pagamento. La licenza è della tua azienda e vale fino a ${apparecchi} apparecchi fra Android e Windows. Se cambi apparecchio, togli tu stesso quello vecchio dall'app e fai posto al nuovo, in qualsiasi momento.${w ? '' : ` La versione per Windows arriverà presto ed è già compresa nell'abbonamento.`}`,
         [{ testo: 'goKlient Professional', href: '/prezzi' }]),
       faq('33b', `La prova è finita e non ho fatto in tempo a provarla. Che cosa faccio?`,
         `Scrivici a ${config.emailInfo}: vediamo insieme che cosa si può fare.`,
