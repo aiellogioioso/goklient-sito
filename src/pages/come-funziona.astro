@@ -1,4 +1,5 @@
 ---
+import SceltaMestiere from '../components/SceltaMestiere.astro';
 // Pagina "Come funziona" (brief: sez. 5, 2.1-2.9; testi B2; titolo e descrizione dalla sez. 10).
 // Ogni passo: numero, titolo, testo Breve in alto, schermata, dettagli (Completo) in un <details>
 // che sul telefono resta chiuso e sul computer si apre da solo.
@@ -146,7 +147,7 @@ const confronto = [
             Sotto ogni settore vedi i tipi di cliente che verranno creati. Poi li cambi quando vuoi: aggiungi,
             rinomini, cancelli.
           </p>
-          <p><a href="/mestieri">Guarda i 25 mestieri già pronti <Icon name="freccia" size={18} /></a></p>
+          <p><a href="/mestieri">Guarda i 28 mestieri già pronti <Icon name="freccia" size={18} /></a></p>
         </div>
       </details>
     </div>
@@ -227,6 +228,12 @@ const confronto = [
             <span class="dot dot--green" aria-hidden="true"></span> verde. Puoi vederle per mese o per settimana e
             salvarle in un file Excel.
           </p>
+          <p>
+            Il giorno della scadenza, se lo attivi, goKlient ti manda di mattina una notifica sul telefono Android con i clienti da sentire, anche se l’app è chiusa. Nei giorni prima le scadenze vicine le trovi in Home e nello Scadenziario.
+          </p>
+          <p>
+            Per una scadenza che torna ogni anno, con un tocco la copi nel calendario del telefono e lì scegli la ripetizione. Se poi cambi la data in goKlient, nel calendario la correggi a mano.
+          </p>
         </div>
       </details>
     </div>
@@ -265,7 +272,7 @@ const confronto = [
       <div class="cf-quote__notes">
         <p class="note"><Icon name="sync" size={20} /> Il numero del preventivo lo assegna il cloud: per numerarlo serve la rete.</p>
         <p class="small">
-          Da sapere: il logo si inserisce su ogni apparecchio; il preventivo non diventa ordine da solo, e il suo
+          Da sapere: il logo si inserisce una volta e passa a tutti i tuoi apparecchi; il preventivo non diventa ordine da solo, e il suo
           esito (accettato, rifiutato) non si registra: è allo studio.
         </p>
       </div>
@@ -452,6 +459,7 @@ const confronto = [
     </div>
   </section>
 
+  <SceltaMestiere />
 </Base>
 
 <style>

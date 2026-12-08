@@ -1,9 +1,12 @@
 ---
+import SceltaMestiere from '../components/SceltaMestiere.astro';
 // Pagina Scarica (brief: sez. 5 punto 4, testi B4, Parte D).
 // Oggi: pulsante del file APK con i passi di installazione. Con config.googlePlay = true: badge di Google Play.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { config, testoWindows, rigaRequisiti } from '../config';
 
 const title = 'Scarica goKlient per Android';
@@ -13,6 +16,9 @@ const { apk } = config;
 // Indirizzo da scrivere nel browser del telefono: viene dal dominio del sito (astro.config.mjs), non scritto a mano.
 const indirizzoScarica = Astro.site ? `${Astro.site.host.replace(/^www\./, '')}/scarica` : '/scarica';
 const haDatiFile = Boolean(apk.versione || apk.data || apk.sha256);
+// Il pulsante compare solo se il file c'e' davvero in public/ (controllo fatto alla build): finche' manca, un link
+// con l'attributo download farebbe salvare al telefono la pagina "non trovata" come se fosse goKlient.apk.
+const apkPresente = existsSync(join(process.cwd(), 'public', apk.url));
 
 const passi = [
   {
@@ -59,9 +65,13 @@ const passi = [
           ) : (
             <>
               <p>Scarica il file di installazione e segui i passi qui sotto.</p>
-              <a class="btn btn--primary dl-card__btn" href={apk.url} download="goKlient.apk" type="application/vnd.android.package-archive">
-                <Icon name="scarica" /> Scarica goKlient per Android
-              </a>
+              {apkPresente ? (
+                <a class="btn btn--primary dl-card__btn" href={apk.url} download="goKlient.apk" type="application/vnd.android.package-archive">
+                  <Icon name="scarica" /> Scarica goKlient per Android
+                </a>
+              ) : (
+                <p class="placeholder dl-card__ph">[Pulsante "Scarica goKlient per Android": compare da solo quando il file goKlient.apk è caricato nel sito.]</p>
+              )}
               <p class="small dl-card__file">File di installazione goKlient.apk</p>
               {haDatiFile ? (
                 <ul class="small dl-card__meta">
@@ -87,10 +97,10 @@ const passi = [
       <!-- Solo per chi visita dal computer (mouse): sul telefono non si vede -->
       <aside class="card pc-box" aria-labelledby="pc-title">
         <span class="icon-dot"><Icon name="computer" /></span>
-        <h2 id="pc-title" class="pc-box__title">Sei al computer?</h2>
-        <p>Apri questa pagina dal telefono o dal tablet Android su cui vuoi installare goKlient. Scrivi nel browser:</p>
+        <h2 id="pc-title" class="pc-box__title">Stai guardando dal computer?</h2>
+        <p>goKlient si installa sul telefono o sul tablet Android: apri questa pagina da lì. Scrivi nel browser:</p>
         <p class="pc-box__url">{indirizzoScarica}</p>
-        <p class="small">Il file si installa sul telefono e sul tablet, non sul computer. {testoWindows}</p>
+        <p class="small">{testoWindows}</p>
       </aside>
     </div>
   </section>
@@ -168,7 +178,7 @@ const passi = [
           <li>Se usi più apparecchi, attiva il cloud da <strong>Altro, Sincronizzazione cloud</strong>.</li>
           <li>Porta dentro i clienti che hai già.</li>
         </ol>
-        <p class="small">Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche fatte nella dimostrazione non restano.</p>
+        <p class="small">Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi.</p>
         <div class="btn-row">
           <a class="btn btn--ghost" href="/come-funziona">Leggi "Come funziona" <Icon name="freccia" /></a>
         </div>
@@ -219,6 +229,7 @@ const passi = [
       </div>
     </div>
   </section>
+  <SceltaMestiere />
 </Base>
 
 <style>
