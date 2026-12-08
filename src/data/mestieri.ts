@@ -524,6 +524,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Raccolta, carichi e prezzi di stagione per cooperative, mercati e distribuzione.",
     breve: "Quando comincia la raccolta, lo sanno tutti i tuoi clienti. E il giorno del carico è segnato.",
     completo: "Con goKlient segui cooperative, grande distribuzione e mercati. Avvisi quando comincia la raccolta, mandi i prezzi di stagione, fissi il giorno del carico. Per negozi e gastronomie c'è una lettera di presentazione pronta, e un invito alla raccolta diretta.",
+    giornata: "Quando comincia la raccolta, devono saperlo tutti: cooperative, grande distribuzione, mercati. Con goKlient scegli i clienti per tipo e mandi a tutti la lettera pronta \"Listino frutta e verdura di stagione\", ognuno con il suo nome. Il giorno del carico lo segni sulla scheda del cliente, con la sua data, e in Home vedi chi chiamare per sapere quanto prodotto serve questa settimana. Ai negozi e alle gastronomie che non ti conoscono ancora mandi la lettera di presentazione.",
+    domande: [
+      { domanda: "Posso avvisare i clienti quando comincia la raccolta?", risposta: "Sì: c'è il promemoria \"Avvisare della raccolta\". Lo segni con la sua data e lo ritrovi in Home. Per la raccolta che torna ogni anno, con un tocco lo copi nel calendario del telefono e lì scegli la ripetizione." },
+      { domanda: "Posso fare un'offerta a una cooperativa?", risposta: "Sì. Componi la proposta d'ordine dal listino, per esempio cereali, frutta e legumi; goKlient calcola i totali e ne fa un preventivo in PDF. Se la cooperativa chiede di cambiare qualcosa, fai una revisione: goKlient conserva tutte le versioni che hai mandato." },
+      { domanda: "Posso invitare i clienti alla raccolta diretta?", risposta: "Sì: c'è la lettera già pronta \"Invito alla raccolta diretta\". La completi con i tuoi dati e la mandi a un cliente o a tanti insieme, ognuno con il suo nome." },
+    ],
     clienti: ["Cooperativa", "GDO", "Mercato"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quanto prodotto serve questa settimana" },
@@ -554,6 +560,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Fioristi, hotel, matrimoni e ricorrenze: nessuna data persa.",
     breve: "La festa della mamma, Tutti i Santi, gli addobbi del matrimonio: li segni una volta e li ritrovi per tempo, con il preavviso che scegli.",
     completo: "Il tuo lavoro gira intorno alle date. Con goKlient le segni sulla scheda di fioristi, hotel, wedding planner, comuni e privati, e lo Scadenziario te le mostra in ordine. Mandi le foto di quello che è fiorito adesso e prepari i preventivi per gli allestimenti.",
+    giornata: "Il tuo lavoro gira intorno alle date: la festa della mamma, Tutti i Santi, i matrimoni. In goKlient le segni sulla scheda di fioristi, hotel, wedding planner e comuni, e lo Scadenziario te le mostra in ordine. Al wedding planner prepari il preventivo per gli addobbi dal listino, in PDF. Quando qualcosa è fiorito, metti le foto nel testo dell'email e la mandi ai clienti.",
+    domande: [
+      { domanda: "Posso ricordarmi le ricorrenze di ogni anno?", risposta: "Sì: c'è il promemoria \"Ricordare la ricorrenza\", per esempio l'ordine per la festa della mamma. Lo segni con il preavviso che vuoi, da 1 a 30 giorni, e lo ritrovi in Home. Con un tocco lo copi nel calendario del telefono e lì lo fai ripetere ogni anno." },
+      { domanda: "Posso fare il preventivo per gli addobbi di un matrimonio?", risposta: "Sì. Lo componi dal listino, goKlient calcola i totali e prepara il PDF da mandare per email. Se gli sposi cambiano idea, fai una revisione: goKlient conserva tutte le versioni che hai mandato." },
+      { domanda: "Posso raccogliere le prenotazioni per Tutti i Santi?", risposta: "Sì: c'è la lettera già pronta \"Tutti i Santi – prenotazioni\". Nell'elenco dei clienti scegli il tipo, per esempio i fioristi, li metti tutti fra i destinatari con un tocco e la lettera parte a ognuno con il suo nome." },
+    ],
     clienti: ["Fioraio", "Hotel", "Wedding Planner", "Comune", "Privato"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere che fiori servono per il fine settimana" },
@@ -584,6 +596,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Garden center, comuni, paesaggisti: forniture, consegne in cantiere e controlli.",
     breve: "Le piante messe a dimora hanno attecchito? Segni quando passare a vedere e quel giorno lo ritrovi fra le scadenze.",
     completo: "Con goKlient segui garden center, comuni, hotel, paesaggisti e privati. Mandi le foto delle piante disponibili, prepari il preventivo per la fornitura del giardino, fissi la consegna in cantiere e torni a controllare. Per i rivenditori c'è una lettera pronta con le condizioni.",
+    giornata: "Una fornitura non finisce con la consegna: le piante messe a dimora vanno ricontrollate. In goKlient segni la consegna in cantiere e, qualche settimana dopo, il controllo, con la sua data. In Home vedi quale paesaggista o quale comune sentire. Il preventivo per la fornitura del giardino lo prepari dal listino, in PDF, e ai garden center mandi la lettera pronta con le condizioni per i rivenditori.",
+    domande: [
+      { domanda: "Posso ricordarmi di controllare le piante messe a dimora?", risposta: "Sì: c'è il promemoria \"Controllare le piante messe a dimora\". Lo segni sulla scheda del cliente con la data e il preavviso che vuoi, e lo ritrovi in Home e nello Scadenziario." },
+      { domanda: "Posso fare il preventivo per la fornitura di un giardino?", risposta: "Sì. Scegli dal listino alberi, arbusti e perenni; goKlient calcola i totali e ne fa un preventivo in PDF. Il preventivo resta sulla scheda del cliente." },
+      { domanda: "Posso mandare le condizioni ai garden center?", risposta: "Sì: c'è la lettera già pronta \"Condizioni per rivenditori\". Nell'elenco dei clienti scegli il tipo \"Garden Center\", li metti tutti fra i destinatari con un tocco e la lettera parte a ognuno con il suo nome." },
+    ],
     clienti: ["Garden Center", "Comune", "Hotel", "Paesaggista", "Privato"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quali piante servono per la stagione" },
@@ -834,6 +852,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Scaffale, prodotti di stagione e offerte, cliente per cliente.",
     breve: "Segni quando controllare lo scaffale o i lotti vicini alla scadenza, e lo ritrovi fra le scadenze.",
     completo: "Con goKlient segui privati, farmacie ed erboristerie. Segni quando controllare lo scaffale, verificare i lotti vicini alla scadenza e preparare l'offerta per la stagione fredda. C'è anche una lettera pronta per invitare al laboratorio di erbe spontanee.",
+    giornata: "Farmacie ed erboristerie che rifornisci, clienti privati che tornano: ognuno ha la sua scheda. In goKlient segni quando riassortire lo scaffale e quando controllare i lotti vicini alla scadenza, e in Home li ritrovi il giorno giusto. Per la stagione fredda prepari l'offerta dal listino, con tisane e integratori. Ai privati mandi l'invito al laboratorio di erbe spontanee con una lettera pronta.",
+    domande: [
+      { domanda: "Posso ricordarmi di controllare i lotti vicini alla scadenza?", risposta: "Sì: c'è il promemoria \"Controllare le scadenze\". Lo segni con la sua data e lo ritrovi in Home e nello Scadenziario. goKlient non tiene il magazzino: ti ricorda quando guardarlo." },
+      { domanda: "Posso scrivere ai clienti privati?", risposta: "Sì, se ti hanno dato il consenso. Il cliente lo firma a dito sul telefono, dopo aver letto l'informativa, oppure glielo chiedi per email con un testo già pronto. goKlient ti mostra chi ha dato il consenso e chi non vuole ricevere email." },
+      { domanda: "Posso invitare i clienti a un laboratorio?", risposta: "Sì: c'è la lettera già pronta \"Invito al laboratorio di erbe spontanee\". La completi con data e luogo e la mandi a tanti clienti insieme, ognuno con il suo nome." },
+    ],
     clienti: ["Privato", "Farmacia", "Erboristeria"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quali tisane stanno finendo" },
@@ -865,6 +889,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Pezzi su misura, gallerie, export: preventivi, acconti e ritiri al loro posto.",
     breve: "Il servizio su misura, l'acconto, il ritiro dei pezzi pronti: goKlient segue ogni lavoro.",
     completo: "Privati, gallerie, clienti esteri: con goKlient ogni lavoro ha i suoi passi. Mandi le foto dei pezzi nuovi, prepari il preventivo per il servizio su misura, ricordi l'acconto e fissi il ritiro. Per le collezioni nuove, una lettera pronta per invitare in laboratorio. E le città straniere si compilano da sole, con le lettere accentate al posto giusto.",
+    giornata: "Un servizio su misura passa per tante tappe: il preventivo, l'acconto, la cottura, il ritiro. In goKlient ogni tappa è un evento sulla scheda del cliente, con la sua data, e in Home vedi che cosa tocca oggi. Alle gallerie mandi le foto dei pezzi nuovi, messe nel testo dell'email. Per i clienti esteri le città si compilano da sole, con le lettere accentate al posto giusto.",
+    domande: [
+      { domanda: "Posso ricordarmi di chiedere l'acconto?", risposta: "Sì: c'è il promemoria \"Ricordare l'acconto\". Lo segni con la sua data e lo ritrovi quando arriva il giorno. Il pagamento lo gestisci tu: goKlient non incassa e non fa fatture." },
+      { domanda: "Lavoro con clienti all'estero: goKlient va bene?", risposta: "Sì. Le città di otto paesi europei si compilano da sole, e i caratteri speciali di tedesco, francese, spagnolo, croato e sloveno si scrivono giusti. Ogni cliente estero ha il suo tipo, così li ritrovi tutti insieme." },
+      { domanda: "Posso fare il preventivo per un servizio su misura?", risposta: "Sì. Lo componi dal listino, goKlient calcola i totali e prepara il PDF da mandare per email. Se il cliente cambia i decori, fai una revisione: goKlient conserva tutte le versioni che hai mandato." },
+    ],
     clienti: ["Privato", "Galleria", "Export"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere se il servizio da tavola è piaciuto" },
@@ -897,6 +927,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Taglie da riassortire, divise delle squadre, collezioni nuove.",
     breve: "Le divise della squadra prima del campionato: segni la data della consegna e la ritrovi fra le scadenze.",
     completo: "Privati, società sportive, rivenditori: con goKlient ognuno ha la sua scheda. Segni quando controllare le taglie da riassortire, mandare il listino della collezione nuova e preparare il preventivo per le divise prima dell'inizio del campionato. Per club e scuole, una lettera pronta con la convenzione.",
+    giornata: "Prima del campionato le società sportive vogliono le divise. In goKlient segni sulla scheda della società quando preparare il preventivo e la data della consegna, e in Home le ritrovi per tempo. In negozio segni quando controllare le taglie da riassortire. Quando arriva la collezione nuova, mandi la lettera pronta a tutti i clienti dello stesso tipo, ognuno con il suo nome.",
+    domande: [
+      { domanda: "Posso fare il preventivo per le divise di una squadra?", risposta: "Sì. Scegli dal listino maglie, calzoncini e accessori; goKlient calcola i totali e ne fa un preventivo in PDF. Se la società cambia il numero dei giocatori, fai una revisione: goKlient conserva tutte le versioni che hai mandato." },
+      { domanda: "Posso proporre una convenzione a club e scuole?", risposta: "Sì: c'è la lettera già pronta \"Convenzione per società sportive e scuole\". Nell'elenco dei clienti scegli il tipo \"Società sportiva\", li metti tutti fra i destinatari con un tocco e la lettera parte a ognuno con il suo nome." },
+      { domanda: "Posso ricordarmi l'inizio del campionato ogni anno?", risposta: "Sì. Segni la consegna delle divise con la sua data e il preavviso che vuoi, fino a 30 giorni prima. Con un tocco la copi nel calendario del telefono e lì la fai ripetere ogni anno." },
+    ],
     clienti: ["Privato", "Società sportiva", "Rivenditore"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere quali taglie mancano in negozio" },
@@ -927,6 +963,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Le tue clienti, i trattamenti e il listino, sempre a portata di mano.",
     breve: "Per ogni cliente la sua scheda, con le note e i promemoria che segni tu: il richiamo, la prova trucco della sposa, il prodotto arrivato.",
     completo: "Ogni cliente ha la sua scheda: l'abituale, chi ha un abbonamento, la sposa, l'azienda che regala buoni. Ci scrivi le tue note e segni i promemoria con la loro data, per esempio il richiamo di un trattamento o la prova trucco prima del matrimonio: quando arriva il giorno, li ritrovi fra le scadenze. Il listino dei trattamenti e dei prodotti lo tieni nell'app, con i prezzi, e lo mandi alle clienti con una lettera già pronta, a una o a tutte insieme. Per la sposa o per un'azienda prepari il preventivo in PDF.",
+    giornata: "Ogni cliente ha la sua scheda: l'abituale, chi ha un abbonamento, la sposa. In Home vedi chi è ora di richiamare per il trattamento e chi va sentito dopo la seduta. La prova trucco prima del matrimonio la segni con la sua data. Quando arriva la crema ordinata, il promemoria ti ricorda di avvisare la cliente.",
+    domande: [
+      { domanda: "Posso ricordarmi il compleanno delle clienti?", risposta: "Sì: c'è il promemoria \"Auguri di compleanno\". Lo segni con la data e lo ritrovi in Home. Con un tocco lo copi nel calendario del telefono e lì lo fai ripetere ogni anno." },
+      { domanda: "Posso fare il preventivo per la sposa?", risposta: "Sì. Lo componi dal listino dei trattamenti, goKlient calcola i totali e prepara il PDF da mandare per email. C'è anche la lettera già pronta \"Proposta per la sposa\"." },
+      { domanda: "goKlient prende gli appuntamenti come un'agenda?", risposta: "No. Segni il promemoria \"Fissare l'appuntamento\" sulla scheda della cliente, con la sua data, e lo ritrovi in Home. Gli orari delle sedute li tieni nella tua agenda; se vuoi, con un tocco copi la data nel calendario del telefono." },
+    ],
     clienti: ["Cliente abituale", "Cliente occasionale", "Cliente con abbonamento", "Sposa", "Azienda (buoni regalo)"],
     scadenze: [
       { nome: "Richiamo trattamento", esempio: "È ora del richiamo del trattamento" },
@@ -957,6 +999,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Il capo tenuto da parte, la taglia in arrivo, la prevendita dei saldi.",
     breve: "Per ogni cliente la sua scheda, con le note e i promemoria che segni tu: il capo da parte, l'orlo pronto, la prova dell'abito.",
     completo: "Ogni cliente ha la sua scheda, con le tue note: le taglie, i colori che sceglie, il capo che ha messo da parte. Segni i promemoria con la loro data, per esempio l'orlo pronto in sartoria o la prova dell'abito per la cerimonia, e li ritrovi fra le scadenze quando arriva il giorno. Quando arriva la collezione nuova o parte la prevendita dei saldi, scrivi a tutte le clienti abituali insieme con una lettera già pronta, ognuna con il suo nome. Per le aziende prepari il preventivo delle divise in PDF.",
+    giornata: "La cliente ti ha chiesto una taglia che mancava, un'altra ha un capo tenuto da parte, l'orlo in sartoria è pronto. In goKlient ognuna ha la sua scheda, con i promemoria e la loro data, e in Home vedi chi avvisare oggi. Quando arriva la collezione nuova o parte la prevendita dei saldi, mandi la lettera pronta a tutte le clienti abituali, ognuna con il suo nome. Alle aziende prepari il preventivo delle divise in PDF.",
+    domande: [
+      { domanda: "Posso avvisare la cliente quando arriva la sua taglia?", risposta: "Sì: c'è il promemoria \"Avvisare della taglia\". Lo segni sulla sua scheda e lo ritrovi in Home. L'avviso lo dai tu, con una telefonata o un'email." },
+      { domanda: "Posso invitare le clienti alla prevendita dei saldi?", risposta: "Sì: c'è la lettera già pronta \"Invito alla prevendita dei saldi\". Nell'elenco dei clienti scegli il tipo \"Cliente abituale\", le metti tutte fra i destinatari con un tocco e la lettera parte a ognuna con il suo nome. Serve il loro consenso a ricevere email." },
+      { domanda: "Posso fare il preventivo delle divise per un'azienda?", risposta: "Sì. Lo componi dal listino, goKlient calcola i totali e prepara il PDF da mandare per email. C'è anche la lettera già pronta \"Preventivo divise per aziende\"." },
+    ],
     clienti: ["Cliente abituale", "Cliente occasionale", "Cliente per cerimonia", "Azienda (divise)"],
     scadenze: [
       { nome: "Avvisare dei nuovi arrivi", esempio: "È arrivata la collezione nuova" },
@@ -988,6 +1036,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Sposi, ristoranti e B&B, aziende: ognuno con la sua scheda e le sue date.",
     breve: "Gli sposi della lista nozze, i ristoranti e i B&B, le aziende: ognuno con la sua scheda e i promemoria che segni tu.",
     completo: "Ogni cliente ha la sua scheda: gli sposi che hanno fatto da te la lista nozze, il ristorante o il bed and breakfast che torna per il ricambio, l'azienda dei regali di Natale. Ci scrivi le tue note e segni i promemoria con la loro data, per esempio la consegna dei regali o la conferma delle bomboniere, e li ritrovi fra le scadenze quando arriva il giorno. Il listino lo tieni nell'app con i prezzi; a ristoranti e B&B prepari il preventivo in PDF, e per ogni occasione c'è una lettera già pronta.",
+    giornata: "Gli sposi della lista nozze vogliono sapere quali regali sono già stati scelti, il ristorante cerca i bicchieri di ricambio, l'azienda pensa ai regali di Natale. In goKlient ognuno ha la sua scheda, con i promemoria e la loro data. Ai ristoranti e ai B&B prepari il preventivo in PDF dal listino. Per ogni occasione c'è una lettera già pronta.",
+    domande: [
+      { domanda: "Posso seguire una lista nozze?", risposta: "Sì. Sulla scheda degli sposi segni i promemoria \"Lista nozze\" e \"Consegna lista nozze\", con le loro date, e li ritrovi in Home. C'è anche la lettera già pronta \"La lista nozze, come funziona\"." },
+      { domanda: "Posso proporre i regali di Natale alle aziende?", risposta: "Sì: c'è la lettera già pronta \"Regali aziendali di Natale\". Nell'elenco dei clienti scegli il tipo \"Azienda (regali)\", le metti tutte fra i destinatari con un tocco e la lettera parte a ognuna con il suo nome. Per la proposta che torna ogni anno, con un tocco copi il promemoria nel calendario del telefono e lì scegli la ripetizione." },
+      { domanda: "Posso fare il preventivo per un ristorante o un B&B?", risposta: "Sì. Lo componi dal listino, per esempio piatti, calici e posate; goKlient calcola i totali e ne fa un preventivo in PDF. Se cambia qualcosa, fai una revisione: goKlient conserva tutte le versioni che hai mandato." },
+    ],
     clienti: ["Privato", "Sposi (lista nozze)", "Ristorante", "Hotel e B&B", "Azienda (regali)"],
     scadenze: [
       { nome: "Lista nozze", esempio: "Aggiornare gli sposi sui regali già scelti" },
