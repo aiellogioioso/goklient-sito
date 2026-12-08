@@ -967,7 +967,7 @@ export const mestieri: Mestiere[] = [
     domande: [
       { domanda: "Posso ricordarmi il compleanno delle clienti?", risposta: "Sì: c'è il promemoria \"Auguri di compleanno\". Lo segni con la data e lo ritrovi in Home. Con un tocco lo copi nel calendario del telefono e lì lo fai ripetere ogni anno." },
       { domanda: "Posso fare il preventivo per la sposa?", risposta: "Sì. Lo componi dal listino dei trattamenti, goKlient calcola i totali e prepara il PDF da mandare per email. C'è anche la lettera già pronta \"Proposta per la sposa\"." },
-      { domanda: "goKlient prende gli appuntamenti come un'agenda?", risposta: "No. Segni il promemoria \"Fissare l'appuntamento\" sulla scheda della cliente, con la sua data, e lo ritrovi in Home. Gli orari delle sedute li tieni nella tua agenda; se vuoi, con un tocco copi la data nel calendario del telefono." },
+      { domanda: "Posso tenere il listino dei trattamenti e dei prodotti?", risposta: "Sì. Nel listino tieni trattamenti viso e corpo, epilazione, mani e piedi, prodotti e buoni regalo, ognuno con il suo prezzo. Alle clienti scrivi con la lettera già pronta \"Listino trattamenti e abbonamenti\", a una o a tutte insieme, ognuna con il suo nome." },
     ],
     clienti: ["Cliente abituale", "Cliente occasionale", "Cliente con abbonamento", "Sposa", "Azienda (buoni regalo)"],
     scadenze: [
