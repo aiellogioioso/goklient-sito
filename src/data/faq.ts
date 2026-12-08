@@ -69,7 +69,7 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
       faq('11', `Funziona senza internet?`,
         `Sì. Inserisci clienti, eventi e proposte d'ordine come sempre: tutto resta salvato sull'apparecchio. Le modifiche restano in coda anche se chiudi l'app o spegni il telefono, e partono da sole quando torna la connessione e goKlient è aperta sullo schermo. Serve solo un collegamento almeno una volta ogni 14 giorni, perché goKlient controlli l'abbonamento: se passano più giorni, te lo chiede.`),
       faq('12', `Che cosa non posso fare senza rete?`,
-        `Tutto ciò che passa da internet: spedire le email, cercare nella casella di posta, configurare la casella e allineare i dati con gli altri apparecchi. Lo fai quando torna la rete.`),
+        `Tutto ciò che passa da internet: spedire le email, cercare nella casella di posta, configurare la casella, allineare i dati con gli altri apparecchi e dare il numero al preventivo in PDF, perché il numero lo dà il cloud. Senza rete il preventivo resta una bozza. Lo fai quando torna la rete.`),
     ],
   },
   {
