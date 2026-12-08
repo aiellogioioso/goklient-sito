@@ -29,6 +29,10 @@ export interface Mestiere {
   ordini: string[];
   lettere: string[];
   inPiu?: string;
+  /** Paragrafo "Una giornata con goKlient" (piano SEO, nota 81 e seguenti): sotto il testo completo. */
+  giornata?: string;
+  /** Domande e risposte del mestiere: sezione nella pagina e dati per Google (FAQ). */
+  domande?: { domanda: string; risposta: string }[];
   seoTitle: string;
   seoDescription: string;
   immagine: string;
@@ -532,6 +536,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Sopralluoghi, preventivi e manutenzioni delle caldaie, senza dimenticarne una.",
     breve: "Ogni caldaia ha la sua scadenza: la segni una volta e la ritrovi prima, con il nome del cliente e il telefono a portata di mano.",
     completo: "Tra un intervento e l'altro, le manutenzioni annuali e i controlli dei fumi rischiano di sfuggire. Con goKlient ogni cliente ha la sua scheda: sopralluogo, preventivo, intervento e la prossima manutenzione con la sua data. In Home la ritrovi quando si avvicina. Per i condomini e le aziende con un contratto di manutenzione, una lettera pronta da mandare.",
+    giornata: "La mattina apri goKlient e in Home vedi le manutenzioni delle caldaie che si avvicinano. Dal sopralluogo esci con il preventivo già fatto: lo componi dal tuo listino, goKlient calcola i totali e ne fa un PDF da mandare al cliente per email. Il condominio che ti chiama per un guasto lo trovi in un attimo, con le note degli interventi passati. Se non c'è campo nel locale caldaia, l'app funziona lo stesso: prepari la bozza del preventivo, e il PDF lo fai quando torna il collegamento.",
+    domande: [
+      { domanda: "Posso segnare la manutenzione della caldaia di ogni cliente?", risposta: "Sì. Sulla scheda del cliente segni l'evento \"Manutenzione caldaia\" o \"Controllo dei fumi\" con la sua data, e scegli con quanti giorni di anticipo vederlo: da 1 a 30. Quando si avvicina lo ritrovi in Home e nello Scadenziario, con il nome del cliente e il suo telefono. Per la manutenzione che torna ogni anno, con un tocco la copi nel calendario del telefono e lì scegli la ripetizione; se poi cambi la data in goKlient, nel calendario la correggi a mano." },
+      { domanda: "Posso fare il preventivo direttamente sul posto?", risposta: "Sì. Scegli le voci dal tuo listino (caldaie, climatizzatori, ore di lavoro), goKlient calcola i totali e prepara il preventivo in PDF, che resta salvato sul telefono. Il numero del preventivo lo dà il cloud: se non c'è campo, lasci la bozza e fai il PDF quando torna il collegamento." },
+      { domanda: "goKlient fa anche le fatture?", risposta: "No. goKlient tiene i clienti, le scadenze, il listino e i preventivi. Per le fatture continui a usare il programma che usi oggi." },
+    ],
     clienti: ["Privato", "Condominio", "Impresa edile", "Azienda", "Hotel"],
     scadenze: [
       { nome: "Manutenzione caldaia", esempio: "Manutenzione annuale della caldaia" },
@@ -562,6 +572,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Verifiche della messa a terra, fotovoltaico, preventivi: tutto con la sua data.",
     breve: "La verifica periodica della messa a terra e il controllo del fotovoltaico: li segni con la loro data e non li dimentichi più.",
     completo: "Condomini, negozi, aziende, studi tecnici: ogni cliente ha impianti diversi e scadenze diverse. goKlient tiene sulla scheda del cliente i sopralluoghi, i preventivi e le verifiche periodiche, e te le mostra in Home quando si avvicinano. Il listino separa il materiale, il fotovoltaico con la ricarica auto e gli interventi.",
+    giornata: "Hai clienti con impianti diversi: il condominio con la verifica della messa a terra, il negozio con il fotovoltaico, lo studio tecnico che ti manda i lavori. In goKlient ognuno ha la sua scheda, con le note e le date. In Home vedi quali verifiche si avvicinano; dal sopralluogo prepari il preventivo in PDF scegliendo le voci dal listino, dal quadro elettrico alla wallbox. Quando arriva un cliente nuovo, fotografi il suo biglietto da visita e goKlient compila automaticamente la scheda con nome, azienda, telefono ed email.",
+    domande: [
+      { domanda: "Posso ricordarmi le verifiche periodiche della messa a terra?", risposta: "Sì. Le segni sulla scheda del cliente con la loro data e scegli il preavviso, da 1 a 30 giorni. Le ritrovi in Home e nello Scadenziario, in ordine di data, con il nome del cliente e il suo telefono. Per quelle che tornano ogni anno, con un tocco le copi nel calendario del telefono e lì scegli la ripetizione; se poi cambi la data in goKlient, nel calendario la correggi a mano." },
+      { domanda: "Posso mandare il preventivo per l'adeguamento dell'impianto?", risposta: "Sì. Lo componi dal listino, goKlient fa i conti e prepara il PDF. Lo mandi per email dalla tua casella. C'è anche una lettera già pronta per il preventivo di adeguamento: la cambi come vuoi." },
+      { domanda: "Posso scrivere a tutti i miei condomini insieme?", risposta: "Sì. Scegli i clienti e mandi la stessa lettera a tutti: ognuno la riceve con il suo nome. Per esempio la lettera già pronta \"Assistenza elettrica per condomini e aziende\"." },
+    ],
     clienti: ["Privato", "Condominio", "Azienda", "Negozio", "Studio tecnico"],
     scadenze: [
       { nome: "Verifica messa a terra", esempio: "Scade la verifica periodica della messa a terra" },
@@ -592,6 +608,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Dalle misure al montaggio, ogni lavoro con i suoi passi.",
     breve: "Sopralluogo, preventivo, acconto, montaggio, controllo finale: goKlient tiene il filo di ogni lavoro su misura.",
     completo: "Un mobile su misura passa per tante tappe e tante telefonate. Con goKlient ogni tappa è un evento sulla scheda del cliente, con la sua data: prendere le misure, mandare il preventivo, ricordare l'acconto, ordinare i pannelli, fissare il montaggio, passare a controllare. Privati, architetti, imprese edili, hotel e negozi, ognuno al suo posto.",
+    giornata: "Un mobile su misura passa per tante tappe: le misure, il preventivo, l'acconto, i pannelli da ordinare, il montaggio, il controllo finale. In goKlient ogni tappa è un evento sulla scheda del cliente, con la sua data, e in Home vedi che cosa tocca oggi. Il preventivo lo prepari dal listino, con le tue voci (cucine, librerie, scuri, restauri), e lo mandi in PDF. L'architetto o l'impresa edile che ti passa lavori li ritrovi con tutte le loro note.",
+    domande: [
+      { domanda: "Posso seguire un lavoro su misura dalle misure al montaggio?", risposta: "Sì. Per ogni tappa segni un evento con la sua data: sopralluogo, preventivo, acconto, ordine del materiale, montaggio, controllo finale. Li ritrovi in ordine sulla scheda del cliente e nello Scadenziario." },
+      { domanda: "Posso fare preventivi diversi per lo stesso cliente?", risposta: "Sì. Ogni preventivo nasce da una proposta d'ordine con le voci del tuo listino. Ne puoi fare più di uno, per esempio con due legni diversi, e mandarli al cliente in PDF. Se il cliente chiede una modifica, fai una revisione del preventivo e la rimandi: goKlient conserva tutte le versioni che hai mandato." },
+      { domanda: "Posso ricordarmi di chiedere l'acconto?", risposta: "Sì: c'è il promemoria \"Ricordare l'acconto\". Lo segni con la sua data e lo ritrovi quando arriva il giorno. Il pagamento lo gestisci tu: goKlient non incassa e non fa fatture." },
+    ],
     clienti: ["Privato", "Architetto", "Impresa edile", "Hotel", "Negozio"],
     scadenze: [
       { nome: "Fare il sopralluogo", esempio: "Andare a prendere le misure" },
@@ -623,6 +645,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Revisioni, tagliandi e cambi gomme: avvisi il cliente prima che se ne dimentichi.",
     breve: "Ogni auto ha le sue scadenze. goKlient te le mette in fila, così chiami tu il cliente.",
     completo: "La revisione che scade, il tagliando, il cambio gomme di stagione: sono lavoro sicuro, se ti ricordi di chiamare. goKlient tiene le scadenze sulla scheda di ogni cliente e te le mostra in ordine di data. Privati, aziende con parco auto, flotte a noleggio: con una lettera pronta per ciascuno.",
+    giornata: "Revisioni, tagliandi e cambi gomme sono lavoro sicuro, se chiami il cliente prima che se ne dimentichi. In goKlient ogni cliente ha le scadenze delle sue auto e, nelle note della scheda, tutti i dati dei suoi pneumatici. La mattina vedi in Home chi chiamare. Il preventivo per una riparazione lo prepari dal listino, con le voci di ricambi e manodopera, e lo mandi in PDF. Per le aziende con un parco auto c'è una lettera già pronta.",
+    domande: [
+      { domanda: "Posso ricordarmi le revisioni e i tagliandi di ogni cliente?", risposta: "Sì. Sulla scheda del cliente segni \"Revisione\", \"Tagliando\" o \"Cambio gomme\" con la loro data e il preavviso che vuoi, da 1 a 30 giorni. Li ritrovi in Home e nello Scadenziario, con il nome e il telefono del cliente: goKlient te li mostra da solo quando si avvicinano, senza che tu debba cercarli." },
+      { domanda: "goKlient manda gli SMS o i messaggi WhatsApp ai clienti?", risposta: "No. goKlient ti mostra chi è ora di chiamare o di scrivere, e manda le email dalla tua casella con le lettere pronte. Le telefonate e i messaggi li fai tu. Gli invii di SMS e WhatsApp a tanti clienti insieme passano da servizi a pagamento, e costano a ogni messaggio." },
+      { domanda: "Posso mandare il promemoria della revisione a tanti clienti insieme?", risposta: "Sì. Con la lettera già pronta \"Promemoria revisione e tagliando\" scegli i clienti e la mandi a tutti: ognuno la riceve con il suo nome. Se i clienti sono raggruppati per tipo, per esempio le aziende con un parco auto, li scegli tutti con pochi tocchi. Se metti la revisione nel calendario del telefono e la fai ripetere, il telefono te la ricorda: apri goKlient e mandi la lettera pronta. Se poi cambi la data in goKlient, nel calendario la correggi a mano." },
+    ],
     clienti: ["Privato", "Azienda con parco auto", "Flotta a noleggio", "Concessionaria", "Officina partner"],
     scadenze: [
       { nome: "Revisione", esempio: "Scade la revisione" },
@@ -654,6 +682,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Tagli, potature e trattamenti, cliente per cliente, stagione per stagione.",
     breve: "Il taglio del mese, la potatura delle siepi, il trattamento contro la processionaria: lo Scadenziario ti mostra chi tocca questa settimana.",
     completo: "Privati, condomini, aziende, comuni, hotel: ogni giardino ha il suo calendario. Con goKlient lo segni una volta e lo ritrovi nello Scadenziario, settimana per settimana. I contratti stagionali, i preventivi per i giardini nuovi e i controlli dell'irrigazione restano sulla scheda del cliente.",
+    giornata: "Ogni giardino ha il suo calendario: il taglio del mese, le potature, il trattamento contro la processionaria, il controllo dell'irrigazione. In goKlient li segni sulla scheda del cliente e lo Scadenziario ti mostra chi tocca questa settimana. I contratti stagionali e i preventivi per i giardini nuovi li prepari dal listino e li mandi in PDF. Privati, condomini, comuni e hotel restano divisi per tipo.",
+    domande: [
+      { domanda: "Posso vedere quali giardini mi toccano questa settimana?", risposta: "Sì. Lo Scadenziario mette in ordine di data tutti i lavori che hai segnato, cliente per cliente. In Home vedi quante scadenze sono vicine." },
+      { domanda: "Posso fare il preventivo per un contratto stagionale?", risposta: "Sì. Nel listino tieni le voci con i prezzi, per esempio \"Contratto manutenzione stagionale\" o \"Potatura ulivi\". goKlient calcola i totali e prepara il preventivo in PDF. C'è anche una lettera già pronta per il contratto stagionale." },
+      { domanda: "Funziona anche in campagna, senza rete?", risposta: "Sì. Le schede dei clienti, il listino e le scadenze sono sul telefono. Le email le mandi quando torna il collegamento." },
+    ],
     clienti: ["Privato", "Condominio", "Azienda", "Comune", "Hotel"],
     scadenze: [
       { nome: "Taglio dell'erba", esempio: "Taglio dell'erba del mese" },
@@ -685,6 +719,12 @@ export const mestieri: Mestiere[] = [
     sottotitolo: "Preventivi, bozze da approvare, ristampe: niente si perde per strada.",
     breve: "La bozza mandata, la risposta che non arriva, la ristampa dei biglietti da visita: segni quando risentire il cliente.",
     completo: "Aziende, negozi, associazioni, ristoranti: ogni lavoro passa da preventivo, bozza, approvazione e consegna. Con goKlient ogni passaggio ha la sua data. E quando è ora di ristampare, una lettera pronta ricorda al cliente che hai già i suoi file.",
+    giornata: "Ogni lavoro passa da preventivo, bozza, approvazione e consegna, e il rischio è perdere il filo. In goKlient ogni passaggio è un evento con la sua data: sai a chi hai mandato la bozza e chi devi risentire. Il preventivo lo prepari dal listino (biglietti da visita, volantini, insegne, gadget) e lo mandi in PDF. Quando è ora di ristampare, una lettera già pronta ricorda al cliente che hai i suoi file.",
+    domande: [
+      { domanda: "Posso ricordarmi chi deve ancora approvare la bozza?", risposta: "Sì. Segni \"Mandare la bozza\" e poi \"Telefonare\" con la data in cui risentire il cliente. Li ritrovi in Home e nello Scadenziario." },
+      { domanda: "Posso ricordare ai clienti la ristampa?", risposta: "Sì. Segni il promemoria \"Ricordare la ristampa\" con la sua data. Quando arriva, mandi la lettera già pronta \"Ristampa - abbiamo i tuoi file\", a un cliente o a tanti insieme, ognuno con il suo nome." },
+      { domanda: "Posso fare preventivi con le mie voci e i miei prezzi?", risposta: "Sì. Il listino lo prepari tu, diviso per categorie (stampati commerciali, insegne e grande formato, gadget). goKlient calcola i totali e prepara il preventivo in PDF da mandare al cliente." },
+    ],
     clienti: ["Azienda", "Negozio", "Associazione", "Ristorante", "Privato"],
     scadenze: [
       { nome: "Preparare il preventivo", esempio: "Preparare il preventivo per i volantini" },

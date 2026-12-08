@@ -22,6 +22,17 @@ const adattaWindows = (t: string) =>
     : t;
 const completo = adattaWindows(m.completo);
 const inPiu = m.inPiu ? adattaWindows(m.inPiu) : null;
+const giornata = m.giornata ? adattaWindows(m.giornata) : null;
+const domande = (m.domande ?? []).map((d) => ({ domanda: d.domanda, risposta: adattaWindows(d.risposta) }));
+// Domande del mestiere anche come dati per Google (FAQ), come nella pagina Domande frequenti.
+const faqMestiere = domande.length
+  ? JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      inLanguage: 'it-IT',
+      mainEntity: domande.map((d) => ({ '@type': 'Question', name: d.domanda, acceptedAnswer: { '@type': 'Answer', text: d.risposta } })),
+    }).replace(/</g, '\\u003c')
+  : null;
 
 // Gli esempi dei promemoria che nel brief sono solo un complemento ("del giorno") si leggono dopo il nome.
 const frase = (s: { nome: string; esempio?: string }) =>
@@ -55,6 +66,7 @@ const testimonianze = config.testimonianze.filter((t) =>
 ---
 <Base title={m.seoTitle} description={m.seoDescription}>
   <script is:inline slot="head" type="application/ld+json" set:html={percorso} />
+  {faqMestiere && <script is:inline slot="head" type="application/ld+json" set:html={faqMestiere} />}
   <!-- a. Apertura -->
   <section class="section section--brand s-hero">
     <div class="container">
@@ -66,7 +78,7 @@ const testimonianze = config.testimonianze.filter((t) =>
           <p class="s-breve">{m.breve}</p>
           <details class="more s-more">
             <summary>Leggi di più</summary>
-            <div><p>{completo}</p></div>
+            <div><p>{completo}</p>{giornata && <p>{giornata}</p>}</div>
           </details>
           <DownloadButtons />
         </div>
@@ -101,7 +113,7 @@ const testimonianze = config.testimonianze.filter((t) =>
     <div class="container">
       <div class="section-head">
         <h2 id="scadenze-titolo">I promemoria del tuo mestiere</h2>
-        <p class="lead">Già pronti: li scegli tu quando segni un evento, con la sua data, e li ritrovi fra le scadenze.</p>
+        <p class="lead">Già pronti: li scegli tu quando segni un evento, con la sua data, e li ritrovi fra le scadenze. Sul telefono Android, se lo attivi, il giorno della scadenza goKlient ti avvisa di mattina, anche con l'app chiusa. E con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria, e te li ricorda il telefono.</p>
       </div>
       <ul class="grid grid-3 scadenze">
         {m.scadenze.map((s) => {
@@ -175,6 +187,22 @@ const testimonianze = config.testimonianze.filter((t) =>
       <div class="container">
         <h2 id="testi-titolo" class="s-testi__h">Dicono di goKlient</h2>
         <Testimonianze voci={testimonianze} />
+      </div>
+    </section>
+  )}
+
+  {domande.length > 0 && (
+    <section class="section section--tight" aria-labelledby="domande-titolo">
+      <div class="container container--narrow">
+        <h2 id="domande-titolo">Domande sul tuo mestiere</h2>
+        <div class="faq">
+          {domande.map((d) => (
+            <details>
+              <summary>{d.domanda}</summary>
+              <div><p>{d.risposta}</p></div>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   )}
