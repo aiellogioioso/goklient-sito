@@ -143,7 +143,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per pesca e prodotti ittici",
     sottotitolo: "Il pescato di domani, la consegna del mattino, il listino del giorno.",
     breve: "Ristoranti e pescherie: segni chi sentire per il pescato di domani e lo ritrovi fra le scadenze.",
-    completo: "Nel pesce i tempi sono stretti. Con goKlient hai i ristoranti, le pescherie e la grande distribuzione in una lista sola, con il telefono a un tocco e le consegne in ordine. Per le feste, una lettera pronta per raccogliere le prenotazioni.",
+    completo: "Nel pesce i tempi sono stretti. Con goKlient hai i ristoranti, le pescherie e la grande distribuzione in una lista sola, divisi per tipo: quelli che ti servono li trovi in un attimo, e le consegne restano in ordine. Per le feste c'è una lettera pronta per raccogliere le prenotazioni: scegli i clienti e la mandi tu.",
     clienti: ["Ristorante", "Pescheria", "GDO"],
     scadenze: [
       { nome: "Telefonare", esempio: "Chiedere che pescato serve per domani" },
