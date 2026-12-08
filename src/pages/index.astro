@@ -12,6 +12,37 @@ import { mestieri } from '../data/mestieri';
 import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
 const title = "goKlient - Clienti, proposte d'ordine e preventivi";
+// Scheda della societa' e dell'app per Google (piano SEO del 04/12/2026, nota 74 punto 7).
+// Solo dati gia' scritti sul sito: societa' e prezzi da config. Niente valutazioni o recensioni.
+const sitoHome = Astro.site ?? new URL('https://goklient.app');
+const prezzoNum = (t: string) => t.replace(',', '.');
+// La sede si legge da config.societa.sede ("Via ..., 34070 Comune (GO)"): se cambia forma, l'indirizzo non compare.
+const sedeParti = config.societa?.sede.match(/^(.+), (\d{5}) (.+) \(([A-Z]{2})\)$/) ?? null;
+const schedaGoogle = JSON.stringify([
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Organization',
+    name: config.societa?.ragioneSociale ?? 'goKlient',
+    url: new URL('/', sitoHome).href,
+    logo: new URL('/apple-touch-icon.png', sitoHome).href,
+    email: config.emailInfo,
+    ...(config.societa ? { vatID: `IT${config.societa.partitaIva}` } : {}),
+    ...(sedeParti ? { address: { '@type': 'PostalAddress', streetAddress: sedeParti[1], postalCode: sedeParti[2], addressLocality: sedeParti[3], addressRegion: sedeParti[4], addressCountry: 'IT' } } : {}),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'goKlient',
+    operatingSystem: 'Android',
+    applicationCategory: 'BusinessApplication',
+    inLanguage: 'it-IT',
+    url: new URL('/', sitoHome).href,
+    offers: [
+      { '@type': 'Offer', name: 'Abbonamento mensile', price: prezzoNum(config.prezzi.mensile.ivato), priceCurrency: 'EUR' },
+      { '@type': 'Offer', name: 'Abbonamento annuale', price: prezzoNum(config.prezzi.annuale.ivato), priceCurrency: 'EUR' },
+    ],
+  },
+]).replace(/</g, '\\u003c');
 const description =
   "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
 
@@ -42,9 +73,9 @@ const cinque = [
   {
     icon: 'scadenze',
     titolo: 'Le scadenze, prima che scadano',
-    breve: 'Metti una data al richiamo o alla consegna: la Home ti avvisa per tempo.',
+    breve: 'Metti una data al richiamo o alla consegna: la Home ti avvisa per tempo, e con un tocco la copi nel calendario del telefono.',
     completo:
-      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando.",
+      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se lo attivi, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
     img: null,
   },
   {
@@ -117,6 +148,7 @@ function pezzi(f: Faq): Pezzo[] {
 const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(f));
 ---
 <Base title={title} description={description}>
+  <script is:inline slot="head" type="application/ld+json" set:html={schedaGoogle} />
   <!-- 1.1 Apertura (nuova prima schermata del 13/11/2026) -->
   <section class="section section--brand hero" aria-labelledby="hero-title">
     <div class="container hero__grid">

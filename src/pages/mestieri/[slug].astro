@@ -35,6 +35,17 @@ const imgH = 1395;
 const alt = `Una delle tre lettere che la demo prepara per ${m.nome}: intestazione con lo stemma del mestiere, testo con titoli e colori e una fotografia. Azienda e recapiti sono di fantasia.`;
 
 const vicini = m.vicini.map(perKey);
+// Percorso Home > Mestieri > questo mestiere, per i risultati di Google (piano SEO del 04/12/2026, nota 74 punto 7).
+const sito = Astro.site ?? new URL('https://goklient.app');
+const percorso = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: new URL('/', sito).href },
+    { '@type': 'ListItem', position: 2, name: 'Mestieri', item: new URL('/mestieri', sito).href },
+    { '@type': 'ListItem', position: 3, name: m.nome, item: new URL(`/mestieri/${m.slug}`, sito).href },
+  ],
+}).replace(/</g, '\\u003c');
 
 // Testimonianze (sez. 11): solo quelle del mestiere di questa pagina.
 const norm = (t: string) => t.trim().toLowerCase();
@@ -43,6 +54,7 @@ const testimonianze = config.testimonianze.filter((t) =>
 );
 ---
 <Base title={m.seoTitle} description={m.seoDescription}>
+  <script is:inline slot="head" type="application/ld+json" set:html={percorso} />
   <!-- a. Apertura -->
   <section class="section section--brand s-hero">
     <div class="container">
