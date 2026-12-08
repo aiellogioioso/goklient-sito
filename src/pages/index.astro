@@ -90,7 +90,7 @@ const cinque = [
 // ATTENZIONE (brief, riga 456): sul cloud si dice solo cio' che sta nell'ultimo punto, niente "cifrati con la tua chiave".
 const puntiDati = [
   'Il tuo archivio vive sul tuo apparecchio. Se attivi il cloud, è separato da quello di ogni altro utente: nessuno vede i tuoi clienti.',
-  'La copia di sicurezza su file è cifrata: si apre solo con goKlient, anche se perdi la chiavetta.',
+  'La copia di sicurezza su file è cifrata: non si legge aprendola con un altro programma, ma va custodita come un documento con i dati dei tuoi clienti.',
   'La password della tua casella di posta non viaggia mai nel cloud.',
   'Chi non vuole più ricevere email viene escluso da solo dagli invii di gruppo.',
   'Prima di cancellare un archivio, goKlient fa da sola una copia di sicurezza.',
@@ -399,7 +399,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <p class="lead">Sul tuo apparecchio, nel tuo archivio, con le copie di sicurezza.</p>
           <p>
             L'archivio sta sul tuo apparecchio. Il cloud è una scelta e il tuo archivio è separato da quello di chiunque
-            altro. La copia di sicurezza su file è protetta e si apre solo con goKlient.
+            altro. La copia di sicurezza su file è cifrata: custodiscila come un documento con i dati dei tuoi clienti.
           </p>
           <p class="dati__link">
             <a href="/privacy">Leggi come trattiamo i dati <Icon name="freccia" size={20} /></a>

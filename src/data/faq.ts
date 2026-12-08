@@ -77,7 +77,7 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
     titolo: 'Copie di sicurezza',
     domande: [
       faq('13', `Come faccio una copia di sicurezza?`,
-        `Da Altro, Gestione archivi, Esportazione, "Data Base + foto + firme": scrivi un nome e l'app crea un file unico con clienti, eventi, ordini, listino, email, gruppi, impostazioni, foto e firme. Il file va nella cartella Download/goKlient del telefono ed è cifrato: si apre solo con goKlient. Dopo ogni copia goKlient ti ricorda di portarla anche fuori dal telefono: su una chiavetta, sul computer, in una email a te stesso.`),
+        `Da Altro, Gestione archivi, Esportazione, "Data Base + foto + firme": scrivi un nome e l'app crea un file unico con clienti, eventi, ordini, listino, email, gruppi, impostazioni, foto e firme. Il file va nella cartella Download/goKlient del telefono ed è cifrato: non si legge aprendolo con un altro programma, ma va custodito come un documento con i dati dei tuoi clienti. Dopo ogni copia goKlient ti ricorda di portarla anche fuori dal telefono: su una chiavetta, sul computer, in una email a te stesso.`),
       faq('14', `C'è qualcosa che la copia non contiene?`,
         `Sì, due cose. I documenti delle cartelle Template e Documenti (le lettere in formato Word): si salvano a parte, sempre da Esportazione. E la password della tua casella di posta, che per sicurezza resta solo sull'apparecchio.`),
       faq('15', `Il cloud non basta come copia di sicurezza?`,
