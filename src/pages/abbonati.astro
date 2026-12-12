@@ -1,0 +1,322 @@
+---
+// Pagina di acquisto dell'abbonamento (note 93, 95, 96, 97 della sessione dell'app).
+// Passi: 1. entra con l'account goKlient; 2. scegli mensile o annuale; 3. dati per la fattura (solo Italia);
+// 4. il server apre il pagamento su Stripe. Stripe rimanda qui con ?esito=riuscito|annullato.
+// Prezzi da config.prezzi, dati di accesso da config.accesso. I messaggi di rifiuto li scrive il server.
+import Base from '../layouts/Base.astro';
+import { config } from '../config';
+
+const p = config.prezzi;
+const title = 'Abbonati a goKlient Professional';
+const description = `Abbonati a goKlient Professional: ${p.mensile.imponibile} euro + IVA al mese o ${p.annuale.imponibile} euro + IVA all'anno. Pagamento sicuro con Stripe, fattura a ogni pagamento.`;
+const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB CE CH CL CN CO CR CS CT CZ EN FC FE FG FI FM FR GE GO GR IM IS KR LC LE LI LO LT LU MB MC ME MI MN MO MS MT NA NO NU OR PA PC PD PE PG PI PN PO PR PT PU PV PZ RA RC RE RG RI RN RM RO SA SI SO SP SR SS SU SV TA TE TN TO TP TR TS TV UD VA VB VC VE VI VR VT VV'.split(' ');
+---
+<Base title={title} description={description} finalBlock={false} noindex>
+  <section class="section section--brand ab-hero" aria-labelledby="ab-title">
+    <div class="container container--narrow">
+      <h1 id="ab-title">Abbonati a goKlient Professional</h1>
+      <p class="lead">Tre passi: entri con il tuo account goKlient, scegli il piano, scrivi i dati per la fattura. Poi paghi sulla pagina sicura di Stripe.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Acquisto">
+    <div class="container container--narrow ab" data-config={JSON.stringify(config.accesso)}>
+
+      <!-- Esito del ritorno da Stripe -->
+      <div class="card ab-msg ab-msg--ok" id="esito-riuscito" hidden role="status">
+        <h2>Grazie, il pagamento è andato a buon fine.</h2>
+        <p>L'abbonamento si attiva entro pochi minuti: apri goKlient e lo trovi attivo. La fattura arriva per email.</p>
+      </div>
+      <div class="card ab-msg" id="esito-annullato" hidden role="status">
+        <h2>Pagamento annullato</h2>
+        <p>Non ti è stato addebitato niente. Se vuoi, riprova qui sotto.</p>
+      </div>
+
+      <noscript>
+        <p class="card ab-msg">Per abbonarti serve il JavaScript attivo nel browser.</p>
+      </noscript>
+
+      <!-- 1. Accesso -->
+      <div class="card ab-step" id="passo-accesso">
+        <h2><span class="ab-n" aria-hidden="true">1</span> Entra con il tuo account goKlient</h2>
+        <div id="fuori">
+          <p>Usa la stessa email e la stessa password dell'app.</p>
+          <button type="button" class="btn btn--primary ab-btn" id="entra" disabled>Entra</button>
+          <p class="small">Non hai ancora un account? Lo crei gratis dall'app: <a href="/scarica">scarica goKlient</a>.</p>
+        </div>
+        <div id="dentro" hidden>
+          <p>Sei entrato come <strong id="chi"></strong>. <button type="button" class="ab-link" id="esci">Esci</button></p>
+          <p class="small" id="stato" hidden></p>
+        </div>
+      </div>
+
+      <form id="modulo" class="ab-form" novalidate hidden>
+        <!-- 2. Piano -->
+        <fieldset class="card ab-step">
+          <legend><h2><span class="ab-n" aria-hidden="true">2</span> Scegli il piano</h2></legend>
+          <label class="ab-plan">
+            <input type="radio" name="piano" value="mensile" checked />
+            <span><strong>Mensile</strong>: {p.mensile.imponibile} euro + IVA al mese ({p.mensile.ivato} euro IVA inclusa)</span>
+          </label>
+          <label class="ab-plan">
+            <input type="radio" name="piano" value="annuale" />
+            <span><strong>Annuale</strong>: {p.annuale.imponibile} euro + IVA all'anno ({p.annuale.ivato} euro IVA inclusa), due mesi gratis</span>
+          </label>
+          <p class="small" id="primo-addebito" hidden></p>
+        </fieldset>
+
+        <!-- 3. Fattura -->
+        <fieldset class="card ab-step">
+          <legend><h2><span class="ab-n" aria-hidden="true">3</span> Dati per la fattura</h2></legend>
+          <p class="small">goKlient per ora si acquista solo dall'Italia. La fattura elettronica arriva a ogni pagamento.
+            Come trattiamo questi dati lo trovi nell'<a href="/privacy">informativa sulla privacy</a>.</p>
+          <div class="ab-tipo" role="radiogroup" aria-label="Chi compra">
+            <label><input type="radio" name="tipo" value="privato" checked /> Privato</label>
+            <label><input type="radio" name="tipo" value="azienda" /> Azienda o partita IVA</label>
+          </div>
+
+          <label class="ab-field" for="f-nome"><span id="l-nome">Nome e cognome</span>
+            <input id="f-nome" name="nome" autocomplete="name" required />
+          </label>
+          <label class="ab-field" data-solo="azienda" for="f-piva" hidden>Partita IVA
+            <input id="f-piva" name="partitaIva" inputmode="numeric" maxlength="13" />
+          </label>
+          <label class="ab-field" for="f-cf"><span id="l-cf">Codice fiscale</span>
+            <input id="f-cf" name="codiceFiscale" maxlength="16" autocapitalize="characters" />
+          </label>
+          <label class="ab-field" data-solo="azienda" for="f-sdi" hidden>Codice destinatario (SDI), se lo hai
+            <input id="f-sdi" name="codiceDestinatario" maxlength="7" autocapitalize="characters" />
+          </label>
+          <label class="ab-field" for="f-ind">Indirizzo (via e numero)
+            <input id="f-ind" name="indirizzo" autocomplete="street-address" required />
+          </label>
+          <div class="ab-row">
+            <label class="ab-field ab-cap" for="f-cap">CAP
+              <input id="f-cap" name="cap" inputmode="numeric" maxlength="5" autocomplete="postal-code" required />
+            </label>
+            <label class="ab-field ab-com" for="f-com">Comune
+              <input id="f-com" name="comune" autocomplete="address-level2" required />
+            </label>
+            <label class="ab-field ab-prov" for="f-prov">Provincia
+              <select id="f-prov" name="provincia" required>
+                <option value="">--</option>
+                {province.map((x) => <option value={x}>{x}</option>)}
+              </select>
+            </label>
+          </div>
+          <p class="ab-paese">Paese: <strong>Italia</strong></p>
+        </fieldset>
+
+        <!-- 4. Pagamento -->
+        <div class="card ab-step">
+          <h2><span class="ab-n" aria-hidden="true">4</span> Paga con Stripe</h2>
+          <p class="small">Con l'abbonamento accetti le <a href="/condizioni">condizioni d'uso</a>.</p>
+          <div class="ab-clausole" data-solo="azienda" hidden>
+            <p><strong>Solo per aziende e professionisti.</strong> Per legge (artt. 1341 e 1342 del Codice civile) devi
+              approvare in modo specifico queste clausole delle <a href="/condizioni">condizioni d'uso</a>:</p>
+            <ul class="small">
+              <li>5.3 rinnovo automatico e mancato rimborso dei periodi pagati;</li>
+              <li>10 sospensione della sincronizzazione nel cloud;</li>
+              <li>12 sospensione e chiusura dell'account, mancato rimborso;</li>
+              <li>13 modifiche alle funzioni;</li>
+              <li>14 cessione del contratto da parte di goKlient;</li>
+              <li>16 esclusione di responsabilità per forza maggiore;</li>
+              <li>17 limitazione di responsabilità;</li>
+              <li>18 modifiche alle condizioni e ai prezzi;</li>
+              <li>19 foro di Gorizia.</li>
+            </ul>
+            <label class="ab-check"><input type="checkbox" name="clausoleApprovate" value="si" />
+              <span>Approvo specificamente le clausole elencate qui sopra.</span></label>
+            <p class="small">Per confermare ti mandiamo un codice all'email del tuo account.</p>
+            <button type="button" class="btn btn--ghost ab-btn" id="manda-codice">Mandami il codice</button>
+            <label class="ab-field" for="f-codice" id="riga-codice" hidden>Codice ricevuto per email
+              <input id="f-codice" name="codiceClausole" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+            </label>
+          </div>
+          <p class="ab-msg ab-msg--warn" id="avviso" hidden role="alert"></p>
+          <button type="submit" class="btn btn--primary ab-btn" id="paga">Vai al pagamento</button>
+          <p class="small">Sulla pagina di Stripe scrivi i dati della carta: goKlient non li vede.</p>
+        </div>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { Accesso, messaggioPer, type ConfigAccesso } from '../scripts/accesso';
+
+  const radice = document.querySelector<HTMLElement>('.ab')!;
+  const cfg = JSON.parse(radice.dataset.config!) as ConfigAccesso;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const modulo = $<HTMLFormElement>('modulo');
+  const avviso = $('avviso');
+
+  // Esito del ritorno da Stripe
+  const esito = new URLSearchParams(location.search).get('esito');
+  if (esito === 'riuscito') $('esito-riuscito').hidden = false;
+  if (esito === 'annullato') $('esito-annullato').hidden = false;
+
+  // Privato / azienda: cambiano etichette e campi
+  function aggiornaTipo() {
+    const azienda = (modulo.elements.namedItem('tipo') as RadioNodeList).value === 'azienda';
+    document.querySelectorAll<HTMLElement>('[data-solo="azienda"]').forEach((el) => (el.hidden = !azienda));
+    $('l-nome').textContent = azienda ? 'Ragione sociale' : 'Nome e cognome';
+    $('l-cf').textContent = azienda ? 'Codice fiscale, se diverso dalla partita IVA' : 'Codice fiscale';
+  }
+  modulo.querySelectorAll('input[name="tipo"]').forEach((el) => el.addEventListener('change', aggiornaTipo));
+
+  function dataIt(iso: string) {
+    const [a, m, g] = iso.slice(0, 10).split('-');
+    return `${g}/${m}/${a}`;
+  }
+
+  function mostraAvviso(testo: string, campo?: string) {
+    avviso.textContent = testo;
+    avviso.hidden = false;
+    modulo.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    const el = campo ? (modulo.elements.namedItem(campo) as HTMLElement | null) : null;
+    if (el) {
+      el.setAttribute('aria-invalid', 'true');
+      el.focus();
+    } else {
+      avviso.scrollIntoView({ block: 'center' });
+    }
+  }
+
+  const accesso = new Accesso(cfg);
+
+  async function avvia() {
+    let account = null;
+    try {
+      account = await accesso.avvia();
+    } catch {
+      mostraAvviso("L'accesso non è riuscito. Riprova.");
+    }
+    $<HTMLButtonElement>('entra').disabled = false;
+    if (!account) return;
+
+    $('fuori').hidden = true;
+    $('dentro').hidden = false;
+    $('chi').textContent = account.username || account.name || '';
+    modulo.hidden = false;
+
+    // Stato dell'account (fase "stato", nota 97): se il server non la conosce ancora, si va avanti senza.
+    const st = await accesso.chiama({ fase: 'stato' });
+    if (st.http === 200 && st.status === 'ok') {
+      if (st.abbonato) {
+        $('stato').textContent = '';
+        $('stato').append('Hai già un abbonamento attivo: lo gestisci dalla ');
+        const a = document.createElement('a');
+        a.href = '/account';
+        a.textContent = 'pagina del tuo account';
+        $('stato').append(a, '.');
+        $('stato').hidden = false;
+        modulo.hidden = true;
+      } else if (typeof st.scadenzaProva === 'string') {
+        $('primo-addebito').textContent = `Sei in prova fino al ${dataIt(st.scadenzaProva)}: il primo addebito sarà il ${dataIt(st.scadenzaProva)}, non prima.`;
+        $('primo-addebito').hidden = false;
+      }
+    }
+  }
+
+  $('manda-codice').addEventListener('click', async () => {
+    avviso.hidden = true;
+    const b = $<HTMLButtonElement>('manda-codice');
+    b.disabled = true;
+    const r = await accesso.chiama({ fase: 'codice_clausole' });
+    b.disabled = false;
+    if (r.http === 200 && r.status === 'ok') {
+      $('riga-codice').hidden = false;
+      b.textContent = 'Mandami un altro codice';
+      $<HTMLInputElement>('f-codice').focus();
+    } else {
+      mostraAvviso(messaggioPer(r));
+    }
+  });
+
+  $('entra').addEventListener('click', () => accesso.entra());
+  $('esci').addEventListener('click', () => accesso.esci());
+
+  modulo.addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    avviso.hidden = true;
+    const f = new FormData(modulo);
+    const v = (k: string) => String(f.get(k) ?? '').trim();
+    const tipo = v('tipo');
+    const fattura: Record<string, string> = {
+      tipo,
+      nome: v('nome'),
+      indirizzo: v('indirizzo'),
+      cap: v('cap'),
+      comune: v('comune'),
+      provincia: v('provincia'),
+    };
+    if (v('codiceFiscale')) fattura.codiceFiscale = v('codiceFiscale');
+    const corpo: Record<string, unknown> = { fase: 'acquisto', piano: v('piano'), fattura };
+    if (tipo === 'azienda') {
+      if (v('partitaIva')) fattura.partitaIva = v('partitaIva');
+      if (v('codiceDestinatario')) fattura.codiceDestinatario = v('codiceDestinatario');
+      if (!v('clausoleApprovate')) return mostraAvviso('Per abbonarti come azienda devi approvare le clausole elencate.', 'clausoleApprovate');
+      if (!/^\d{6}$/.test(v('codiceClausole'))) return mostraAvviso('Scrivi il codice di 6 cifre che ti abbiamo mandato per email.', $('riga-codice').hidden ? undefined : 'codiceClausole');
+      corpo.clausole = { approvate: true, codice: v('codiceClausole') };
+    }
+
+    // Controllo minimo prima di chiamare: il controllo vero lo fa il server.
+    const manca = ['nome', ...(tipo === 'azienda' ? ['partitaIva'] : ['codiceFiscale']), 'indirizzo', 'cap', 'comune', 'provincia'].find((k) => !v(k));
+    if (manca) return mostraAvviso('Manca un dato per la fattura: completalo e riprova.', manca);
+
+    const paga = $<HTMLButtonElement>('paga');
+    paga.disabled = true;
+    paga.textContent = 'Un momento…';
+    const r = await accesso.chiama(corpo);
+    if (r.http === 200 && r.status === 'ok' && typeof r.url === 'string') {
+      window.location.href = r.url;
+      return;
+    }
+    paga.disabled = false;
+    paga.textContent = 'Vai al pagamento';
+    if (r.http === 401) {
+      mostraAvviso(messaggioPer(r));
+      $('fuori').hidden = false;
+      $('dentro').hidden = true;
+      return;
+    }
+    mostraAvviso(messaggioPer(r), typeof r.campo === 'string' ? r.campo : undefined);
+  });
+
+  aggiornaTipo();
+  avvia();
+</script>
+
+<style>
+  .ab [hidden] { display: none !important; }
+  .ab-hero h1 { margin-bottom: 0.3em; }
+  .ab { display: grid; gap: 20px; }
+  .ab-step h2, .ab-step legend h2 { font-size: 1.25rem; display: flex; gap: 10px; align-items: center; margin: 0 0 0.6em; }
+  fieldset.ab-step { border: 1px solid var(--line); margin: 0; min-width: 0; }
+  fieldset.ab-step legend { padding: 0; float: left; width: 100%; }
+  fieldset.ab-step legend + * { clear: both; }
+  .ab-n { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--brand-strong); color: var(--on-brand); font-size: 1rem; flex: none; }
+  .ab-form { display: grid; gap: 20px; }
+  .ab-btn { min-height: 48px; width: 100%; justify-content: center; }
+  @media (min-width: 640px) { .ab-btn { width: auto; } }
+  .ab-link { background: none; border: 0; padding: 8px 4px; min-height: 44px; color: var(--brand-strong); text-decoration: underline; font: inherit; cursor: pointer; }
+  .ab-plan { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; min-height: 44px; cursor: pointer; }
+  .ab-plan input, .ab-tipo input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--brand-strong); }
+  .ab-tipo { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-bottom: 12px; }
+  .ab-tipo label { display: flex; gap: 8px; align-items: center; min-height: 44px; cursor: pointer; }
+  .ab-field { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 600; }
+  .ab-field input, .ab-field select { font: inherit; font-weight: 400; min-height: 48px; padding: 10px 12px; border: 1px solid var(--ink-3); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box; }
+  .ab-field input:focus, .ab-field select:focus { outline: 3px solid var(--brand-light); border-color: var(--brand-strong); }
+  .ab-field [aria-invalid='true'] { border-color: var(--red); border-width: 2px; }
+  .ab-row { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
+  @media (min-width: 560px) { .ab-row { grid-template-columns: 8rem 1fr 7rem; } }
+  .ab-paese { margin: 4px 0 0; }
+  .ab-clausole { border-top: 1px solid var(--line); padding-top: 12px; margin: 12px 0; }
+  .ab-clausole ul { margin: 0 0 12px; padding-left: 1.2em; }
+  .ab-check { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; cursor: pointer; margin-bottom: 8px; }
+  .ab-check input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--brand-strong); }
+  .ab-msg h2 { font-size: 1.2rem; margin: 0 0 0.4em; }
+  .ab-msg--ok { border-left: 6px solid var(--green); }
+  .ab-msg--warn { border-left: 6px solid var(--orange); padding: 12px 14px; background: var(--surface-2); border-radius: var(--radius-sm); }
+</style>
