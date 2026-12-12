@@ -68,7 +68,8 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
         <!-- 3. Fattura -->
         <fieldset class="card ab-step">
           <legend><h2><span class="ab-n" aria-hidden="true">3</span> Dati per la fattura</h2></legend>
-          <p class="small">goKlient per ora si acquista solo dall'Italia. La fattura elettronica arriva a ogni pagamento.</p>
+          <p class="small">goKlient per ora si acquista solo dall'Italia. La fattura elettronica arriva a ogni pagamento.
+            Come trattiamo questi dati lo trovi nell'<a href="/privacy">informativa sulla privacy</a>.</p>
           <div class="ab-tipo" role="radiogroup" aria-label="Chi compra">
             <label><input type="radio" name="tipo" value="privato" checked /> Privato</label>
             <label><input type="radio" name="tipo" value="azienda" /> Azienda o partita IVA</label>
@@ -109,7 +110,29 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
         <!-- 4. Pagamento -->
         <div class="card ab-step">
           <h2><span class="ab-n" aria-hidden="true">4</span> Paga con Stripe</h2>
-          <p class="placeholder">[Accettazione delle condizioni d'uso: testo e casella in attesa dello studio legale]</p>
+          <p class="small">Con l'abbonamento accetti le <a href="/condizioni">condizioni d'uso</a>.</p>
+          <div class="ab-clausole" data-solo="azienda" hidden>
+            <p><strong>Solo per aziende e professionisti.</strong> Per legge (artt. 1341 e 1342 del Codice civile) devi
+              approvare in modo specifico queste clausole delle <a href="/condizioni">condizioni d'uso</a>:</p>
+            <ul class="small">
+              <li>5.3 rinnovo automatico e mancato rimborso dei periodi pagati;</li>
+              <li>10 sospensione della sincronizzazione nel cloud;</li>
+              <li>12 sospensione e chiusura dell'account, mancato rimborso;</li>
+              <li>13 modifiche alle funzioni;</li>
+              <li>14 cessione del contratto da parte di goKlient;</li>
+              <li>16 esclusione di responsabilità per forza maggiore;</li>
+              <li>17 limitazione di responsabilità;</li>
+              <li>18 modifiche alle condizioni e ai prezzi;</li>
+              <li>19 foro di Gorizia.</li>
+            </ul>
+            <label class="ab-check"><input type="checkbox" name="clausoleApprovate" value="si" />
+              <span>Approvo specificamente le clausole elencate qui sopra.</span></label>
+            <p class="small">Per confermare ti mandiamo un codice all'email del tuo account.</p>
+            <button type="button" class="btn btn--ghost ab-btn" id="manda-codice">Mandami il codice</button>
+            <label class="ab-field" for="f-codice" id="riga-codice" hidden>Codice ricevuto per email
+              <input id="f-codice" name="codiceClausole" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+            </label>
+          </div>
           <p class="ab-msg ab-msg--warn" id="avviso" hidden role="alert"></p>
           <button type="submit" class="btn btn--primary ab-btn" id="paga">Vai al pagamento</button>
           <p class="small">Sulla pagina di Stripe scrivi i dati della carta: goKlient non li vede.</p>
@@ -196,6 +219,21 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
     }
   }
 
+  $('manda-codice').addEventListener('click', async () => {
+    avviso.hidden = true;
+    const b = $<HTMLButtonElement>('manda-codice');
+    b.disabled = true;
+    const r = await accesso.chiama({ fase: 'codice_clausole' });
+    b.disabled = false;
+    if (r.http === 200 && r.status === 'ok') {
+      $('riga-codice').hidden = false;
+      b.textContent = 'Mandami un altro codice';
+      $<HTMLInputElement>('f-codice').focus();
+    } else {
+      mostraAvviso(messaggioPer(r));
+    }
+  });
+
   $('entra').addEventListener('click', () => accesso.entra());
   $('esci').addEventListener('click', () => accesso.esci());
 
@@ -214,9 +252,13 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
       provincia: v('provincia'),
     };
     if (v('codiceFiscale')) fattura.codiceFiscale = v('codiceFiscale');
+    const corpo: Record<string, unknown> = { fase: 'acquisto', piano: v('piano'), fattura };
     if (tipo === 'azienda') {
       if (v('partitaIva')) fattura.partitaIva = v('partitaIva');
       if (v('codiceDestinatario')) fattura.codiceDestinatario = v('codiceDestinatario');
+      if (!v('clausoleApprovate')) return mostraAvviso('Per abbonarti come azienda devi approvare le clausole elencate.', 'clausoleApprovate');
+      if (!/^\d{6}$/.test(v('codiceClausole'))) return mostraAvviso('Scrivi il codice di 6 cifre che ti abbiamo mandato per email.', $('riga-codice').hidden ? undefined : 'codiceClausole');
+      corpo.clausole = { approvate: true, codice: v('codiceClausole') };
     }
 
     // Controllo minimo prima di chiamare: il controllo vero lo fa il server.
@@ -226,7 +268,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
     const paga = $<HTMLButtonElement>('paga');
     paga.disabled = true;
     paga.textContent = 'Un momento…';
-    const r = await accesso.chiama({ fase: 'acquisto', piano: v('piano'), fattura });
+    const r = await accesso.chiama(corpo);
     if (r.http === 200 && r.status === 'ok' && typeof r.url === 'string') {
       window.location.href = r.url;
       return;
@@ -247,6 +289,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
 </script>
 
 <style>
+  .ab [hidden] { display: none !important; }
   .ab-hero h1 { margin-bottom: 0.3em; }
   .ab { display: grid; gap: 20px; }
   .ab-step h2, .ab-step legend h2 { font-size: 1.25rem; display: flex; gap: 10px; align-items: center; margin: 0 0 0.6em; }
@@ -269,6 +312,10 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
   .ab-row { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
   @media (min-width: 560px) { .ab-row { grid-template-columns: 8rem 1fr 7rem; } }
   .ab-paese { margin: 4px 0 0; }
+  .ab-clausole { border-top: 1px solid var(--line); padding-top: 12px; margin: 12px 0; }
+  .ab-clausole ul { margin: 0 0 12px; padding-left: 1.2em; }
+  .ab-check { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; cursor: pointer; margin-bottom: 8px; }
+  .ab-check input { width: 22px; height: 22px; margin-top: 2px; flex: none; accent-color: var(--brand-strong); }
   .ab-msg h2 { font-size: 1.2rem; margin: 0 0 0.4em; }
   .ab-msg--ok { border-left: 6px solid var(--green); }
   .ab-msg--warn { border-left: 6px solid var(--orange); padding: 12px 14px; background: var(--surface-2); border-radius: var(--radius-sm); }
