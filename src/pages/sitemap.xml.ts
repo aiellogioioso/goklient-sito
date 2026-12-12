@@ -13,6 +13,7 @@ const pagine = [
   '/assistenza',
   '/privacy',
   '/condizioni',
+  '/accordo-trattamento-dati',
   '/elimina-account',
   ...mestieri.map((m) => `/mestieri/${m.slug}`),
 ];
