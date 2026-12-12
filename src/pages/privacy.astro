@@ -1,113 +1,37 @@
 ---
 // Informativa sulla privacy. Indirizzo fisso gia' dato a Google Play: /privacy (non cambiare).
-// Il testo definitivo e' in revisione (brief, sez. 8). Il riassunto usa solo frasi gia' presenti nel brief
-// (1.6 "I tuoi dati restano tuoi" e domande frequenti 7-10; "Che cosa ci arriva" = domanda 9 del brief 16/11).
+// Testo dello studio legale, identico al docx: lo genera _docs/legali/gen_html_sito.py nel repository dell'app.
+// Non correggere il testo qui: si rigenera dal documento.
 import Base from '../layouts/Base.astro';
-import Icon from '../components/Icon.astro';
-import { config } from '../config';
+import testo from '../legali/privacy.html?raw';
 ---
 <Base
   title="Informativa sulla privacy - goKlient"
-  description="Come goKlient tratta i dati: archivio sul tuo apparecchio, cloud su server in Italia, email dalla tua casella, nessuna pubblicità."
+  description="Come goKlient tratta i dati: archivio sul tuo apparecchio, cloud facoltativo in Italia, email dalla tua casella, nessuna pubblicità."
 >
   <section class="section section--brand lg-hero">
     <div class="container container--narrow">
       <span class="eyebrow">I tuoi dati</span>
-      <h1>Informativa sulla privacy</h1>
-      <p class="lead">Il testo definitivo è in revisione e sarà pubblicato su questa pagina.</p>
+      <h1>Informativa sulla privacy di goKlient</h1>
     </div>
   </section>
 
-  <section class="section section--tight" aria-labelledby="breve-title">
+  <section class="section section--tight">
     <div class="container container--narrow">
-      <h2 id="breve-title">In breve, come goKlient tratta i dati</h2>
-      <p class="muted">Un riassunto, in attesa del testo completo.</p>
-
-      <ul class="lg-points">
-        <li class="card">
-          <span class="icon-dot"><Icon name="telefono" /></span>
-          <div>
-            <h3>L'archivio sta sul tuo apparecchio</h3>
-            <p>I dati dei tuoi clienti stanno sul tuo apparecchio, nell'archivio di goKlient.</p>
-          </div>
-        </li>
-        <li class="card">
-          <span class="icon-dot"><Icon name="sync" /></span>
-          <div>
-            <h3>Il cloud è facoltativo</h3>
-            <p>
-              Se lo attivi, il tuo archivio sta su server Microsoft Azure in Italia, con il disco cifrato, e viaggia su
-              una connessione protetta. È separato da quello di ogni altro utente: nessuno vede i tuoi clienti.
-              Lo apriamo solo per la manutenzione del servizio: non consultiamo i tuoi dati e non li trasmettiamo a nessuno.
-            </p>
-          </div>
-        </li>
-        <li class="card">
-          <span class="icon-dot"><Icon name="email" /></span>
-          <div>
-            <h3>Le email partono dalla tua casella</h3>
-            <p>Scrivi ai clienti dalla tua casella di posta. La password della tua casella non viaggia mai nel cloud.</p>
-          </div>
-        </li>
-        <li class="card">
-          <span class="icon-dot"><Icon name="aiuto" /></span>
-          <div>
-            <h3>Che cosa ci arriva</h3>
-            <p>
-              I dati dei tuoi clienti no, a meno che tu non attivi il cloud. Ci arrivano l'email del tuo account e, per
-              ogni apparecchio che usi, marca, modello, versione dell'app e data dell'ultimo uso: servono per la licenza e
-              per il limite di {config.prezzi.apparecchi} apparecchi. Quando l'app si blocca, ci arriva in automatico una
-              segnalazione tecnica (che cosa si è bloccato, versione dell'app, modello dell'apparecchio), senza dati dei
-              tuoi clienti. Se usi "Segnala via email", sei tu a mandarci il messaggio.
-            </p>
-          </div>
-        </li>
-        <li class="card">
-          <span class="icon-dot"><Icon name="spunta" /></span>
-          <div>
-            <h3>Nessuna pubblicità</h3>
-            <p>goKlient non mostra pubblicità.</p>
-          </div>
-        </li>
-        <li class="card">
-          <span class="icon-dot"><Icon name="persona" /></span>
-          <div>
-            <h3>I dati dei tuoi clienti</h3>
-            <p>Verso i tuoi clienti il titolare del trattamento sei tu.</p>
-          </div>
-        </li>
-        <li class="card">
-          <span class="icon-dot"><Icon name="cestino" /></span>
-          <div>
-            <h3>Eliminare l'account e i dati</h3>
-            <p>Puoi eliminare il tuo account goKlient e i dati nel cloud dall'app, oppure chiedercelo per email.</p>
-            <p><a href="/elimina-account">Come eliminare l'account</a></p>
-          </div>
-        </li>
-      </ul>
-    </div>
-  </section>
-
-  <section class="section section--tight section--alt" aria-labelledby="testo-title">
-    <div class="container container--narrow">
-      <h2 id="testo-title">Il testo completo</h2>
-      <div class="placeholder lg-placeholder">
-        [Testo dell'informativa sulla privacy: in revisione, da pubblicare prima del lancio]
-      </div>
+      <div class="lg-testo" set:html={testo} />
+      <p class="muted lg-links"><a href="/condizioni">Condizioni d'uso</a> · <a href="/accordo-trattamento-dati">Accordo sul trattamento dei dati</a> · <a href="/elimina-account">Come eliminare l'account</a></p>
     </div>
   </section>
 </Base>
 
 <style>
-  .lg-hero h1 { margin-bottom: 0.3em; }
-  .lg-hero .lead { margin: 0; }
-
-  .lg-points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; }
-  .lg-points li { margin: 0; display: grid; gap: 4px 20px; }
-  .lg-points .icon-dot { margin-bottom: 6px; }
-  .lg-points h3 { font-size: 1.2rem; }
-  .lg-points p { margin-bottom: 0.5em; }
-  .lg-points p:last-child { margin-bottom: 0; }
-  @media (min-width: 640px) { .lg-points li { grid-template-columns: auto 1fr; } }
-
+  .lg-hero h1 { margin: 0; }
+  .lg-testo :global(h2) { margin-top: 1.6em; scroll-margin-top: 80px; }
+  .lg-testo :global(h3) { margin-top: 1.2em; font-size: 1.15rem; scroll-margin-top: 80px; }
+  .lg-testo :global(ul) { padding-left: 1.3em; }
+  .lg-testo :global(li) { margin-bottom: 0.4em; }
+  .lg-testo :global(.lg-data) { color: var(--muted, inherit); }
+  .lg-testo :global(p), .lg-testo :global(li) { overflow-wrap: anywhere; }
+  .lg-testo :global(span.placeholder) { display: inline; padding: 1px 6px; margin: 0; }
+  .lg-links { margin-top: 32px; }
 </style>
