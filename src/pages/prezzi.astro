@@ -1,4 +1,5 @@
 ---
+import SceltaMestiere from '../components/SceltaMestiere.astro';
 // Pagina Prezzi (brief: sez. 5 punto 10, testi B10, cosa NON e' dalla sez. 4).
 // Un solo piano. Prezzi e numeri da config.prezzi.
 import Base from '../layouts/Base.astro';
@@ -70,7 +71,7 @@ const fraseWindows = config.windowsDisponibile
           </li>
           <li>
             <strong>Tutte le funzioni:</strong> clienti, scadenze, listino, proposte d'ordine, preventivi in PDF, email ai clienti,
-            lettura del biglietto da visita, 25 mestieri pronti. Nessuna funzione a pagamento a parte.
+            lettura del biglietto da visita, 28 mestieri pronti. Nessuna funzione a pagamento a parte.
           </li>
           <li>
             <strong>Fino a {p.apparecchi} apparecchi:</strong> la licenza è della tua azienda e vale su telefoni e tablet Android e sui
@@ -120,6 +121,7 @@ const fraseWindows = config.windowsDisponibile
       </div>
     </div>
   </section>
+  <SceltaMestiere />
 </Base>
 
 <style>
