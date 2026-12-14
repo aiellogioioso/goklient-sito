@@ -36,6 +36,7 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
         </div>
       </div>
 
+      <p class="ac-msg ac-msg--ok ac-esito" id="esito-portale" role="status" hidden></p>
       <p class="ac-msg ac-msg--warn" id="avviso" role="alert" hidden></p>
 
       <!-- Abbonamento -->
@@ -45,9 +46,14 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
         <p id="ab-prova" hidden></p>
         <p id="ab-compra" hidden><a class="btn btn--primary ac-btn" href="/abbonati">Abbonati</a></p>
         <div id="ab-portale">
-          <p class="small">Su una pagina sicura di Stripe cambi la carta e disdici. Se disdici, goKlient resta attivo fino alla
+          <p class="small">Le operazioni si fanno su una pagina sicura di Stripe. Se disdici, goKlient resta attivo fino alla
             fine del periodo già pagato.</p>
-          <button type="button" class="btn btn--ghost ac-btn" id="portale">Carta e disdetta</button>
+          <div class="ac-azioni">
+            <button type="button" class="btn btn--ghost ac-btn" data-azione="carta">Cambia la carta</button>
+            <button type="button" class="btn btn--ghost ac-btn" data-azione="disdetta">Disdici l'abbonamento</button>
+            <button type="button" class="btn btn--ghost ac-btn" data-azione="">Tutte le opzioni su Stripe</button>
+          </div>
+          <p class="small">Per tornare qui dalla pagina di Stripe, tocca il nome goKlient in alto a sinistra.</p>
         </div>
       </div>
 
@@ -171,17 +177,20 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
   $('entra').addEventListener('click', () => accesso.entra());
   $('esci').addEventListener('click', () => accesso.esci());
 
-  // Portale di Stripe
-  $('portale').addEventListener('click', async () => {
+  // Portale di Stripe (nota 109): "carta" e "disdetta" aprono solo quell'operazione e tornano qui da soli;
+  // senza azione si apre il portale intero. Finche' il server non conosce "azione", apre sempre il portale intero.
+  const pulsantiPortale = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-azione]'));
+  pulsantiPortale.forEach((b) => b.addEventListener('click', async () => {
     avviso.hidden = true;
-    const b = $<HTMLButtonElement>('portale');
-    b.disabled = true;
-    const r = await accesso.chiama({ fase: 'portale' });
+    pulsantiPortale.forEach((x) => (x.disabled = true));
+    const corpo: Record<string, unknown> = { fase: 'portale' };
+    if (b.dataset.azione) corpo.azione = b.dataset.azione;
+    const r = await accesso.chiama(corpo);
     if (r.http === 200 && r.status === 'ok' && typeof r.url === 'string') {
       window.location.href = r.url;
       return;
     }
-    b.disabled = false;
+    pulsantiPortale.forEach((x) => (x.disabled = false));
     if (r.http === 401) return fuori(messaggioPer(r));
     if (r.code === 'senza_abbonamento') {
       $('ab-stato').textContent = 'Non hai un abbonamento attivo.';
@@ -190,7 +199,16 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
       return;
     }
     mostraAvviso(messaggioPer(r));
-  });
+  }));
+
+  // Ritorno automatico da Stripe dopo un'operazione singola
+  const esitoPortale = new URLSearchParams(location.search).get('esito');
+  if (esitoPortale === 'carta' || esitoPortale === 'disdetta') {
+    $('esito-portale').textContent = esitoPortale === 'carta'
+      ? 'La carta è aggiornata.'
+      : 'Hai disdetto: goKlient resta attivo fino alla fine del periodo già pagato, poi non si rinnova.';
+    $('esito-portale').hidden = false;
+  }
 
   // Recesso in due passi: "Recedi dal contratto qui", poi "Conferma recesso"
   $('rec-apri').addEventListener('click', () => {
@@ -252,4 +270,7 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
   .ac-msg--warn { border-left: 6px solid var(--orange); padding: 12px 14px; background: var(--surface-2); border-radius: var(--radius-sm); margin: 0; }
   .ac-recesso p { overflow-wrap: anywhere; }
   .ac-fondo { margin: 0; }
+  .ac-azioni { display: grid; gap: 10px; margin: 8px 0 12px; }
+  @media (min-width: 640px) { .ac-azioni { display: flex; flex-wrap: wrap; } }
+  .ac-esito { margin: 0; background: var(--surface); border-radius: var(--radius-sm); }
 </style>
