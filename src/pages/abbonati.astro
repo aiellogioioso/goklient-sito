@@ -178,14 +178,25 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
     return `${g}/${m}/${a}`;
   }
 
+  // Il messaggio compare vicino al pulsante e, se riguarda un campo, anche sotto il campo, dove va il cursore:
+  // altrimenti chi viene portato sul campo non lo vede (prova del 14/12, partita IVA).
   function mostraAvviso(testo: string, campo?: string) {
     avviso.textContent = testo;
     avviso.hidden = false;
     modulo.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+    modulo.querySelectorAll('.ab-campo-msg').forEach((el) => el.remove());
     const el = campo ? (modulo.elements.namedItem(campo) as HTMLElement | null) : null;
-    if (el) {
+    if (el && !(el instanceof RadioNodeList)) {
+      const msg = document.createElement('span');
+      msg.className = 'ab-campo-msg';
+      msg.id = `msg-${campo}`;
+      msg.textContent = testo;
+      el.insertAdjacentElement('afterend', msg);
       el.setAttribute('aria-invalid', 'true');
+      el.setAttribute('aria-describedby', msg.id);
       el.focus();
+      el.scrollIntoView({ block: 'center' });
+      el.addEventListener('input', () => { msg.remove(); el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }, { once: true });
     } else {
       avviso.scrollIntoView({ block: 'center' });
     }
@@ -350,6 +361,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
   @media (min-width: 560px) { .ab-row { grid-template-columns: 8rem 1fr 7rem; } }
   .ab-paese { margin: 4px 0 0; }
   .ab-nota { font-weight: 400; }
+  .ab :global(.ab-campo-msg) { display: block; font-weight: 600; color: var(--ink); background: var(--surface-2); border-left: 4px solid var(--orange); padding: 6px 10px; border-radius: var(--radius-sm); }
   .ab-clausole { border-top: 1px solid var(--line); padding-top: 12px; margin: 12px 0; }
   .ab-clausole ul { margin: 0 0 12px; padding-left: 1.2em; }
   .ab-check { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; cursor: pointer; margin-bottom: 8px; }
