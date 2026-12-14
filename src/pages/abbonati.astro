@@ -133,6 +133,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
             <button type="button" class="btn btn--ghost ab-btn" id="manda-codice">Mandami il codice</button>
             <label class="ab-field" for="f-codice" id="riga-codice" hidden>Codice ricevuto per email
               <input id="f-codice" name="codiceClausole" inputmode="numeric" maxlength="6" autocomplete="one-time-code" />
+              <span class="small ab-nota" id="codice-inviato" role="status" hidden></span>
             </label>
           </div>
           <p class="ab-msg ab-msg--warn" id="avviso" hidden role="alert"></p>
@@ -226,6 +227,14 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
     }
   }
 
+  // Promemoria (solo in questa scheda) dell'ultimo codice delle clausole accettato dal server
+  function clausoleVerificateIl(): number {
+    try { return Number(sessionStorage.getItem('gk-clausole-ok') ?? 0); } catch { return 0; }
+  }
+  function segnaClausoleVerificate() {
+    try { sessionStorage.setItem('gk-clausole-ok', String(Date.now())); } catch { /* niente: si richiede il codice */ }
+  }
+
   $('manda-codice').addEventListener('click', async () => {
     avviso.hidden = true;
     const b = $<HTMLButtonElement>('manda-codice');
@@ -235,6 +244,10 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
     if (r.http === 200 && r.status === 'ok') {
       $('riga-codice').hidden = false;
       b.textContent = 'Mandami un altro codice';
+      const dove = typeof r.indirizzo === 'string' ? ` a ${r.indirizzo}` : ' all\'email del tuo account';
+      const quanto = typeof r.minuti === 'number' ? ` Vale ${r.minuti} minuti.` : '';
+      $('codice-inviato').textContent = `Ti abbiamo mandato il codice${dove}.${quanto} Se non lo trovi, guarda anche nella posta indesiderata.`;
+      $('codice-inviato').hidden = false;
       $<HTMLInputElement>('f-codice').focus();
     } else {
       mostraAvviso(messaggioPer(r));
@@ -264,8 +277,12 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
       if (v('partitaIva')) fattura.partitaIva = v('partitaIva');
       if (v('codiceDestinatario')) fattura.codiceDestinatario = v('codiceDestinatario');
       if (!v('clausoleApprovate')) return mostraAvviso('Per abbonarti come azienda devi approvare le clausole elencate.', 'clausoleApprovate');
-      if (!/^\d{6}$/.test(v('codiceClausole'))) return mostraAvviso('Scrivi il codice di 6 cifre che ti abbiamo mandato per email.', $('riga-codice').hidden ? undefined : 'codiceClausole');
-      corpo.clausole = { approvate: true, codice: v('codiceClausole') };
+      // Il server, dopo un codice giusto, non ne chiede un altro per 30 minuti (nota 115): chi torna da Stripe
+      // e ripreme "Vai al pagamento" non deve rifare il codice.
+      const giaVerificato = Date.now() - clausoleVerificateIl() < 29 * 60 * 1000;
+      if (/^\d{6}$/.test(v('codiceClausole'))) corpo.clausole = { approvate: true, codice: v('codiceClausole') };
+      else if (giaVerificato) corpo.clausole = { approvate: true };
+      else return mostraAvviso('Scrivi il codice di 6 cifre che ti abbiamo mandato per email.', $('riga-codice').hidden ? undefined : 'codiceClausole');
     }
 
     // Controllo minimo prima di chiamare: il controllo vero lo fa il server.
@@ -277,6 +294,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
     paga.textContent = 'Un momento…';
     const r = await accesso.chiama(corpo);
     if (r.http === 200 && r.status === 'ok' && typeof r.url === 'string') {
+      if (tipo === 'azienda') segnaClausoleVerificate();
       window.location.href = r.url;
       return;
     }
@@ -288,6 +306,13 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
       $('dentro').hidden = true;
       return;
     }
+    if (r.code === 'codice_scaduto') {
+      $('riga-codice').hidden = false;
+      $<HTMLInputElement>('f-codice').value = '';
+      $('manda-codice').textContent = 'Mandami un altro codice';
+      return mostraAvviso(messaggioPer(r), undefined);
+    }
+    if (r.code === 'codice_errato') return mostraAvviso(messaggioPer(r), 'codiceClausole');
     mostraAvviso(messaggioPer(r), typeof r.campo === 'string' ? r.campo : undefined);
   });
 
@@ -324,6 +349,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
   .ab-row { display: grid; grid-template-columns: 1fr; gap: 0 12px; }
   @media (min-width: 560px) { .ab-row { grid-template-columns: 8rem 1fr 7rem; } }
   .ab-paese { margin: 4px 0 0; }
+  .ab-nota { font-weight: 400; }
   .ab-clausole { border-top: 1px solid var(--line); padding-top: 12px; margin: 12px 0; }
   .ab-clausole ul { margin: 0 0 12px; padding-left: 1.2em; }
   .ab-check { display: flex; gap: 10px; align-items: flex-start; min-height: 44px; cursor: pointer; margin-bottom: 8px; }

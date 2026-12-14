@@ -46,6 +46,7 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
         <p id="ab-stato"></p>
         <p id="ab-prova" hidden></p>
         <p id="ab-compra" hidden><a class="btn btn--primary ac-btn" href="/abbonati">Abbonati</a></p>
+        <p id="ab-carta" hidden></p>
         <div id="ab-azioni" class="ac-azioni" hidden>
           <button type="button" class="btn btn--ghost ac-btn" id="carta">Cambia la carta</button>
           <button type="button" class="btn btn--ghost ac-btn" id="disdici" hidden>Disdici l'abbonamento</button>
@@ -142,6 +143,7 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
     $('ab-compra').hidden = true;
     $('ab-azioni').hidden = true;
     $('nota-carta').hidden = true;
+    $('ab-carta').hidden = true;
     $('conferma-disdetta').hidden = true;
     if (!(st.http === 200 && st.status === 'ok')) {
       s.textContent = 'In questo momento non riusciamo a leggere il tuo abbonamento. Riprova fra qualche minuto.';
@@ -157,6 +159,13 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
       else s.textContent = scad ? `${quale} Si rinnova il ${scad}.` : quale;
       $('ab-azioni').hidden = false;
       $('nota-carta').hidden = false;
+      const c = st.carta as { marca?: string; ultime4?: string; scadenza?: string } | null | undefined;
+      if (c && c.ultime4) {
+        const marche: Record<string, string> = { visa: 'Visa', mastercard: 'Mastercard', amex: 'American Express', maestro: 'Maestro', discover: 'Discover', diners: 'Diners', jcb: 'JCB', unionpay: 'UnionPay' };
+        const marca = c.marca ? (marche[c.marca] ?? c.marca.charAt(0).toUpperCase() + c.marca.slice(1)) : 'Carta';
+        $('ab-carta').textContent = `Carta attuale: ${marca} che finisce con ${c.ultime4}${c.scadenza ? `, scade ${c.scadenza}` : ''}.`;
+        $('ab-carta').hidden = false;
+      }
       $('disdici').hidden = !!st.disdettaAFinePeriodo;
       $('riattiva').hidden = !st.disdettaAFinePeriodo;
     } else {
