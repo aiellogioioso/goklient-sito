@@ -292,10 +292,15 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
   });
 
   aggiornaTipo();
+  // Tornando indietro da Stripe con la freccia del browser, la pagina puo' riapparire com'era (pulsante gia'
+  // premuto e disattivato): in quel caso la si ricarica, cosi' tutto riparte pulito.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+
   avvia();
 </script>
 
 <style>
+  .ab button:disabled { opacity: 0.55; cursor: not-allowed; }
   .ab [hidden] { display: none !important; }
   .ab-hero h1 { margin-bottom: 0.3em; }
   .ab { display: grid; gap: 20px; }

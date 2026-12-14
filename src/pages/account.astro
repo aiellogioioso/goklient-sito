@@ -227,10 +227,15 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
     mostraAvviso(messaggioPer(r));
   });
 
+  // Tornando indietro da Stripe con la freccia del browser, la pagina puo' riapparire com'era (pulsante gia'
+  // premuto e disattivato): in quel caso la si ricarica, cosi' tutto riparte pulito.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+
   avvia();
 </script>
 
 <style>
+  .ac button:disabled { opacity: 0.55; cursor: not-allowed; }
   .ac [hidden] { display: none !important; }
   .ac-hero h1 { margin-bottom: 0.3em; }
   .ac { display: grid; gap: 20px; }
