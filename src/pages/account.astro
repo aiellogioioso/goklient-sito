@@ -1,8 +1,9 @@
 ---
 // Area cliente (note 97, 98, 104, 105 della sessione dell'app; Condizioni 5.3 e 5.4).
-// Entri con l'account goKlient; il server dice lo stato (fase "stato"); il portale di Stripe (fase "portale")
-// serve per carta e disdetta; il recesso (fase "recesso") compare solo se il server da' recessoPossibileFino.
-// Se il server non conosce ancora "stato", la pagina mostra solo il portale. I messaggi di rifiuto li scrive il server.
+// Entri con l'account goKlient; il server dice lo stato (fase "stato", nota 113). Disdetta e riattivazione si fanno
+// qui (fasi "disdetta" e "riattiva"); il cambio della carta apre la pagina di pagamento di Stripe (fase "carta"), che
+// torna da sola su /account?esito=carta. Niente portale di Stripe per i clienti (note 111-113).
+// Il recesso (fase "recesso") compare solo se il server da' recessoPossibileFino. I messaggi di rifiuto li scrive il server.
 import Base from '../layouts/Base.astro';
 import { config } from '../config';
 
@@ -36,7 +37,7 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
         </div>
       </div>
 
-      <p class="ac-msg ac-msg--ok ac-esito" id="esito-portale" role="status" hidden></p>
+      <p class="ac-msg ac-msg--ok ac-esito" id="esito" role="status" hidden></p>
       <p class="ac-msg ac-msg--warn" id="avviso" role="alert" hidden></p>
 
       <!-- Abbonamento -->
@@ -45,15 +46,20 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
         <p id="ab-stato"></p>
         <p id="ab-prova" hidden></p>
         <p id="ab-compra" hidden><a class="btn btn--primary ac-btn" href="/abbonati">Abbonati</a></p>
-        <div id="ab-portale">
-          <p class="small">Le operazioni si fanno su una pagina sicura di Stripe. Se disdici, goKlient resta attivo fino alla
-            fine del periodo già pagato.</p>
+        <div id="ab-azioni" class="ac-azioni" hidden>
+          <button type="button" class="btn btn--ghost ac-btn" id="carta">Cambia la carta</button>
+          <button type="button" class="btn btn--ghost ac-btn" id="disdici" hidden>Disdici l'abbonamento</button>
+          <button type="button" class="btn btn--primary ac-btn" id="riattiva" hidden>Riattiva l'abbonamento</button>
+        </div>
+        <p class="small" id="nota-carta" hidden>La carta si cambia su una pagina sicura di Stripe; alla fine torni qui da solo.</p>
+
+        <!-- Conferma della disdetta, in due passi -->
+        <div class="ac-conferma" id="conferma-disdetta" role="group" aria-labelledby="cd-testo" hidden>
+          <p id="cd-testo"></p>
           <div class="ac-azioni">
-            <button type="button" class="btn btn--ghost ac-btn" data-azione="carta">Cambia la carta</button>
-            <button type="button" class="btn btn--ghost ac-btn" data-azione="disdetta">Disdici l'abbonamento</button>
-            <button type="button" class="btn btn--ghost ac-btn" data-azione="">Tutte le opzioni su Stripe</button>
+            <button type="button" class="btn btn--primary ac-btn" id="cd-si">Sì, disdici</button>
+            <button type="button" class="btn btn--ghost ac-btn" id="cd-no">No, tienilo</button>
           </div>
-          <p class="small">Per tornare qui dalla pagina di Stripe, tocca il nome in alto a sinistra.</p>
         </div>
       </div>
 
@@ -121,37 +127,62 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
     if (testo) mostraAvviso(testo);
   }
 
-  // Sezione Abbonamento dalla risposta di "stato". Se "stato" non c'e' ancora sul server, resta solo il portale.
+  let ultimoStato: Risposta | null = null;
+
+  function mostraEsito(testo: string) {
+    $('esito').textContent = testo;
+    $('esito').hidden = false;
+  }
+
+  // Sezione Abbonamento dalla risposta di "stato" (nota 113)
   function mostraStato(st: Risposta) {
+    ultimoStato = st;
     const s = $('ab-stato');
+    $('ab-prova').hidden = true;
+    $('ab-compra').hidden = true;
+    $('ab-azioni').hidden = true;
+    $('nota-carta').hidden = true;
+    $('conferma-disdetta').hidden = true;
     if (!(st.http === 200 && st.status === 'ok')) {
-      s.textContent = 'Il tuo abbonamento lo vedi e lo gestisci sulla pagina di Stripe.';
+      s.textContent = 'In questo momento non riusciamo a leggere il tuo abbonamento. Riprova fra qualche minuto.';
       return;
     }
     const piano = nomePiano(st.piano);
     const scad = typeof st.scadenzaAbbonamento === 'string' ? dataIt(st.scadenzaAbbonamento) : '';
+    const prova = typeof st.scadenzaProva === 'string' ? dataIt(st.scadenzaProva) : '';
     if (st.abbonato) {
-      const quale = piano ? `Abbonamento ${piano} attivo.` : 'Abbonamento attivo.';
+      const quale = piano ? `Abbonamento ${piano}.` : 'Abbonamento attivo.';
       if (st.disdettaAFinePeriodo) s.textContent = `${quale} Hai disdetto: goKlient resta attivo fino al ${scad}, poi non si rinnova.`;
+      else if (prova) s.textContent = `${quale} Sei nei giorni gratuiti fino al ${prova}: il primo addebito sarà il ${prova}.`;
       else s.textContent = scad ? `${quale} Si rinnova il ${scad}.` : quale;
+      $('ab-azioni').hidden = false;
+      $('nota-carta').hidden = false;
+      $('disdici').hidden = !!st.disdettaAFinePeriodo;
+      $('riattiva').hidden = !st.disdettaAFinePeriodo;
     } else {
       s.textContent = 'Non hai un abbonamento attivo.';
-      $('ab-portale').hidden = true;
       $('ab-compra').hidden = false;
-      if (typeof st.scadenzaProva === 'string') {
-        $('ab-prova').textContent = `Sei in prova fino al ${dataIt(st.scadenzaProva)}. Se ti abboni ora, il primo addebito sarà il ${dataIt(st.scadenzaProva)}.`;
+      if (prova) {
+        $('ab-prova').textContent = `Sei in prova fino al ${prova}. Se ti abboni ora, il primo addebito sarà il ${prova}.`;
         $('ab-prova').hidden = false;
       }
     }
 
     // Recesso: solo se il server da' una data futura
     const fino = typeof st.recessoPossibileFino === 'string' ? new Date(st.recessoPossibileFino) : null;
+    $('recesso').hidden = true;
     if (st.abbonato && fino && !isNaN(fino.getTime()) && fino.getTime() > Date.now()) {
       $('rec-fino').textContent = dataOraIt(st.recessoPossibileFino as string);
       $('rec-piano').textContent = piano ? `goKlient Professional, ${piano}` : 'goKlient Professional';
       $<HTMLInputElement>('rec-email').value = accesso.account?.username ?? '';
       $('recesso').hidden = false;
     }
+  }
+
+  async function aggiornaStato() {
+    const st = await accesso.chiama({ fase: 'stato' });
+    if (st.http === 401) return fuori(messaggioPer(st));
+    mostraStato(st);
   }
 
   async function avvia() {
@@ -168,47 +199,78 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
     $('dentro').hidden = false;
     $('chi').textContent = account.username || account.name || '';
     $('abbonamento').hidden = false;
-
-    const st = await accesso.chiama({ fase: 'stato' });
-    if (st.http === 401) return fuori(messaggioPer(st));
-    mostraStato(st);
+    await aggiornaStato();
   }
 
   $('entra').addEventListener('click', () => accesso.entra());
   $('esci').addEventListener('click', () => accesso.esci());
 
-  // Portale di Stripe (nota 109): "carta" e "disdetta" aprono solo quell'operazione e tornano qui da soli;
-  // senza azione si apre il portale intero. Finche' il server non conosce "azione", apre sempre il portale intero.
-  const pulsantiPortale = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-azione]'));
-  pulsantiPortale.forEach((b) => b.addEventListener('click', async () => {
-    avviso.hidden = true;
-    pulsantiPortale.forEach((x) => (x.disabled = true));
-    const corpo: Record<string, unknown> = { fase: 'portale' };
-    if (b.dataset.azione) corpo.azione = b.dataset.azione;
-    const r = await accesso.chiama(corpo);
-    if (r.http === 200 && r.status === 'ok' && typeof r.url === 'string') {
-      window.location.href = r.url;
-      return;
-    }
-    pulsantiPortale.forEach((x) => (x.disabled = false));
+  // Risposta comune ai comandi: rifiuti e accesso scaduto
+  function rifiuto(r: Risposta) {
     if (r.http === 401) return fuori(messaggioPer(r));
-    if (r.code === 'senza_abbonamento') {
-      $('ab-stato').textContent = 'Non hai un abbonamento attivo.';
-      $('ab-portale').hidden = true;
-      $('ab-compra').hidden = false;
-      return;
-    }
+    if (r.code === 'senza_abbonamento') return aggiornaStato();
     mostraAvviso(messaggioPer(r));
-  }));
-
-  // Ritorno automatico da Stripe dopo un'operazione singola
-  const esitoPortale = new URLSearchParams(location.search).get('esito');
-  if (esitoPortale === 'carta' || esitoPortale === 'disdetta') {
-    $('esito-portale').textContent = esitoPortale === 'carta'
-      ? 'La carta è aggiornata.'
-      : 'Hai disdetto: goKlient resta attivo fino alla fine del periodo già pagato, poi non si rinnova.';
-    $('esito-portale').hidden = false;
   }
+  const ok = (r: Risposta) => r.http === 200 && r.status === 'ok';
+
+  // Cambio della carta: pagina di pagamento di Stripe, che torna da sola su /account?esito=carta
+  $('carta').addEventListener('click', async () => {
+    avviso.hidden = true;
+    const b = $<HTMLButtonElement>('carta');
+    b.disabled = true;
+    const r = await accesso.chiama({ fase: 'carta' });
+    if (ok(r) && typeof r.url === 'string') { window.location.href = r.url; return; }
+    b.disabled = false;
+    rifiuto(r);
+  });
+
+  // Disdetta in due passi, sulla pagina
+  $('disdici').addEventListener('click', () => {
+    avviso.hidden = true;
+    $('esito').hidden = true;
+    const scad = typeof ultimoStato?.scadenzaAbbonamento === 'string' ? dataIt(ultimoStato.scadenzaAbbonamento) : '';
+    $('cd-testo').textContent = scad
+      ? `Vuoi davvero disdire? goKlient resta attivo fino al ${scad}, poi non si rinnova. Puoi riattivarlo fino a quel giorno.`
+      : 'Vuoi davvero disdire? goKlient resta attivo fino alla fine del periodo già pagato, poi non si rinnova.';
+    $('ab-azioni').hidden = true;
+    $('conferma-disdetta').hidden = false;
+    $<HTMLButtonElement>('cd-no').focus();
+  });
+  $('cd-no').addEventListener('click', () => {
+    $('conferma-disdetta').hidden = true;
+    $('ab-azioni').hidden = false;
+  });
+  $('cd-si').addEventListener('click', async () => {
+    const b = $<HTMLButtonElement>('cd-si');
+    b.disabled = true;
+    const r = await accesso.chiama({ fase: 'disdetta' });
+    b.disabled = false;
+    if (ok(r)) {
+      const fine = typeof r.fineAbbonamento === 'string' ? ` fino al ${dataIt(r.fineAbbonamento)}` : ' fino alla fine del periodo già pagato';
+      mostraEsito(`Hai disdetto: goKlient resta attivo${fine}, poi non si rinnova.`);
+      return aggiornaStato();
+    }
+    $('conferma-disdetta').hidden = true;
+    $('ab-azioni').hidden = false;
+    rifiuto(r);
+  });
+
+  // Riattivazione: un passo solo, non toglie niente
+  $('riattiva').addEventListener('click', async () => {
+    avviso.hidden = true;
+    const b = $<HTMLButtonElement>('riattiva');
+    b.disabled = true;
+    const r = await accesso.chiama({ fase: 'riattiva' });
+    b.disabled = false;
+    if (ok(r)) {
+      mostraEsito("L'abbonamento è di nuovo attivo: si rinnova come prima.");
+      return aggiornaStato();
+    }
+    rifiuto(r);
+  });
+
+  // Ritorno dalla pagina della carta
+  if (new URLSearchParams(location.search).get('esito') === 'carta') mostraEsito('La carta è aggiornata.');
 
   // Recesso in due passi: "Recedi dal contratto qui", poi "Conferma recesso"
   $('rec-apri').addEventListener('click', () => {
@@ -235,7 +297,7 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
       const quanto = typeof r.rimborso === 'string' ? ` di ${r.rimborso} euro` : '';
       $('rec-fatto-testo').textContent = `Il recesso è stato registrato${quando}. Il rimborso${quanto} arriva entro 14 giorni con lo stesso mezzo di pagamento. La ricevuta arriva a ${email}.`;
       $('rec-fatto').hidden = false;
-      $('ab-portale').hidden = true;
+      $('ab-azioni').hidden = true;
       $('ab-stato').textContent = "L'abbonamento è chiuso.";
       return;
     }
@@ -273,4 +335,6 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
   .ac-azioni { display: grid; gap: 10px; margin: 8px 0 12px; }
   @media (min-width: 640px) { .ac-azioni { display: flex; flex-wrap: wrap; } }
   .ac-esito { margin: 0; background: var(--surface); border-radius: var(--radius-sm); }
+  .ac-conferma { border: 2px solid var(--orange); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 8px; }
+  .ac-conferma p { margin: 0 0 8px; font-weight: 600; }
 </style>
