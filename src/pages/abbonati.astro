@@ -24,8 +24,10 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
 
       <!-- Esito del ritorno da Stripe -->
       <div class="card ab-msg ab-msg--ok" id="esito-riuscito" hidden role="status">
-        <h2>Grazie, il pagamento è andato a buon fine.</h2>
-        <p>L'abbonamento si attiva entro pochi minuti: apri goKlient e lo trovi attivo. La fattura arriva per email.</p>
+        <h2>Grazie, ti sei abbonato.</h2>
+        <p>L'abbonamento si attiva entro pochi minuti: apri goKlient e lo trovi attivo. Se eri ancora in prova, il primo
+          addebito arriva alla fine della prova. La fattura arriva per email a ogni pagamento.</p>
+        <p><a class="btn btn--primary ab-btn" href="/account">Vai al tuo account</a></p>
       </div>
       <div class="card ab-msg" id="esito-annullato" hidden role="status">
         <h2>Pagamento annullato</h2>
@@ -153,7 +155,12 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
 
   // Esito del ritorno da Stripe
   const esito = new URLSearchParams(location.search).get('esito');
-  if (esito === 'riuscito') $('esito-riuscito').hidden = false;
+  // Dopo un acquisto riuscito non si ripropone l'accesso ne' il modulo: si va all'area cliente.
+  const fatto = esito === 'riuscito';
+  if (fatto) {
+    $('esito-riuscito').hidden = false;
+    $('passo-accesso').hidden = true;
+  }
   if (esito === 'annullato') $('esito-annullato').hidden = false;
 
   // Privato / azienda: cambiano etichette e campi
@@ -193,7 +200,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
       mostraAvviso("L'accesso non è riuscito. Riprova.");
     }
     $<HTMLButtonElement>('entra').disabled = false;
-    if (!account) return;
+    if (!account || fatto) return;
 
     $('fuori').hidden = true;
     $('dentro').hidden = false;
