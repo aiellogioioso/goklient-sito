@@ -67,9 +67,9 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
       <!-- Recesso: solo se il server dice fino a quando si puo' (consumatori, 14 giorni dalla conclusione del contratto) -->
       <div class="card ac-recesso" id="recesso" hidden>
         <h2>Diritto di recesso</h2>
-        <p>Hai comprato senza partita IVA: puoi recedere dal contratto senza dare motivazioni fino al <strong id="rec-fino"></strong>.
-          Ricevi il rimborso totale con lo stesso mezzo di pagamento e l'abbonamento si
-          chiude subito.</p>
+        <p>Hai comprato senza partita IVA: puoi recedere dal contratto senza dare motivazioni fino al <strong id="rec-fino"></strong>
+          compreso. L'abbonamento si chiude subito e, se hai già pagato, ti rimborsiamo l'intero importo sullo stesso mezzo
+          di pagamento.</p>
         <button type="button" class="btn btn--ghost ac-btn" id="rec-apri">Recedi dal contratto qui</button>
 
         <form id="rec-modulo" class="ac-form" novalidate hidden>
@@ -79,16 +79,13 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
           <label class="ac-field" for="rec-nome">Nome e cognome
             <input id="rec-nome" name="nome" autocomplete="name" required />
           </label>
-          <label class="ac-field" for="rec-email">Email a cui mandare la ricevuta
-            <input id="rec-email" name="email" type="email" autocomplete="email" required />
+          <label class="ac-field" for="rec-email">La ricevuta arriva all'email del tuo account. Vuoi riceverla anche a un altro
+            indirizzo? (facoltativo)
+            <input id="rec-email" name="email" type="email" autocomplete="email" />
           </label>
           <button type="submit" class="btn btn--primary ac-btn" id="rec-conferma">Conferma recesso</button>
         </form>
 
-        <div class="ac-msg ac-msg--ok" id="rec-fatto" role="status" hidden>
-          <h3>Recesso registrato</h3>
-          <p id="rec-fatto-testo"></p>
-        </div>
         <p class="small">Puoi anche usare il modulo che trovi in fondo alle <a href="/condizioni">condizioni d'uso</a>.</p>
       </div>
 
@@ -110,8 +107,12 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
     const [a, m, g] = iso.slice(0, 10).split('-');
     return `${g}/${m}/${a}`;
   };
-  const dataOraIt = (iso: string) =>
-    new Date(iso).toLocaleString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+  const quandoIt = (iso: string) => {
+    const d = new Date(iso);
+    const g = d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Rome' });
+    const o = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+    return `${g} alle ${o}`;
+  };
   const nomePiano = (p: unknown) => (p === 'annuale' ? 'annuale' : p === 'mensile' ? 'mensile' : '');
 
   function mostraAvviso(testo: string) {
@@ -181,9 +182,9 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
     const fino = typeof st.recessoPossibileFino === 'string' ? new Date(st.recessoPossibileFino) : null;
     $('recesso').hidden = true;
     if (st.abbonato && fino && !isNaN(fino.getTime()) && fino.getTime() > Date.now()) {
-      $('rec-fino').textContent = dataOraIt(st.recessoPossibileFino as string);
+      // Il server da' la mezzanotte che chiude l'ultimo giorno utile: si mostra il giorno prima (nota 122, punto 3)
+      $('rec-fino').textContent = new Date(fino.getTime() - 1000).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Rome' });
       $('rec-piano').textContent = piano ? `goKlient Professional, ${piano}` : 'goKlient Professional';
-      $<HTMLInputElement>('rec-email').value = accesso.account?.username ?? '';
       $('recesso').hidden = false;
     }
   }
@@ -294,25 +295,33 @@ const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia l
     const nome = $<HTMLInputElement>('rec-nome').value.trim();
     const email = $<HTMLInputElement>('rec-email').value.trim();
     if (!nome) { $('rec-nome').focus(); return mostraAvviso('Scrivi il tuo nome e cognome.'); }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('rec-email').focus(); return mostraAvviso("Controlla l'indirizzo email."); }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('rec-email').focus(); return mostraAvviso("Controlla l'indirizzo email, oppure lascia vuoto il campo."); }
 
     const b = $<HTMLButtonElement>('rec-conferma');
     b.disabled = true;
     b.textContent = 'Un momento…';
-    const r = await accesso.chiama({ fase: 'recesso', nome, email });
+    const corpo: Record<string, unknown> = { fase: 'recesso', nome };
+    if (email) corpo.email = email;
+    const r = await accesso.chiama(corpo);
     if (r.http === 200 && r.status === 'ok') {
-      $('rec-modulo').hidden = true;
-      const quando = typeof r.registratoIl === 'string' ? ` il ${dataOraIt(r.registratoIl)}` : '';
-      const quanto = typeof r.rimborso === 'string' ? ` di ${r.rimborso} euro` : '';
-      $('rec-fatto-testo').textContent = `Il recesso è stato registrato${quando}. Il rimborso${quanto} arriva entro 14 giorni con lo stesso mezzo di pagamento. La ricevuta arriva a ${email}.`;
-      $('rec-fatto').hidden = false;
-      $('ab-azioni').hidden = true;
-      $('ab-stato').textContent = "L'abbonamento è chiuso.";
-      return;
+      // Testi della nota 122, punto 6: rimborso fatto, niente da rimborsare, rimborso in arrivo, in verifica
+      const quando = typeof r.registratoIl === 'string' ? ` il ${quandoIt(r.registratoIl)}` : '';
+      const conferma = ' Ti abbiamo mandato la conferma per email.';
+      let testo: string;
+      if (r.inVerifica) testo = `Richiesta di recesso ricevuta${quando}. La stiamo verificando: ti scriviamo entro due giorni lavorativi.`;
+      else if (typeof r.rimborso === 'string') testo = `Recesso registrato${quando}. L'abbonamento è chiuso. Ti abbiamo rimborsato ${r.rimborso} euro sullo stesso mezzo di pagamento.${conferma}`;
+      else if (r.rimborsoInArrivo) testo = `Recesso registrato${quando}. L'abbonamento è chiuso. Ti rimborsiamo l'intero importo entro 14 giorni da oggi e ti scriviamo quando parte.${conferma}`;
+      else testo = `Recesso registrato${quando}. L'abbonamento è chiuso. Non avevi ancora pagato niente: non c'è nessun addebito.${conferma}`;
+      mostraEsito(testo);
+      $('esito').scrollIntoView({ block: 'center' });
+      return aggiornaStato();
     }
     b.disabled = false;
     b.textContent = 'Conferma recesso';
     if (r.http === 401) return fuori(messaggioPer(r));
+    if (r.http === 500 || (r.http === 503 && !r.messaggio)) {
+      return mostraAvviso('Non siamo riusciti a confermare la richiesta. Riprova fra qualche minuto: se era già arrivata, non viene ripetuta.');
+    }
     mostraAvviso(messaggioPer(r));
   });
 

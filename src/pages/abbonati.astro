@@ -26,7 +26,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
       <div class="card ab-msg ab-msg--ok" id="esito-riuscito" hidden role="status">
         <h2>Grazie, ti sei abbonato.</h2>
         <p>L'abbonamento si attiva entro pochi minuti: apri goKlient e lo trovi attivo. Se eri ancora in prova, il primo
-          addebito arriva alla fine della prova.</p>
+          addebito arriva alla fine della prova. La fattura arriva per email a ogni pagamento.</p>
         <p><a class="btn btn--primary ab-btn" href="/account">Vai al tuo account</a></p>
       </div>
       <div class="card ab-msg" id="esito-annullato" hidden role="status">
@@ -70,7 +70,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
         <!-- 3. Fattura -->
         <fieldset class="card ab-step">
           <legend><h2><span class="ab-n" aria-hidden="true">3</span> Dati per la fattura</h2></legend>
-          <p class="small">goKlient per ora si acquista solo dall'Italia. Per ogni pagamento emettiamo la fattura elettronica.
+          <p class="small">goKlient per ora si acquista solo dall'Italia. Per ogni pagamento emettiamo la fattura elettronica e te la mandiamo per email.
             Come trattiamo questi dati lo trovi nell'<a href="/privacy">informativa sulla privacy</a>.</p>
           <div class="ab-tipo" role="radiogroup" aria-label="Chi compra">
             <label><input type="radio" name="tipo" value="privato" checked /> Privato</label>
@@ -334,6 +334,16 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
     }
     if (r.code === 'codice_errato') return mostraAvviso(messaggioPer(r), 'codiceClausole');
     mostraAvviso(messaggioPer(r), typeof r.campo === 'string' ? r.campo : undefined);
+  });
+
+  // Codice fiscale, partita IVA e codice destinatario in maiuscolo mentre si scrive (nota 122, punto 10)
+  ['f-cf', 'f-piva', 'f-sdi'].forEach((id) => {
+    const el = $<HTMLInputElement>(id);
+    el.addEventListener('input', () => {
+      const pos = el.selectionStart;
+      el.value = el.value.toUpperCase();
+      if (pos !== null) el.setSelectionRange(pos, pos);
+    });
   });
 
   aggiornaTipo();
