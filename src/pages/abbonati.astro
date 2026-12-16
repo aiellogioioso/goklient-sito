@@ -26,7 +26,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
       <div class="card ab-msg ab-msg--ok" id="esito-riuscito" hidden role="status">
         <h2>Grazie, ti sei abbonato.</h2>
         <p>L'abbonamento si attiva entro pochi minuti: apri goKlient e lo trovi attivo. Se eri ancora in prova, il primo
-          addebito arriva alla fine della prova. La fattura arriva per email a ogni pagamento.</p>
+          addebito arriva alla fine della prova.</p>
         <p><a class="btn btn--primary ab-btn" href="/account">Vai al tuo account</a></p>
       </div>
       <div class="card ab-msg" id="esito-annullato" hidden role="status">
@@ -70,15 +70,18 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
         <!-- 3. Fattura -->
         <fieldset class="card ab-step">
           <legend><h2><span class="ab-n" aria-hidden="true">3</span> Dati per la fattura</h2></legend>
-          <p class="small">goKlient per ora si acquista solo dall'Italia. La fattura elettronica arriva a ogni pagamento.
+          <p class="small">goKlient per ora si acquista solo dall'Italia. Per ogni pagamento emettiamo la fattura elettronica.
             Come trattiamo questi dati lo trovi nell'<a href="/privacy">informativa sulla privacy</a>.</p>
           <div class="ab-tipo" role="radiogroup" aria-label="Chi compra">
             <label><input type="radio" name="tipo" value="privato" checked /> Privato</label>
             <label><input type="radio" name="tipo" value="azienda" /> Azienda o partita IVA</label>
           </div>
 
-          <label class="ab-field" for="f-nome"><span id="l-nome">Nome e cognome</span>
-            <input id="f-nome" name="nome" autocomplete="name" required />
+          <label class="ab-field" for="f-nome"><span id="l-nome">Nome</span>
+            <input id="f-nome" name="nome" autocomplete="given-name" maxlength="60" required />
+          </label>
+          <label class="ab-field" data-solo="privato" for="f-cognome">Cognome
+            <input id="f-cognome" name="cognome" autocomplete="family-name" maxlength="60" />
           </label>
           <label class="ab-field" data-solo="azienda" for="f-piva" hidden>Partita IVA
             <input id="f-piva" name="partitaIva" inputmode="numeric" maxlength="13" />
@@ -90,14 +93,14 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
             <input id="f-sdi" name="codiceDestinatario" maxlength="7" autocapitalize="characters" />
           </label>
           <label class="ab-field" for="f-ind">Indirizzo (via e numero)
-            <input id="f-ind" name="indirizzo" autocomplete="street-address" required />
+            <input id="f-ind" name="indirizzo" autocomplete="street-address" maxlength="60" required />
           </label>
           <div class="ab-row">
             <label class="ab-field ab-cap" for="f-cap">CAP
               <input id="f-cap" name="cap" inputmode="numeric" maxlength="5" autocomplete="postal-code" required />
             </label>
             <label class="ab-field ab-com" for="f-com">Comune
-              <input id="f-com" name="comune" autocomplete="address-level2" required />
+              <input id="f-com" name="comune" autocomplete="address-level2" maxlength="60" required />
             </label>
             <label class="ab-field ab-prov" for="f-prov">Provincia
               <select id="f-prov" name="provincia" required>
@@ -168,7 +171,12 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
   function aggiornaTipo() {
     const azienda = (modulo.elements.namedItem('tipo') as RadioNodeList).value === 'azienda';
     document.querySelectorAll<HTMLElement>('[data-solo="azienda"]').forEach((el) => (el.hidden = !azienda));
-    $('l-nome').textContent = azienda ? 'Ragione sociale' : 'Nome e cognome';
+    document.querySelectorAll<HTMLElement>('[data-solo="privato"]').forEach((el) => (el.hidden = azienda));
+    $('l-nome').textContent = azienda ? 'Ragione sociale' : 'Nome';
+    // Limiti della fattura elettronica (nota 121): ragione sociale 80, nome e cognome 60 ciascuno
+    const n = $<HTMLInputElement>('f-nome');
+    n.maxLength = azienda ? 80 : 60;
+    n.autocomplete = azienda ? 'organization' : 'given-name';
     $('l-cf').textContent = azienda ? 'Codice fiscale, se diverso dalla partita IVA' : 'Codice fiscale';
   }
   modulo.querySelectorAll('input[name="tipo"]').forEach((el) => el.addEventListener('change', aggiornaTipo));
@@ -283,6 +291,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
       provincia: v('provincia'),
     };
     if (v('codiceFiscale')) fattura.codiceFiscale = v('codiceFiscale');
+    if (tipo !== 'azienda') fattura.cognome = v('cognome');
     const corpo: Record<string, unknown> = { fase: 'acquisto', piano: v('piano'), fattura };
     if (tipo === 'azienda') {
       if (v('partitaIva')) fattura.partitaIva = v('partitaIva');
@@ -297,7 +306,7 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
     }
 
     // Controllo minimo prima di chiamare: il controllo vero lo fa il server.
-    const manca = ['nome', ...(tipo === 'azienda' ? ['partitaIva'] : ['codiceFiscale']), 'indirizzo', 'cap', 'comune', 'provincia'].find((k) => !v(k));
+    const manca = ['nome', ...(tipo === 'azienda' ? ['partitaIva'] : ['cognome', 'codiceFiscale']), 'indirizzo', 'cap', 'comune', 'provincia'].find((k) => !v(k));
     if (manca) return mostraAvviso('Manca un dato per la fattura: completalo e riprova.', manca);
 
     const paga = $<HTMLButtonElement>('paga');
