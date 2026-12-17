@@ -141,15 +141,11 @@ const fraseWindows = config.windowsDisponibile
   .option p { margin: 0; }
   .option--year { border-color: var(--brand-strong); background: color-mix(in srgb, var(--brand-soft) 45%, var(--surface)); }
 
-  /* Linguetta a pillola: richiama l'interruttore Mensile / Annuale */
+  /* Nome del piano (Mensile / Annuale). Niente cerchietto: sembrava un pulsante di scelta, ma qui non si sceglie nulla. */
   .option__tab {
     display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem;
     margin-bottom: 14px !important;
   }
-  .option__tab::before {
-    content: ''; width: 14px; height: 14px; border-radius: 50%; border: 3px solid var(--brand-strong); flex: none;
-  }
-  .option--year .option__tab::before { background: var(--brand-strong); box-shadow: inset 0 0 0 2px var(--surface); }
   .option__badge { background: var(--brand-strong); color: var(--on-brand); }
 
   .option__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; line-height: 1.1; }
@@ -162,7 +158,8 @@ const fraseWindows = config.windowsDisponibile
 
   .plan__cta { text-align: center; margin-top: clamp(24px, 4vw, 36px); }
   .plan__btn { min-height: 64px; font-size: 1.15rem; padding-inline: 36px; }
-  @media (max-width: 520px) { .plan__btn { width: 100%; } }
+  /* Sul telefono stretto il pulsante resta su una riga, con l'icona accanto al testo */
+  @media (max-width: 520px) { .plan__btn { width: 100%; padding-inline: 16px; font-size: 1.05rem; white-space: nowrap; } }
   .plan__cta .small { margin: 10px 0 0; }
 
   .plan__rule { border: 0; border-top: 1px solid var(--line); margin: clamp(28px, 4vw, 40px) 0; }
