@@ -84,20 +84,20 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
             <input id="f-cognome" name="cognome" autocomplete="family-name" maxlength="60" />
           </label>
           <label class="ab-field" data-solo="azienda" for="f-piva" hidden>Partita IVA
-            <input id="f-piva" name="partitaIva" inputmode="numeric" maxlength="13" />
+            <input id="f-piva" name="partitaIva" inputmode="numeric" maxlength="20" />
           </label>
           <label class="ab-field" for="f-cf"><span id="l-cf">Codice fiscale</span>
-            <input id="f-cf" name="codiceFiscale" maxlength="16" autocapitalize="characters" />
+            <input id="f-cf" name="codiceFiscale" maxlength="24" autocapitalize="characters" />
           </label>
           <label class="ab-field" data-solo="azienda" for="f-sdi" hidden>Codice destinatario (SDI), se lo hai
-            <input id="f-sdi" name="codiceDestinatario" maxlength="7" autocapitalize="characters" />
+            <input id="f-sdi" name="codiceDestinatario" maxlength="12" autocapitalize="characters" />
           </label>
           <label class="ab-field" for="f-ind">Indirizzo (via e numero)
             <input id="f-ind" name="indirizzo" autocomplete="street-address" maxlength="60" required />
           </label>
           <div class="ab-row">
             <label class="ab-field ab-cap" for="f-cap">CAP
-              <input id="f-cap" name="cap" inputmode="numeric" maxlength="5" autocomplete="postal-code" required />
+              <input id="f-cap" name="cap" inputmode="numeric" maxlength="8" autocomplete="postal-code" required />
             </label>
             <label class="ab-field ab-com" for="f-com">Comune
               <input id="f-com" name="comune" autocomplete="address-level2" maxlength="60" required />
@@ -336,13 +336,16 @@ const province = 'AG AL AN AO AP AQ AR AT AV BA BG BI BL BN BO BR BS BT BZ CA CB
     mostraAvviso(messaggioPer(r), typeof r.campo === 'string' ? r.campo : undefined);
   });
 
-  // Codice fiscale, partita IVA e codice destinatario in maiuscolo mentre si scrive (nota 122, punto 10)
-  ['f-cf', 'f-piva', 'f-sdi'].forEach((id) => {
+  // Codice fiscale, partita IVA, codice destinatario e CAP: maiuscolo e senza spazi mentre si scrive (note 122 e 123).
+  // Il limite di lunghezza e' piu' largo della misura esatta, cosi' un codice incollato con gli spazi non viene
+  // tagliato prima che gli spazi siano tolti; la misura giusta la controlla il server.
+  ['f-cf', 'f-piva', 'f-sdi', 'f-cap'].forEach((id) => {
     const el = $<HTMLInputElement>(id);
     el.addEventListener('input', () => {
-      const pos = el.selectionStart;
-      el.value = el.value.toUpperCase();
-      if (pos !== null) el.setSelectionRange(pos, pos);
+      const pos = el.selectionStart ?? el.value.length;
+      const prima = el.value.slice(0, pos).replace(/\s+/g, '').length;
+      el.value = el.value.replace(/\s+/g, '').toUpperCase();
+      el.setSelectionRange(prima, prima);
     });
   });
 
