@@ -1,6 +1,8 @@
 ---
 // Cookie policy. Il controllo di LegalBlink chiede un collegamento a questa pagina nel piede del sito.
-// Il testo definitivo e' quello di LegalBlink: va incollato al posto del segnaposto, parola per parola.
+// Il testo definitivo e' quello di LegalBlink, mostrato con l'iframe che LegalBlink fornisce (codice mandato da Eugenio
+// il 20/12/2026): cosi' resta sempre uguale a quello aggiornato da loro. Lo script del banner (loader.js) e il link
+// "Aggiorna le preferenze sui cookie" servono solo se il sito usa cookie di profilazione: oggi no, quindi non ci sono.
 // "In breve" usa solo quanto scritto da Eugenio il 13/12/2026: oggi il sito non usa cookie e non carica script
 // esterni. Se si aggiunge uno strumento per le statistiche o la pagina di pagamento Stripe, questa frase va rivista.
 // Nessun banner: se servira', lo prepara lo studio legale (CLAUDE.md).
@@ -14,7 +16,7 @@ import Base from '../layouts/Base.astro';
     <div class="container container--narrow">
       <span class="eyebrow">I tuoi dati</span>
       <h1>Cookie</h1>
-      <p class="lead">Il testo completo sarà pubblicato su questa pagina.</p>
+      <p class="lead">Quali cookie usa questo sito.</p>
     </div>
   </section>
 
@@ -30,9 +32,16 @@ import Base from '../layouts/Base.astro';
       </p>
 
       <h2>Il testo completo</h2>
-      <div class="placeholder lg-placeholder">
-        [Cookie policy di LegalBlink: da incollare qui parola per parola, aggiornata con lo strumento delle statistiche]
-      </div>
+      <iframe
+        class="lg-policy"
+        src="https://app.legalblink.it/api/documents/6b095f8dd930720023f5cc0b/cookie-policy-it"
+        title="Cookie policy di goKlient S.R.L."
+        loading="lazy"
+      ></iframe>
+      <p class="muted">
+        Non si legge bene?{' '}
+        <a href="https://app.legalblink.it/api/documents/6b095f8dd930720023f5cc0b/cookie-policy-it" target="_blank" rel="noopener">Apri la cookie policy in una pagina a parte</a>.
+      </p>
 
       <p class="muted lg-links">
         <a href="/privacy">Informativa sulla privacy</a> · <a href="/condizioni">Condizioni d'uso</a>
@@ -45,4 +54,14 @@ import Base from '../layouts/Base.astro';
   .lg-hero h1 { margin-bottom: 0.3em; }
   .lg-hero .lead { margin: 0; }
   .lg-links { margin-top: 32px; }
+  .lg-policy {
+    display: block;
+    width: 100%;
+    height: 80vh;
+    min-height: 480px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    margin-bottom: 8px;
+  }
 </style>
