@@ -53,10 +53,11 @@ const ogImage = new URL('/og.png', Astro.site);
     {finalBlock && <FinalBlock />}
     <Footer />
     <script is:inline>
-      // Testi "Completo" (details.more): sul telefono restano chiusi, dal computer si aprono da soli.
+      // Testi "Completo" (details.more): restano chiusi anche dal computer (revisione del 17/12/2026: aperti tutti
+      // facevano un muro di testo). Dal computer si apre da solo solo quello segnato con data-apri-computer.
       (function () {
         if (window.matchMedia && window.matchMedia('(min-width: 900px)').matches) {
-          document.querySelectorAll('details.more').forEach(function (d) { d.open = true; });
+          document.querySelectorAll('details.more[data-apri-computer]').forEach(function (d) { d.open = true; });
         }
       })();
     </script>

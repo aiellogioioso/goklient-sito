@@ -240,7 +240,8 @@ a:hover { color: var(--brand-ink); }
 
 /* ---------- Testo "Completo" apribile ----------
    <details class="more"><summary>Leggi di più</summary><div>…</div></details>
-   Sul telefono resta chiuso (prima il testo breve); dal computer (>= 900px) si apre da solo (script in Base.astro).
+   Resta chiuso anche dal computer; con l'attributo data-apri-computer dal computer (>= 900px) si apre da solo
+   (script in Base.astro).
    .more--box: stessa cosa dentro una scheda bianca. */
 .more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 8px; }
 .more summary {

@@ -1,7 +1,7 @@
 ---
 // Home (brief: struttura sez. 5, 1.1-1.9; testi B1; testimonianze sez. 11; titolo e descrizione dalla sez. 10).
 // Telefono prima di tutto: in ogni sezione il testo Breve in alto; il Completo sta in un <details class="more">
-// che sul telefono resta chiuso e sul computer si apre da solo (classe e script comuni: global.css e Base.astro).
+// che resta chiuso, anche sul computer (classe e script comuni: global.css e Base.astro).
 import Base from '../layouts/Base.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
 import DownloadButtons from '../components/DownloadButtons.astro';
@@ -146,6 +146,13 @@ function pezzi(f: Faq): Pezzo[] {
   }
   return out.filter((p) => p.t);
 }
+// In Home solo 8 mestieri, di famiglie diverse: gli altri sono in /mestieri (revisione del 17/12/2026: le 28
+// tessere occupavano quattro schermate del telefono prima di spiegare che cosa fa l'app).
+const chiaviHome = ['vino', 'formaggi', 'agente', 'vivai', 'impianti', 'elettricisti', 'auto', 'estetica'];
+const mestieriHome = chiaviHome
+  .map((k) => mestieri.find((m) => m.key === k))
+  .filter((m): m is (typeof mestieri)[number] => Boolean(m));
+
 const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(f));
 ---
 <Base title={title} description={description}>
@@ -165,7 +172,13 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             ? <a class="btn btn--primary hero__btn" href={config.googlePlayUrl}>Scarica goKlient e provala gratis</a>
             : <a class="btn btn--primary hero__btn" href="/scarica"><Icon name="scarica" /> Scarica goKlient e provala gratis</a>}
           <p class="small hero__cta-note">Subito la demo, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
-          <a class="btn btn--ghost hero__btn2" href="#mestieri">Trova il tuo mestiere fra 28 pronti <Icon name="freccia" /></a>
+          {/* Prezzo in vista (revisione del 17/12/2026): stessi numeri di /prezzi, letti da config.prezzi */}
+          <p class="hero__price">
+            Dopo la prova: <strong>{config.prezzi.mensile.imponibile} euro + IVA al mese</strong> ({config.prezzi.mensile.ivato} euro
+            IVA inclusa), cloud compreso.{' '}
+            <a href="/prezzi">Vedi i prezzi</a>
+          </p>
+          <a class="btn btn--ghost hero__btn2" href="/mestieri">Trova il tuo mestiere fra 28 pronti <Icon name="freccia" /></a>
         </div>
       </div>
 
@@ -211,64 +224,6 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <figcaption>Le scadenze, prima che scadano</figcaption>
         </figure>
       </div>
-    </div>
-  </section>
-
-  <!-- 1.4 Gia' pronta per il tuo mestiere -->
-  <section id="mestieri" class="section" aria-labelledby="mest-title">
-    <div class="container">
-      <div class="section-head section-head--center">
-        <span class="eyebrow">28 mestieri, ognuno con le sue parole</span>
-        <h2 id="mest-title">Funziona per ogni lavoro. Per 28 mestieri è già pronta.</h2>
-        <p class="lead">
-          Il tuo mestiere non è fra questi? goKlient funziona lo stesso: parti dalle tipologie standard e dai ai
-          clienti, alle scadenze e al listino i nomi che usi tu.
-        </p>
-        <p class="mest-breve">
-          I 28 mestieri sono esempi già pronti: scegli il tuo e goKlient crea i tipi di cliente, le scadenze e le
-          categorie del listino che usi davvero. Se non c'è, scegli le tipologie standard.
-        </p>
-      </div>
-
-      {/* Richiesta di Eugenio del 18/11/2026: deve essere chiaro che le tessere si aprono */}
-      <p class="mest-invito">
-        <Icon name="freccia" size={22} />
-        <span>
-          <strong><span class="solo-touch">Tocca</span><span class="solo-mouse">Clicca</span> il tuo mestiere</strong> e
-          guarda come goKlient è già pronta per te: i clienti, le scadenze, il listino e le tre lettere. Non lo trovi?{' '}
-          <span class="solo-touch">Tocca</span><span class="solo-mouse">Clicca</span> <strong>Il tuo mestiere</strong>,
-          l'ultima tessera.
-        </span>
-      </p>
-
-      <ul class="tiles">
-        {mestieri.map((m) => (
-          <li>
-            <a class="tile" href={`/mestieri/${m.slug}`}>
-              <img src={`/img/mestieri/${m.key}.svg`} alt="" width="64" height="64" loading="lazy" decoding="async" />
-              <span class="tile__name">{m.tessera}</span>
-            </a>
-          </li>
-        ))}
-        <li>
-          <a class="tile tile--tuo" href="/mestieri#il-tuo-mestiere">
-            <span class="tile__plus" aria-hidden="true">+</span>
-            <span class="tile__name">Il tuo mestiere</span>
-          </a>
-        </li>
-      </ul>
-
-      <details class="more mest-more">
-        <summary>Leggi di più</summary>
-        <div>
-          <p>
-            La prima volta che inserisci un cliente, goKlient ti chiede che lavoro fai. Un tocco, e trovi già pronti i
-            tipi di cliente (per l'idraulico: Privato, Condominio, Impresa edile...), i tipi di evento (Manutenzione
-            caldaia, Controllo dei fumi...) e le categorie del listino. Se nessun mestiere ti somiglia, scegli le
-            tipologie standard e le adatti tu.
-          </p>
-        </div>
-      </details>
     </div>
   </section>
 
@@ -354,6 +309,46 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     </div>
   </section>
 
+  <!-- 1.4 Gia' pronta per il tuo mestiere -->
+  <section id="mestieri" class="section" aria-labelledby="mest-title">
+    <div class="container">
+      <div class="section-head section-head--center">
+        <span class="eyebrow">28 mestieri, ognuno con le sue parole</span>
+        <h2 id="mest-title">Funziona per ogni lavoro. Per 28 mestieri è già pronta.</h2>
+        <p class="lead">
+          Il tuo mestiere non è fra questi? goKlient funziona lo stesso: parti dalle tipologie standard e dai ai
+          clienti, alle scadenze e al listino i nomi che usi tu.
+        </p>
+      </div>
+
+      {/* Richiesta di Eugenio del 18/11/2026: deve essere chiaro che le tessere si aprono */}
+      <p class="mest-invito">
+        <Icon name="freccia" size={22} />
+        <span>
+          <strong><span class="solo-touch">Tocca</span><span class="solo-mouse">Clicca</span> il tuo mestiere</strong> e
+          guarda come goKlient è già pronta per te: i clienti, le scadenze, il listino e le tre lettere. Non lo vedi qui? Sotto trovi{' '}
+          <strong>tutti i 28 mestieri</strong>.
+        </span>
+      </p>
+
+      <ul class="tiles">
+        {mestieriHome.map((m) => (
+          <li>
+            <a class="tile" href={`/mestieri/${m.slug}`}>
+              <img src={`/img/mestieri/${m.key}.svg`} alt="" width="64" height="64" loading="lazy" decoding="async" />
+              <span class="tile__name">{m.tessera}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="btn-row mest-tutti">
+        <a class="btn btn--ghost" href="/mestieri">Tutti i 28 mestieri <Icon name="freccia" /></a>
+        <a class="btn btn--ghost" href="/mestieri#il-tuo-mestiere">Il tuo mestiere non c'è?</a>
+      </div>
+
+    </div>
+  </section>
+
   {/*
     Testimonianze (sez. 11): il blocco compare solo quando config.testimonianze contiene almeno una voce
     (Eugenio ne sta raccogliendo due, con liberatoria). Finche' l'elenco e' vuoto in Home non si mostra nulla.
@@ -387,9 +382,6 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
               sera lo ritrovi {w ? 'sugli altri apparecchi' : 'sul tablet'}, senza fare nulla. In cantina o in galleria il
               telefono non prende? Inserisci, modifichi, prepari le proposte d'ordine: tutto resta salvato e si allinea quando torna la
               rete, mentre goKlient è aperta sullo schermo.
-            </p>
-            <p>
-              Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi o vuoi una copia sempre aggiornata dei tuoi dati.{!w && ` ${testoWindows}`}
             </p>
           </div>
         </details>
@@ -438,7 +430,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             <a href="/privacy">Leggi come trattiamo i dati <Icon name="freccia" size={20} /></a>
           </p>
         </div>
-        <details class="more dati__more">
+        <details class="more dati__more" data-apri-computer>
           <summary>Leggi di più</summary>
           <div>
             <ul class="checks">
@@ -534,7 +526,6 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <p class="lead close__sub">Scarica goKlient e prova la dimostrazione del tuo mestiere.</p>
         <div class="close__row">
           <DownloadButtons showNote={false} />
-          <p class="close__win"><Icon name="computer" size={22} /> {testoWindows}</p>
         </div>
       </div>
     </div>
@@ -554,7 +545,10 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__sub { margin-bottom: 1em; max-width: 30em; }
   .hero__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero__btn { min-height: 56px; font-size: 1.1rem; }
-  .hero__cta-note { margin: 0 0 4px 4px; }
+  .hero__cta-note { margin: 0 0 0 4px; }
+  .hero__price { margin: 0 0 6px 4px; font-size: 1rem; color: var(--ink-2); }
+  .hero__price strong { color: var(--ink); }
+  .hero__price a { font-weight: 700; white-space: nowrap; }
   .hero__btn2 { min-height: 48px; }
   .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
   .hero__trust li { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
@@ -608,6 +602,11 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .tr-list { list-style: none; padding: 0; margin: 0; }
   .tr-list li { margin: 0; }
   .tr-card { position: relative; }
+  @media (max-width: 899px) {
+    .tr-card { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; }
+    .tr-card .icon-dot { margin: 0; flex: none; width: 44px; height: 44px; border-radius: 14px; }
+    .tr-card__text { margin: 0; }
+  }
   .tr-card__text { font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
   .tr-after {
     max-width: 760px; margin: clamp(28px, 4vw, 44px) auto 0; text-align: center; color: var(--ink-2);
@@ -667,7 +666,6 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .feats__link { text-align: center; margin: clamp(48px, 6vw, 72px) 0 0; }
 
   /* ---------- 1.4 Mestieri ---------- */
-  .mest-breve { color: var(--ink-2); margin: 0; }
   .mest-invito {
     display: flex; align-items: flex-start; gap: 12px; max-width: 760px; margin: 0 auto clamp(20px, 3vw, 28px);
     padding: 14px 18px; border-radius: var(--radius-sm); background: var(--brand-soft); color: var(--ink);
@@ -695,24 +693,12 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   }
   @media (min-width: 560px) { .tiles { gap: 14px; } }
   @media (min-width: 900px) {
-    .tiles { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 920px; margin-inline: auto; }
     .tile { padding: 20px 10px 16px; }
     .tile img { width: 64px; height: 64px; }
     .tile__name { font-size: 1rem; }
   }
-  /* 26a tessera: bordo invece del riempimento, segno + (richiesta di Eugenio del 12/11/2026) */
-  .tile--tuo { background: transparent; border: 2px dashed var(--brand-strong); box-shadow: none; color: var(--brand-ink); }
-  .tile__plus {
-    display: grid; place-items: center; width: 52px; height: 52px; border-radius: 50%;
-    border: 2px solid var(--brand-strong); font-size: 2rem; font-weight: 700; line-height: 1;
-  }
-  @media (min-width: 900px) {
-    .tile__plus { width: 64px; height: 64px; }
-    /* Sul computer la 26a tessera occupa tutta la riga, invece di restare sola in un angolo */
-    .tiles li:last-child { grid-column: 1 / -1; }
-    .tile--tuo { flex-direction: row; justify-content: center; gap: 16px; padding-block: 16px; }
-  }
-  .mest-more { max-width: 760px; margin: clamp(28px, 4vw, 40px) auto 0; }
+  .mest-tutti { justify-content: center; margin-top: clamp(20px, 3vw, 28px); }
 
   /* ---------- 1.5 Apparecchi ---------- */
   .devices { display: grid; gap: 20px; }
@@ -768,6 +754,4 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .close__sub { margin-inline: auto; max-width: 32em; }
   .close__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin-top: 8px; }
   .close__row :global(.btn-row) { justify-content: center; }
-  .close__win { display: inline-flex; align-items: center; gap: 8px; margin: 0; color: var(--ink-2); font-weight: 600; }
-  .close__win :global(svg) { color: var(--ink-3); flex: none; }
 </style>
