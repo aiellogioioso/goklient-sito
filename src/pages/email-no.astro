@@ -1,0 +1,90 @@
+---
+// Pagina per non ricevere piu' le email "prova in scadenza" e "prova finita" (note 57 e 126 della sessione dell'app).
+// Il collegamento nell'email e' /email-no?a=<archivio>&f=<firma>: la pagina li ripassa al server senza leggerli.
+// Aprire la pagina NON cambia niente (GET); solo il pulsante (POST) toglie le email. Nessun indirizzo email sulla
+// pagina, nessun modulo.
+import Base from '../layouts/Base.astro';
+// Server dell'app (lo stesso dell'abbonamento). Accetta solo richieste da goklient.app e dalle anteprime abilitate.
+const api = 'https://func-goklient-sync.azurewebsites.net/api/email-no';
+---
+<Base title="Email sulla prova - goKlient" description="Non ricevere più le email di goKlient sulla prova e su come abbonarti." finalBlock={false} noindex>
+  <section class="section en" data-api={api}>
+    <div class="container container--narrow">
+      <div class="card en-card">
+        <h1 id="en-titolo">Le email sulla prova</h1>
+
+        <p id="en-attesa" role="status">Un momento…</p>
+
+        <div id="en-chiedi" hidden>
+          <p>Quando la prova sta per finire, o è finita, ti scriviamo per ricordartelo e per dirti come abbonarti.
+            Se non vuoi più ricevere queste email, premi il pulsante.</p>
+          <p>Gli avvisi sui tuoi dati, per esempio prima che i dati nel cloud vengano cancellati, continuano ad
+            arrivare: servono a proteggerli.</p>
+          <button type="button" class="btn btn--primary en-btn" id="en-conferma">Non voglio più ricevere queste email</button>
+        </div>
+
+        <div id="en-fatto" role="status" hidden>
+          <p><strong>Fatto: non ti scriveremo più per la prova o per abbonarti.</strong></p>
+          <p>Gli avvisi sui tuoi dati continuano ad arrivare.</p>
+        </div>
+
+        <div id="en-non-valido" role="alert" hidden>
+          <p>Il collegamento non è valido. Apri quello dell'ultima email ricevuta oppure
+            <a href="/assistenza">scrivi all'assistenza</a>.</p>
+        </div>
+
+        <div id="en-riprova" role="alert" hidden>
+          <p>In questo momento non riusciamo a completare la richiesta. Riprova più tardi.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const radice = document.querySelector<HTMLElement>('.en')!;
+  const $ = (id: string) => document.getElementById(id)!;
+  const parametri = new URLSearchParams(location.search);
+  const a = parametri.get('a') ?? '';
+  const f = parametri.get('f') ?? '';
+  const indirizzo = `${radice.dataset.api}?a=${encodeURIComponent(a)}&f=${encodeURIComponent(f)}`;
+
+  function mostra(quale: 'en-chiedi' | 'en-fatto' | 'en-non-valido' | 'en-riprova') {
+    for (const id of ['en-attesa', 'en-chiedi', 'en-fatto', 'en-non-valido', 'en-riprova']) $(id).hidden = id !== quale;
+  }
+
+  // Risposta del server -> riquadro da mostrare
+  async function chiama(metodo: 'GET' | 'POST') {
+    try {
+      const r = await fetch(indirizzo, { method: metodo });
+      let dati: { status?: string; code?: string } = {};
+      try { dati = await r.json(); } catch { /* corpo vuoto */ }
+      if (dati.code === 'da_confermare') return mostra('en-chiedi');
+      if (dati.code === 'fatto' || dati.code === 'gia_fatto') return mostra('en-fatto');
+      if (dati.code === 'non_valido') return mostra('en-non-valido');
+      return mostra('en-riprova');
+    } catch {
+      return mostra('en-riprova');
+    }
+  }
+
+  $('en-conferma').addEventListener('click', async () => {
+    const b = $('en-conferma') as HTMLButtonElement;
+    b.disabled = true;
+    b.textContent = 'Un momento…';
+    await chiama('POST');
+    b.disabled = false;
+    b.textContent = 'Non voglio più ricevere queste email';
+  });
+
+  if (!a || !f) mostra('en-non-valido');
+  else chiama('GET');
+</script>
+
+<style>
+  .en [hidden] { display: none !important; }
+  .en-card h1 { font-size: 1.6rem; margin: 0 0 0.6em; }
+  .en-btn { min-height: 48px; width: 100%; justify-content: center; margin-top: 8px; }
+  .en-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+  @media (min-width: 640px) { .en-btn { width: auto; } }
+</style>
