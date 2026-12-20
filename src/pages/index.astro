@@ -26,6 +26,7 @@ const schedaGoogle = JSON.stringify([
     url: new URL('/', sitoHome).href,
     logo: new URL('/apple-touch-icon.png', sitoHome).href,
     email: config.emailInfo,
+    ...(config.societa ? { telephone: config.societa.telefono.replace(/ /g, '') } : {}),
     ...(config.societa ? { vatID: `IT${config.societa.partitaIva}` } : {}),
     ...(sedeParti ? { address: { '@type': 'PostalAddress', streetAddress: sedeParti[1], postalCode: sedeParti[2], addressLocality: sedeParti[3], addressRegion: sedeParti[4], addressCountry: 'IT' } } : {}),
   },

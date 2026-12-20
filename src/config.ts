@@ -68,6 +68,8 @@ export const config = {
     rea: 'GO\u2011218723', // trattino che non va a capo
     capitale: '€ 10.000,00 (versato € 2.500,00)',
     pec: 'goklientsrl@pec.it',
+    // Numero della societa' (nota 129 dell'app, 19/12/2026): dato della societa', non canale di assistenza.
+    telefono: '+39 375 8710992',
   } as null | {
     ragioneSociale: string;
     sede: string;
@@ -76,6 +78,7 @@ export const config = {
     rea: string;
     capitale: string;
     pec: string;
+    telefono: string;
   },
 } as const;
 
