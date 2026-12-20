@@ -3,8 +3,8 @@
 // Il testo definitivo e' quello di LegalBlink, mostrato con l'iframe che LegalBlink fornisce (codice mandato da Eugenio
 // il 20/12/2026): cosi' resta sempre uguale a quello aggiornato da loro. Lo script del banner (loader.js) e il link
 // "Aggiorna le preferenze sui cookie" servono solo se il sito usa cookie di profilazione: oggi no, quindi non ci sono.
-// "In breve" usa solo quanto scritto da Eugenio il 13/12/2026: oggi il sito non usa cookie e non carica script
-// esterni. Se si aggiunge uno strumento per le statistiche o la pagina di pagamento Stripe, questa frase va rivista.
+// Niente riassunto "In breve" scritto da noi: il testo di LegalBlink dice che il sito rilascia cookie tecnici, e
+// l'iframe stesso carica risorse da app.legalblink.it. Vale solo il loro testo.
 // Nessun banner: se servira', lo prepara lo studio legale (CLAUDE.md).
 import Base from '../layouts/Base.astro';
 ---
@@ -20,11 +20,8 @@ import Base from '../layouts/Base.astro';
     </div>
   </section>
 
-  <section class="section section--tight" aria-labelledby="breve-title">
+  <section class="section section--tight">
     <div class="container container--narrow">
-      <h2 id="breve-title">In breve</h2>
-      <p>Oggi questo sito non usa cookie e non carica script di altri siti.</p>
-
       <h2>Statistiche delle visite</h2>
       <p class="placeholder">
         [Strumento per contare le visite: da scegliere. Quando è scelto, qui si scrive quale, che cosa conta e se usa
