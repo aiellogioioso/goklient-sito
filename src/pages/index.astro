@@ -173,7 +173,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <p class="small hero__cta-note">Subito la demo, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
           {/* Prezzo in vista (revisione del 17/12/2026): stessi numeri di /prezzi, letti da config.prezzi */}
           <p class="hero__price">
-            Poi <strong>{config.prezzi.mensile.imponibile} euro + IVA al mese</strong>, tutto compreso.{' '}
+            Poi <strong>{config.prezzi.mensile.imponibile} euro + IVA al mese</strong> ({config.prezzi.mensile.ivato} euro IVA
+            inclusa), tutto compreso.{' '}
             <a href="/prezzi">Vedi i prezzi</a>
           </p>
           <a class="btn btn--ghost hero__btn2" href="/mestieri">Trova il tuo mestiere fra 28 pronti <Icon name="freccia" /></a>
