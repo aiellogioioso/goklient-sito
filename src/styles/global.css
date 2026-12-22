@@ -24,6 +24,7 @@
   --brand-strong: #08706a;   /* pulsanti e link: contrasto AA sul bianco e sul grigio caldo */
   --brand-ink: #075f5b;      /* titoli in evidenza, hover, link sulle sfumature */
   --brand-soft: rgb(15 158 151 / 14%); /* fondi tenui, badge */
+  --brand-light: #5fded0;    /* contorno dei campi attivi (pagine Abbonati e Account) */
 
   --bg: #f1f0ed;
   --surface: rgb(255 255 255 / 72%);   /* schede */
