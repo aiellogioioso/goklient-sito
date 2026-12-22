@@ -1,24 +1,25 @@
 ---
 // Cornice neutra (senza marchi di produttori) attorno a una schermata dell'app, sempre intera e chiusa.
 // variant: "phone" (verticale) o "tablet". La schermata deve gia' essere senza barra di stato e senza bordi (README).
-// Misure e colori in cima e in fondo si leggono dal file (src/schermate.ts).
-import { schermata } from '../schermate';
+// Tutti i telefoni hanno le stesse proporzioni e la stessa larghezza (--telefono, in global.css): la schermata deve essere
+// nel formato unico, altrimenti la build si ferma. Colori e misure si leggono dal file (src/schermate.ts).
+import { schermata, formato } from '../schermate';
 interface Props { src: string; alt: string; variant?: 'phone' | 'tablet'; class?: string; eager?: boolean }
 const { src, alt, variant = 'phone', class: cls = '', eager = false } = Astro.props;
 const s = await schermata(src);
+if (variant === 'phone' && (s.width !== formato.width || s.height !== formato.height)) {
+  throw new Error(`${src} e' ${s.width}x${s.height}: dentro un telefono serve ${formato.width}x${formato.height} (vedi README)`);
+}
 ---
 <figure class:list={['device', `device--${variant}`, cls]}>
   <div class="device__screen" style={`--fascia: ${s.fascia}`}>
     <img src={s.src} alt={alt} width={s.width} height={s.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
-    {s.piede && <div class="device__piede" style={`background: ${s.piede}`} />}
   </div>
 </figure>
 
 <style>
   .device { margin: 0; width: 100%; background: var(--device); padding: 10px; box-shadow: var(--shadow-device); position: relative; }
-  /* Sul telefono la cornice resta piu' piccola dello schermo: pagine meno lunghe */
-  .device--phone { border-radius: 38px; max-width: min(320px, 62vw); margin-inline: auto; }
-  @media (min-width: 900px) { .device--phone { max-width: 320px; } }
+  .device--phone { border-radius: 36px; max-width: var(--telefono); margin-inline: auto; }
   /* Tema scuro: un filo chiaro attorno alla cornice, altrimenti si confonde con lo sfondo */
   @media (prefers-color-scheme: dark) { .device { border: 1px solid var(--line); } }
   .device--tablet { border-radius: 28px; padding: 14px; max-width: 520px; margin-inline: auto; }
@@ -27,11 +28,10 @@ const s = await schermata(src);
     width: 10px; height: 10px; border-radius: 50%; background: var(--device); z-index: 2;
   }
   /* Fondo del colore della cornice: negli angoli e nelle frazioni di pixel non spunta nessun filo chiaro */
-  .device__screen { border-radius: 28px; overflow: hidden; background-color: var(--device); position: relative; }
+  .device__screen { border-radius: 26px; overflow: hidden; background-color: var(--device); position: relative; }
   .device--phone .device__screen { padding-top: 24px; }
   /* La fascia della barra di stato continua i colori della schermata; un pixel in piu' copre la giunta */
   .device--phone .device__screen::before { content: ''; position: absolute; inset: 0 0 auto; height: 25px; background: var(--fascia); z-index: 1; }
-  .device__piede { height: 19px; margin-top: -1px; position: relative; }
   .device--tablet .device__screen { border-radius: 16px; }
   .device img { width: 100%; height: auto; display: block; }
 </style>

@@ -266,9 +266,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
 
             <div class="feat__fig">
               <div class="feat__panel">
-                <div class="feat__phone">
-                  <PhoneFrame src={f.img.src} alt={f.img.alt} />
-                </div>
+                <PhoneFrame src={f.img.src} alt={f.img.alt} />
               </div>
             </div>
 
@@ -544,15 +542,13 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     padding: 4px var(--gutter) 28px; margin: 0 calc(-1 * var(--gutter)) -16px; scrollbar-width: none; align-items: flex-start;
   }
   .hero__fan::-webkit-scrollbar { display: none; }
-  .hero__slide { flex: 0 0 74%; max-width: 270px; margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; }
+  .hero__slide { flex: 0 0 var(--telefono); margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; }
   .hero__slide figcaption { text-align: center; font-weight: 600; }
-  .hero__slide :global(.device--phone) { max-width: none; }
-  /* Scritta sopra il telefono: le schermate hanno altezze diverse e cosi' le scritte restano in riga */
+  /* Scritta sopra il telefono, su due righe al massimo: i telefoni partono tutti alla stessa altezza */
   .hero__slide figcaption { order: -1; display: grid; align-content: end; min-height: 3.3em; }
   /* Tablet in verticale: tre telefoni affiancati, niente scorrimento */
-  @media (min-width: 600px) and (max-width: 899px) {
+  @media (min-width: 740px) and (max-width: 899px) {
     .hero__fan { overflow: visible; justify-content: center; }
-    .hero__slide { flex: 1 1 0; }
   }
 
   /* Computer: ventaglio, la lettera in primo piano */
@@ -563,13 +559,13 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     }
     .hero__text { align-self: end; }
     .hero__fan { align-self: center; }
-    .hero__fan { position: relative; display: block; overflow: visible; height: clamp(450px, 43vw, 575px); padding: 0; margin: 0; }
-    .hero__slide { position: absolute; width: clamp(190px, 18.5vw, 250px); max-width: none; }
+    .hero__fan { position: relative; display: block; overflow: visible; height: 540px; padding: 0; margin: 0; }
+    .hero__slide { position: absolute; width: var(--telefono); }
     /* Sul computer niente scritte: ruotate col telefono erano storte e troppo piccole */
     .hero__slide figcaption { display: none; }
-    .hero__slide--center { left: 50%; top: 0; width: clamp(214px, 20.5vw, 278px); transform: translateX(-50%); z-index: 2; }
-    .hero__slide--left { left: -1%; top: 64px; transform: rotate(-7deg) scale(0.88); transform-origin: bottom center; }
-    .hero__slide--right { right: -1%; top: 64px; transform: rotate(7deg) scale(0.88); transform-origin: bottom center; }
+    .hero__slide--center { left: 50%; top: 0; transform: translateX(-50%); z-index: 2; }
+    .hero__slide--left { left: 28px; top: 24px; transform: rotate(-7deg); transform-origin: bottom center; }
+    .hero__slide--right { right: 28px; top: 24px; transform: rotate(7deg); transform-origin: bottom center; }
   }
 
   /* ---------- 1.2 Ti riconosci? ---------- */
@@ -606,8 +602,6 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     background: var(--glow), var(--surface); background-origin: border-box; border: 1px solid var(--line);
     padding: 28px 24px;
   }
-  .feat__phone { width: min(220px, 72%); margin-inline: auto; }
-  .feat__phone :global(.device--phone) { max-width: none; }
 
   @media (min-width: 900px) {
     .feat {
@@ -618,7 +612,6 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .feat--rev { grid-template-areas: 'fig .' 'fig head' 'fig more'; }
     .feat__head { align-self: end; }
     .feat__panel { padding-block: 40px; }
-    .feat__phone { width: min(250px, 70%); }
   }
 
   .feats__link { text-align: center; margin: clamp(48px, 6vw, 72px) 0 0; }

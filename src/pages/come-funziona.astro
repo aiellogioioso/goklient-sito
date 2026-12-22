@@ -493,8 +493,9 @@ const confronto = [
   /* Due schermate affiancate (passo 5) */
   /* Sul telefono una sotto l'altra, altrimenti sono troppo piccole per leggerle */
   .pair { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: start; }
-  @media (min-width: 600px) { .pair { grid-template-columns: 1fr 1fr; gap: 16px; } }
-  .pair :global(.device--phone) { max-width: min(260px, 62vw); }
+  @media (min-width: 600px) { .pair { grid-template-columns: repeat(2, var(--telefono)); justify-content: center; gap: 16px; } }
+  /* Due telefoni della misura di tutti gli altri: alla colonna serve piu' posto */
+  @media (min-width: 900px) { .step:has(> .pair) { grid-template-columns: minmax(0, 1fr) auto; column-gap: clamp(32px, 4vw, 64px); } }
 
   /* Dettagli apribili: classe comune .more .more--box (global.css) */
   .more__h {
@@ -511,22 +512,21 @@ const confronto = [
 
   /* ---------- Preventivo: sequenza di schermate ---------- */
   .cf-quote .badge { margin-bottom: 14px; }
-  /* Sul telefono griglia 2 x 2 (niente scorrimento di lato nascosto), dal computer una fila da 4 */
+  /* Sul telefono una sotto l'altra, poi 2 x 2, dal computer una fila da 4: i telefoni restano grandi uguali */
   .seq {
     list-style: none; padding: 0; margin: 0 0 clamp(32px, 5vw, 56px);
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, max(8.4rem, 40%)), 1fr)); gap: 24px 14px;
+    display: grid; grid-template-columns: 1fr; gap: 32px 20px;
   }
-  /* Didascalia sopra il telefono: le schermate hanno altezze diverse e cosi' le scritte restano in riga */
+  /* Didascalia sopra il telefono, con i telefoni in riga anche se una scritta e' piu' lunga */
   .seq__item { margin: 0; min-width: 0; display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 12px; align-items: start; }
-  .seq__item :global(.device--phone) { max-width: 250px; width: 100%; border-radius: 30px; padding: 8px; }
-  .seq__item :global(.device__screen) { border-radius: 22px; }
-  .seq__cap { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-weight: 600; max-width: 250px; width: 100%; margin-inline: auto; font-size: 1rem; line-height: 1.4; }
+  .seq__cap { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-weight: 600; max-width: var(--telefono); width: 100%; margin-inline: auto; font-size: 1rem; line-height: 1.4; }
   .seq__cap > :last-child { min-width: 0; overflow-wrap: anywhere; }
   .seq__n {
     flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
     background: var(--brand-strong); color: var(--on-brand); font-size: 0.9rem; font-weight: var(--w-strong);
   }
-  @media (min-width: 1000px) { .seq { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } .seq__cap { font-size: inherit; } }
+  @media (min-width: 600px) { .seq { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 1140px) { .seq { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } .seq__cap { font-size: inherit; } }
 
   .cf-quote__card h3 { font-size: 1.15rem; }
   .cf-quote__notes { max-width: 760px; margin: clamp(28px, 4vw, 40px) auto 0; }

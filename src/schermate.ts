@@ -1,17 +1,16 @@
 // Che cosa serve al telefono disegnato (PhoneFrame) per mostrare bene una schermata, letto dal file stesso:
 // - misure, cosi' le pagine non le ripetono;
 // - fascia: il colore in cima al telefono (dove starebbe la barra di stato) continua il fondo dell'app senza stacchi;
-// - piede: lo stesso in fondo, solo per le schermate elencate qui sotto;
 // - src con l'impronta del file: quando una schermata cambia, il browser non mostra quella vecchia che ha in memoria.
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-/** Schermate che finiscono subito sotto il contenuto: serve un po' di fondo sotto, altrimenti tocca la cornice. */
-const conPiede = ['f12-destinatari'];
+/** Formato unico delle schermate dentro un telefono: cosi' i telefoni del sito sono tutti uguali. */
+export const formato = { width: 700, height: 1330 };
 
-export interface Schermata { src: string; width: number; height: number; fascia: string; piede?: string }
+export interface Schermata { src: string; width: number; height: number; fascia: string }
 const gia = new Map<string, Promise<Schermata>>();
 
 /** `n` colori presi da una striscia della schermata, da sinistra a destra. */
@@ -25,15 +24,8 @@ async function leggi(src: string): Promise<Schermata> {
   const file = await readFile(join(process.cwd(), 'public', src));
   const { width, height } = await sharp(file).metadata();
   const cima = await colori(file, { left: 0, top: 1, width, height: 3 }, 8);
-  let piede: string | undefined;
-  if (conPiede.some((nome) => src.includes(nome))) {
-    // Ai due lati c'e' solo il fondo dell'app: i colori in mezzo sarebbero quelli della scheda
-    const [sinistra] = await colori(file, { left: 0, top: height - 4, width: 6, height: 3 }, 1);
-    const [destra] = await colori(file, { left: width - 6, top: height - 4, width: 6, height: 3 }, 1);
-    piede = `linear-gradient(90deg, ${sinistra}, ${destra})`;
-  }
   const impronta = createHash('sha1').update(file).digest('hex').slice(0, 8);
-  return { src: `${src}?v=${impronta}`, width, height, fascia: `linear-gradient(90deg, ${cima.join(', ')})`, piede };
+  return { src: `${src}?v=${impronta}`, width, height, fascia: `linear-gradient(90deg, ${cima.join(', ')})` };
 }
 
 export function schermata(src: string): Promise<Schermata> {

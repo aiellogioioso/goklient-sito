@@ -40,7 +40,7 @@ const schermate: Record<string, { src: string; alt: string; cornice?: boolean }>
     alt: 'La schermata Esportazione di Gestione archivi, da cui si crea la copia di sicurezza',
   },
   '25': {
-    src: '/img/schermate/f12-destinatari.webp',
+    src: '/img/schermate/f12-destinatari.webp', cornice: false,
     alt: "Il primo passo dell'invio di email: i quattro modi di scegliere i clienti a cui scrivere",
   },
   '27': {
@@ -57,8 +57,10 @@ const schermate: Record<string, { src: string; alt: string; cornice?: boolean }>
   },
 };
 
-/** Senza telefono attorno: la sola scheda "Elimina account". */
-const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
+/** Senza telefono attorno: ritagli di una schermata, non schermate intere. */
+const ritagli = Object.fromEntries(await Promise.all(
+  Object.entries(schermate).filter(([, s]) => s.cornice === false).map(async ([n, s]) => [n, await schermata(s.src)] as const),
+));
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -126,7 +128,7 @@ const jsonLd = JSON.stringify({
                   <div class:list={['faq-answer', { 'faq-answer--img': img }]}>
                     <div class="faq-text" set:html={rispostaHtml(f)} />
                     {img && (img.cornice === false
-                      ? <img class="faq-shot--flat" src={scheda.src} alt={img.alt} width={scheda.width} height={scheda.height} loading="lazy" decoding="async" />
+                      ? <img class="faq-shot--flat" src={ritagli[f.numero].src} alt={img.alt} width={ritagli[f.numero].width} height={ritagli[f.numero].height} loading="lazy" decoding="async" />
                       : <PhoneFrame class="faq-shot" src={img.src} alt={img.alt} />)}
                   </div>
                 </details>
@@ -192,12 +194,12 @@ const jsonLd = JSON.stringify({
   .faq-answer :global(.faq-text p) { margin: 0 0 0.75em; }
   .faq-answer :global(.faq-text p:last-child) { margin-bottom: 0; }
   .faq-answer--img { display: grid; gap: 20px; }
-  .faq-answer :global(.faq-shot) { width: 100%; max-width: 230px; margin: 0 auto; }
+  .faq-answer :global(.faq-shot) { width: 100%; margin: 0 auto; }
   .faq-shot--flat {
     width: 100%; max-width: 320px; margin: 0 auto; border-radius: var(--radius-sm); border: 1px solid var(--line); box-shadow: var(--shadow);
   }
   @media (min-width: 720px) {
-    .faq-answer--img { grid-template-columns: 1fr 210px; align-items: start; }
+    .faq-answer--img { grid-template-columns: 1fr var(--telefono); align-items: start; }
     .faq-answer--img :global(.faq-shot) { margin: 0; }
     .faq-answer--img .faq-shot--flat { grid-column: 1 / -1; margin: 0; }
   }

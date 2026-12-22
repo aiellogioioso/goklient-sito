@@ -33,6 +33,7 @@
   --glass: rgb(250 250 248 / 72%);     /* barra in alto, con la sfocatura */
   --line: rgb(20 22 26 / 13%);
   --shine: rgb(255 255 255 / 75%);     /* filo di luce sul bordo alto delle schede */
+  --telefono: min(250px, 62vw);        /* larghezza di tutti i telefoni: sul cellulare restano piu' piccoli dello schermo */
   --device: #14161a;                   /* cornice dei telefoni */
 
   /* Luce di fondo: menta in alto a sinistra, sabbia a destra */
@@ -73,6 +74,9 @@
 
   color-scheme: light dark;
 }
+
+/* Tablet in verticale: tre telefoni in fila devono starci */
+@media (min-width: 740px) and (max-width: 899px) { :root { --telefono: 216px; } }
 
 @media (prefers-color-scheme: dark) {
   :root {
