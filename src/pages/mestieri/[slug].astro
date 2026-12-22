@@ -268,7 +268,6 @@ const testimonianze = config.testimonianze.filter((t) =>
     display: block; background: #fff; border-radius: 6px; box-shadow: var(--shadow-lg); overflow: hidden;
     transform: rotate(1.2deg); cursor: zoom-in;
   }
-  .scena__foglio:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
   .scena__foglio img { display: block; width: 100%; height: auto; }
   .scena figcaption { margin: 16px 4px 0; text-align: center; color: var(--ink-2); }
   @media (max-width: 899px) { .scena { max-width: min(380px, 86vw); } .scena__foglio { transform: none; } }
@@ -285,6 +284,7 @@ const testimonianze = config.testimonianze.filter((t) =>
 
   /* c. Scadenze */
   .scadenze { list-style: none; padding: 0; margin: 0; }
+  @media (min-width: 640px) and (max-width: 859px) { .scadenze { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .scadenza { margin: 0; display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; }
   .scadenza h3 { font-size: 1.15rem; margin: 2px 0 0.3em; }
   .scadenza__icon {
@@ -309,8 +309,9 @@ const testimonianze = config.testimonianze.filter((t) =>
   /* f. Lettere: tre fogli di carta */
   .fogli {
     list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(20px, 3vw, 32px);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
+  @media (min-width: 820px) { .fogli { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .foglio {
     margin: 0; position: relative; min-height: 240px; padding: 26px 26px 30px; background: var(--surface);
     border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow);
@@ -324,7 +325,7 @@ const testimonianze = config.testimonianze.filter((t) =>
     .foglio:nth-child(3) { transform: rotate(1deg); }
   }
   .foglio__testata {
-    display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: var(--w-strong); letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: var(--w-strong); letter-spacing: 0.06em;
     text-transform: uppercase; color: var(--brand-strong); padding-bottom: 14px; margin-bottom: 18px;
     border-bottom: 2px solid var(--brand-soft);
   }

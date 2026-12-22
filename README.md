@@ -65,6 +65,7 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
 
 - `Base.astro` – layout: `<Base title="..." description="...">`. Aggiunge da solo intestazione, blocco finale e piè di pagina.
 - `PhoneFrame.astro` – cornice neutra per una schermata: `<PhoneFrame src="/img/schermate/p2-evento-preventivo.webp" alt="..." width={720} height={1407} />`.
+  La fascia della barra di stato prende da sola i colori dalla cima della schermata (`src/schermate.ts`, con `sharp`, alla build).
 - `DownloadButtons.astro` – pulsante Scarica (APK oggi, Google Play domani) + riga dei requisiti. Prop `secondary={{href, label}}`.
 - `Icon.astro` – icone a linea: clienti, scadenze, ordini, preventivi, email, offline, sync, lucchetto, copia, telefono,
   tablet, computer, scarica, aiuto, testo, mestiere, demo, freccia, spunta, libro, video, persona, cestino.
@@ -81,6 +82,10 @@ Classi CSS comuni (in `global.css`): `container`, `container--narrow`, `section`
   un colore o un `font-weight: 800` scritto a mano. Un solo accento, il turchese; il resto è neutro.
 - Titoli e pulsanti in Manrope (`--font-title`, come nell'app), testi nel carattere di sistema (`--font`).
 - `--surface` e `--surface-2` sono **traslucidi**: dove sotto passa del testo serve `--surface-solid`.
+- `--glow` ha già dentro una grana leggerissima (`img/grana-*.png`): senza, le sfumature mostrano anelli concentrici.
+  Se un riquadro con `--glow` ha un bordo traslucido, aggiungi `background-origin: border-box`.
+- Lo spazio sotto l'intestazione per ancore e tasto Tab è `scroll-padding-top` su `html`: niente `scroll-margin-top`.
+- Astro toglie lo spazio fra un a capo e un tag (`testo` a capo `<a>`): si scrive `{' '}` a fine riga.
 - `backdrop-filter` solo nella barra in alto. Le schede stanno su una sfumatura: la sfocatura non si vedrebbe.
 
 ## Immagini disponibili (`public/img/`)
@@ -100,6 +105,7 @@ Schermate (`schermate/`, 720 px di larghezza, barra di stato già tolta):
 | `f16b-avviso-copia.webp` | 1407 | Avviso "portala anche fuori" | definitiva |
 | `e1-elimina-account.webp` | 528 | Comando "Elimina account goKlient" (solo la scheda, senza cornice) | definitiva |
 | `h1-home-provvisoria.webp` | 1488 | Home chiara | PROVVISORIA (versione con R, numeri di prova) |
+| `h1-home-scadenze.webp` | 1200 | Home chiara dai contatori in giù (ritaglio della precedente, senza la riga della versione) | PROVVISORIA |
 | `h13-home-scura-provvisoria.webp` | 1488 | Home scura | PROVVISORIA |
 | `f1-scelta-tipologia.webp` | 1488 | "Scegli i tuoi tipi" | provvisoria pulita |
 | `f1-scelta-mestieri.webp` | 1488 | Scelta del mestiere | provvisoria pulita |

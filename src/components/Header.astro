@@ -65,14 +65,13 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
   .nav-desktop { display: none; align-items: center; gap: 20px; }
   .nav-desktop ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-  .nav-desktop li { margin: 0; }
+  .nav-desktop li { margin: 0; white-space: nowrap; }
   .nav-desktop ul a {
     display: block; padding: 10px 12px; border-radius: 999px; text-decoration: none; color: var(--ink);
     font-weight: 600; font-size: 1rem;
   }
   .nav-desktop ul a:hover { background: var(--surface-2); color: var(--brand-ink); }
-  /* brand-ink su brand-soft: contrasto 6,2:1 (brand-strong si fermava a 4,2:1) */
-  .nav-desktop ul a[aria-current='page'] { color: var(--brand-ink); background: var(--brand-soft); }
+  .nav-desktop ul a[aria-current='page'] { background: var(--brand-soft); }
 
   .nav-mobile summary {
     list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
@@ -104,7 +103,23 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   }
   .nav-mobile .btn { width: 100%; }
 
-  @media (min-width: 1100px) {
+  /* Telefono in orizzontale: le voci su due colonne, cosi' si vedono tutte */
+  @media (max-height: 480px) and (min-width: 560px) {
+    .nav-mobile ul { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+    .nav-mobile li a { padding-block: 10px; }
+  }
+  @media (max-width: 359px) {
+    .site-header__bar { gap: 8px; padding-inline: 12px 8px; }
+    .nav-mobile summary { padding: 0 12px; }
+  }
+  /* Contrasto forzato di Windows: i fondi spariscono, restano righe e sottolineature */
+  @media (forced-colors: active) {
+    .nav-mobile__bars, .nav-mobile__bars::before, .nav-mobile__bars::after { background: CanvasText; forced-color-adjust: none; }
+    .nav-desktop ul a[aria-current='page'] { text-decoration: underline; }
+  }
+
+  /* In em: con i caratteri ingranditi dal browser si passa al menu compatto invece di andare su piu' righe */
+  @media (min-width: 68.75em) {
     .nav-desktop { display: flex; }
     .nav-mobile { display: none; }
   }

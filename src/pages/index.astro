@@ -58,7 +58,7 @@ const situazioni = [
   { icon: 'email', testo: 'Volevi mandare le offerte di Natale a tutti, ma copiare gli indirizzi uno per uno ti ha fermato.' },
 ];
 
-// 1.3 Cinque cose che goKlient fa per te. "img: null" = ritaglio della Home sulla striscia delle scadenze.
+// 1.3 Cinque cose che goKlient fa per te. 
 const cinque = [
   {
     icon: 'clienti',
@@ -67,9 +67,9 @@ const cinque = [
     completo:
       'Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto a ogni cliente un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana.',
     img: {
-      src: '/img/schermate/p6-contatti-badge.webp',
-      h: 771,
-      alt: "La lista dei contatti sul telefono: in alto la casella Cerca e i filtri per tipo (Tutti, Cliente, Fornitore, Grossista), sotto i clienti con l'iniziale del nome e un'etichetta viola P1 o P2 per i preventivi.",
+      src: '/img/schermate/h1-contatti-demo.webp',
+      h: 1482,
+      alt: 'La lista dei contatti sul telefono: in alto la casella Cerca e i filtri per tipo (Tutti, Grossista, Ristorante), sotto i clienti, alcuni con un pallino verde o grigio con il numero degli eventi.',
     },
   },
   {
@@ -78,7 +78,11 @@ const cinque = [
     breve: 'Metti una data al richiamo o alla consegna: la Home ti avvisa per tempo, e con un tocco la copi nel calendario del telefono.',
     completo:
       "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se lo attivi, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
-    img: null,
+    img: {
+      src: '/img/schermate/h1-home-scadenze.webp',
+      h: 1200,
+      alt: 'La Home di goKlient sul telefono: i contatori di contatti, eventi e prodotti e, sotto, la striscia rossa che dice quante scadenze sono passate e quante stanno arrivando.',
+    },
   },
   {
     icon: 'ordini',
@@ -195,7 +199,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
 
       {/* Tre schermate: sul computer a ventaglio (lettera al centro, contatti a sinistra, Home a destra);
           sul telefono scorrono col dito, una alla volta, prima la lettera. Catture H1 del 12/11/2026, solo dati demo. */}
-      <div class="hero__fan" role="group" aria-label="Tre schermate dell'app: scorri per vederle tutte">
+      <div class="hero__fan" role="group" aria-label="Tre schermate dell'app">
         <figure class="hero__slide hero__slide--center">
           <PhoneFrame
             src="/img/schermate/h1-lettera-vino-foto.webp"
@@ -217,10 +221,10 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </figure>
         <figure class="hero__slide hero__slide--right">
           <PhoneFrame
-            src="/img/schermate/h1-home-demo.webp"
+            src="/img/schermate/h1-home-scadenze.webp"
             alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
             width={720}
-            height={1059}
+            height={1200}
           />
           <figcaption>Le scadenze, prima che scadano</figcaption>
         </figure>
@@ -272,32 +276,15 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             </div>
 
             <div class="feat__fig">
-              {f.img ? (
-                <div class="feat__panel">
-                  <div class="feat__phone">
-                    <PhoneFrame src={f.img.src} alt={f.img.alt} width={720} height={f.img.h} />
-                  </div>
+              <div class="feat__panel">
+                <div class="feat__phone">
+                  <PhoneFrame src={f.img.src} alt={f.img.alt} width={720} height={f.img.h} />
                 </div>
-              ) : (
-                <div class="feat__panel feat__panel--strip">
-                  {/* Ritaglio della Home provvisoria sulla striscia delle scadenze (riga della versione esclusa). */}
-                  <div class="strip">
-                    <img
-                      src="/img/schermate/h1-home-provvisoria.webp"
-                      alt="La parte alta della Home di goKlient: i contatori di contatti, eventi e prodotti e, sotto, la striscia rossa che dice quante scadenze sono passate e quante stanno arrivando."
-                      width={720}
-                      height={1488}
-                      loading="lazy"
-                      decoding="async"
-                    />
-                  </div>
-                  <p class="strip__cap"><Icon name="scadenze" size={20} /> Avviso da 1 a 30 giorni prima, decidi tu.</p>
-                </div>
-              )}
+              </div>
             </div>
 
             <details class="more feat__more">
-              <summary>Leggi di più</summary>
+              <summary>Leggi di più<span class="visually-hidden">: {f.titolo}</span></summary>
               <div><p>{f.completo}</p></div>
             </details>
           </li>
@@ -546,8 +533,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__sub { margin-bottom: 1em; max-width: 30em; }
   .hero__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero__btn { min-height: 56px; font-size: 1.1rem; }
-  .hero__cta-note { margin: 0 0 0 4px; }
-  .hero__price { margin: 0 0 6px 4px; font-size: 1rem; color: var(--ink-2); }
+  .hero__cta-note { margin: 0; }
+  .hero__price { margin: 0 0 6px; font-size: 1rem; color: var(--ink-2); }
   .hero__price strong { color: var(--ink); }
   .hero__price a { font-weight: 600; white-space: nowrap; }
   .hero__btn2 { min-height: 48px; }
@@ -555,7 +542,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__trust li { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
   .hero__req { margin: 12px 0 0; }
   @media (max-width: 520px) {
-    .hero .eyebrow { font-size: 0.72rem; letter-spacing: 0.06em; }
+    .hero .eyebrow { font-size: 0.95rem; }
     .hero h1 { font-size: clamp(1.75rem, 8.2vw, 2.2rem); }
     .hero__sub { font-size: 1.02rem; margin-bottom: 0.8em; }
     .hero__btn, .hero__btn2 { width: 100%; justify-content: center; padding-inline: 14px; }
@@ -574,7 +561,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__slide figcaption { text-align: center; font-weight: 600; }
   .hero__slide :global(.device--phone) { max-width: none; }
   /* Fondo chiaro come lo schermo dell'app (le catture sono in tema chiaro), anche col tema scuro del sito */
-  .hero__slide :global(.device__screen) { aspect-ratio: 9 / 19.5; background: #f4f7f6; }
+  .hero__slide :global(.device__screen) { aspect-ratio: 9 / 19.5; background-color: #f4f7f6; }
   .hero__slide :global(.device__screen img) { display: block; }
   /* La cattura della Home e' piu' corta delle altre: il telefono prende la sua altezza invece di restare vuoto in fondo */
   .hero__slide--right :global(.device__screen) { aspect-ratio: auto; }
@@ -588,12 +575,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .hero__text { align-self: end; }
     .hero__fan { position: relative; display: block; overflow: visible; height: 600px; padding: 0; margin: 0; }
     .hero__slide { position: absolute; width: clamp(184px, 17vw, 236px); max-width: none; }
-    .hero__slide figcaption { font-size: 0.9rem; color: var(--ink-2); }
-    /* Sul computer la scritta del telefono centrale si toglie (come nel modello): si accavallava a quella di destra */
-    .hero__slide--center figcaption { display: none; }
-    /* Le scritte dei telefoni laterali stanno sul lato esterno, lontano dal telefono centrale che le coprirebbe */
-    .hero__slide--left figcaption { margin-top: 24px; padding-right: 32%; text-align: left; }
-    .hero__slide--right figcaption { margin-top: 24px; padding-left: 32%; text-align: right; }
+    /* Sul computer niente scritte: ruotate col telefono erano storte e troppo piccole */
+    .hero__slide figcaption { display: none; }
     .hero__slide--center { left: 50%; top: 0; width: clamp(210px, 19vw, 262px); transform: translateX(-50%); z-index: 2; }
     .hero__slide--left { left: 2%; top: 64px; transform: rotate(-7deg) scale(0.88); transform-origin: bottom center; }
     .hero__slide--right { right: 2%; top: 64px; transform: rotate(7deg) scale(0.88); transform-origin: bottom center; }
@@ -630,35 +613,19 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
 
   .feat__panel {
     position: relative; overflow: hidden; height: 300px; border-radius: var(--radius);
-    background: var(--glow), var(--surface); border: 1px solid var(--line);
+    background: var(--glow), var(--surface); background-origin: border-box; border: 1px solid var(--line);
     padding: 28px 24px 0;
   }
   .feat__phone { width: min(220px, 72%); margin-inline: auto; }
   .feat__phone :global(.device--phone) { max-width: none; }
 
-  .feat__panel--strip {
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px;
-    padding: 24px;
-  }
-  .strip {
-    width: min(400px, 100%); aspect-ratio: 720 / 420; overflow: hidden; border-radius: 22px;
-    background: #e3f3ef; box-shadow: var(--shadow-lg); border: 8px solid var(--device);
-  }
-  @media (prefers-color-scheme: dark) { .strip { outline: 1px solid var(--line); } }
-  .strip img { width: 100%; height: auto; margin-top: -12.5%; }
-  .strip__cap {
-    display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 16px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 0.98rem; color: var(--ink-2);
-    text-align: center;
-  }
-  .strip__cap :global(svg) { color: var(--brand); flex: none; }
-
   @media (min-width: 900px) {
     .feat {
       grid-template-columns: 1fr 1fr; column-gap: clamp(40px, 6vw, 80px); row-gap: 20px;
-      grid-template-rows: auto 1fr; grid-template-areas: 'head fig' 'more fig'; align-items: start;
+      /* Prima riga vuota: il testo chiuso resta a meta' del riquadro, e aprendolo non salta */
+      grid-template-rows: 60px auto 1fr; grid-template-areas: '. fig' 'head fig' 'more fig'; align-items: start;
     }
-    .feat--rev { grid-template-areas: 'fig head' 'fig more'; }
+    .feat--rev { grid-template-areas: 'fig .' 'fig head' 'fig more'; }
     .feat__head { align-self: end; }
     .feat__panel { height: 440px; padding-top: 40px; }
     .feat__phone { width: min(270px, 70%); }
@@ -702,9 +669,9 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .mest-tutti { justify-content: center; margin-top: clamp(20px, 3vw, 28px); }
 
   /* ---------- 1.5 Apparecchi ---------- */
-  .devices { display: grid; gap: 20px; }
+  .devices { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); }
   .devices__row {
-    list-style: none; padding: 0; margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
+    list-style: none; padding: 0; margin: 0; display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px;
   }
   .devices__row li { margin: 0; }
   .device-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 600; font-size: 0.98rem; }
@@ -712,7 +679,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .device-tile .icon-dot :global(svg) { width: 32px; height: 32px; }
   .device-tile--soon { color: var(--ink-3); }
   .device-tile--soon .icon-dot { background: var(--surface-2); color: var(--ink-3); border: 2px dashed var(--line); }
-  .devices__sync { color: var(--brand); padding-bottom: 24px; }
+  .devices__sync { flex: none; color: var(--brand); padding-bottom: 24px; }
+  @media (max-width: 359px) { .device-tile .icon-dot { width: 52px; height: 52px; } .devices__sync :global(svg) { width: 20px; } }
   .devices__soon { text-align: center; margin: -8px 0 0; }
   .devices__points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .devices__points li { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 600; }
@@ -741,7 +709,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .demo-letters { margin-top: 20px; color: var(--ink); }
   .demo-letters h3 { margin: 0 0 8px; }
   .demo-letters p { margin: 0; }
-  .demo-fig { max-width: 240px; width: 100%; margin-inline: auto; }
+  .demo-fig { max-width: 300px; width: 100%; margin-inline: auto; }
 
   /* ---------- 1.8 Domande ---------- */
   .faq-all { text-align: center; margin: 28px 0 0; }

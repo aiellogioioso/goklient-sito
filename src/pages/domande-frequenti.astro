@@ -133,11 +133,6 @@ const jsonLd = JSON.stringify({
         </section>
       ))}
 
-      <div class="card faq-more">
-        <span class="icon-dot"><Icon name="email" /></span>
-        <h2>Non hai trovato la risposta?</h2>
-        <a class="btn btn--ghost" href="/assistenza">Scrivici</a>
-      </div>
     </div>
   </section>
   <SceltaMestiere />
@@ -156,6 +151,11 @@ const jsonLd = JSON.stringify({
   }
   apriDaIndirizzo();
   window.addEventListener('hashchange', apriDaIndirizzo);
+  // Stesso link toccato due volte: l'indirizzo non cambia e hashchange non scatta
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest?.('a[href*="#domanda-"]') as HTMLAnchorElement | null;
+    if (a && a.hash === location.hash && a.pathname === location.pathname) apriDaIndirizzo();
+  });
 </script>
 
 <style>
@@ -175,7 +175,6 @@ const jsonLd = JSON.stringify({
   .faq-index a:hover { background: var(--brand-soft); border-color: var(--brand-strong); color: var(--brand-ink); }
 
   /* Gruppi di domande */
-  .faq-group { scroll-margin-top: 96px; }
   .faq-group + .faq-group { margin-top: clamp(40px, 6vw, 64px); }
   .faq-group__head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
   .faq-group__head .icon-dot { margin: 0; width: 44px; height: 44px; border-radius: 14px; flex: none; }
@@ -186,7 +185,6 @@ const jsonLd = JSON.stringify({
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600;
   }
 
-  .faq details { scroll-margin-top: 96px; }
   .faq-answer :global(.faq-text p) { margin: 0 0 0.75em; }
   .faq-answer :global(.faq-text p:last-child) { margin-bottom: 0; }
   .faq-answer--img { display: grid; gap: 20px; }
@@ -199,14 +197,4 @@ const jsonLd = JSON.stringify({
     .faq-answer--img :global(.faq-shot) { margin: 0; }
     .faq-answer--img .faq-shot--flat { grid-column: 1 / -1; margin: 0; }
   }
-
-  /* Chiusura: "Non hai trovato la risposta? Scrivici" */
-  .faq-more {
-    margin-top: clamp(48px, 7vw, 72px); display: grid; gap: 16px; align-items: center;
-    background: var(--glow), var(--surface);
-  }
-  .faq-more .icon-dot { margin: 0; }
-  .faq-more h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 0; }
-  @media (min-width: 720px) { .faq-more { grid-template-columns: auto 1fr auto; } }
-  @media (max-width: 520px) { .faq-more .btn { width: 100%; } }
 </style>

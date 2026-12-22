@@ -13,7 +13,7 @@ const email = config.emailAssistenza;
 >
   <!-- 5.1 Prima di scriverci: testo Breve in alto -->
   <section class="section section--brand as-hero">
-    <div class="container container--narrow">
+    <div class="container">
       <span class="eyebrow">Assistenza</span>
       <h1>Ti aiutiamo</h1>
       <p class="lead">La risposta spesso è già nell'app.</p>
@@ -104,7 +104,7 @@ const email = config.emailAssistenza;
 
   <!-- 5.3 Segnalare dall'app -->
   <section class="section section--tight" aria-labelledby="chiusa-title">
-    <div class="container container--narrow">
+    <div class="container">
       <div class="card as-crash">
         <div class="icon-dot"><Icon name="email" /></div>
         <div>
@@ -133,7 +133,7 @@ const email = config.emailAssistenza;
 
   <!-- 5.5 La societa' -->
   <section class="section section--tight" aria-labelledby="societa-title">
-    <div class="container container--narrow">
+    <div class="container">
       <h2 id="societa-title">La società</h2>
       {s ? (
         <dl class="card as-company">
@@ -185,8 +185,8 @@ const email = config.emailAssistenza;
   .as-contact { text-align: center; }
   .as-mail {
     display: inline-flex; align-items: center; justify-content: center; gap: 14px; max-width: 100%;
-    padding: 18px 28px; margin: 8px 0 20px; border-radius: var(--radius); background: var(--surface);
-    border: 2px solid var(--brand-strong); box-shadow: var(--shadow); text-decoration: none;
+    padding: 18px 28px; margin: 8px 0 20px; border-radius: 999px; font-family: var(--font-title); background: var(--surface);
+    border: 1.5px solid var(--brand-strong); text-decoration: none;
     font-weight: var(--w-strong); font-size: clamp(1.3rem, 4.5vw, 2rem); color: var(--brand-strong);
   }
   .as-mail span { overflow-wrap: anywhere; }

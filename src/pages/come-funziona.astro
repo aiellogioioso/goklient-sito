@@ -254,8 +254,8 @@ const confronto = [
       <ol class="seq" aria-label="Il preventivo, schermata per schermata">
         {sequenzaPreventivo.map((s, i) => (
           <li class="seq__item">
+            <p class="seq__cap"><span class="seq__n" aria-hidden="true">{i + 1}</span><span>{s.cap}</span></p>
             <PhoneFrame src={s.src} alt={s.alt} width={720} height={s.h} />
-            <p class="seq__cap"><span class="seq__n" aria-hidden="true">{i + 1}</span>{s.cap}</p>
           </li>
         ))}
       </ol>
@@ -426,7 +426,7 @@ const confronto = [
         <p class="lead">Caratteri grandi se ti servono, tema chiaro o scuro, e l’aiuto sempre a un tocco.</p>
         <ul class="checks">
           <li>
-            Rispetta la dimensione dei caratteri che hai scelto {config.windowsDisponibile ? 'nel telefono o in Windows' : 'nel telefono'}
+            Rispetta la dimensione dei caratteri che hai scelto {config.windowsDisponibile ? 'nel telefono o in Windows' : 'nel telefono'}{' '}
             e ridisegna le schermate senza tagliare le scritte.
           </li>
           <li>In ogni lista lunga c’è un cursore per ingrandire il testo fino al 160%.</li>
@@ -468,9 +468,10 @@ const confronto = [
     list-style: none; padding: 0; margin: 0;
     display: grid; gap: 10px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
   }
+  @media (min-width: 900px) { .cf-index { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .cf-index li { margin: 0; }
   .cf-index__link {
-    display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 16px;
+    display: flex; align-items: center; gap: 12px; height: 100%; min-height: 60px; padding: 10px 16px;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
     color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: var(--shadow);
   }
@@ -482,9 +483,6 @@ const confronto = [
   .cf-index__link--new .cf-index__num { background: var(--brand-strong); color: var(--on-brand); }
 
   /* ---------- Passo: titolo, schermata, dettagli ---------- */
-  .cf-step-section { scroll-margin-top: 80px; }
-  #preventivo { scroll-margin-top: 80px; }
-
   .step {
     display: grid; gap: 28px;
     grid-template-columns: 1fr;
@@ -498,9 +496,10 @@ const confronto = [
   @media (min-width: 900px) {
     .step {
       grid-template-columns: 1.1fr 0.9fr; column-gap: clamp(40px, 6vw, 80px); row-gap: 24px;
-      grid-template-rows: auto 1fr; grid-template-areas: 'head fig' 'more fig'; align-items: start;
+      /* Prima riga vuota: il testo sta verso la meta' del telefono, che e' molto piu' alto, e aprendo i dettagli non salta */
+      grid-template-rows: 120px auto 1fr; grid-template-areas: '. fig' 'head fig' 'more fig'; align-items: start;
     }
-    .step--rev { grid-template-columns: 0.9fr 1.1fr; grid-template-areas: 'fig head' 'fig more'; }
+    .step--rev { grid-template-columns: 0.9fr 1.1fr; grid-template-areas: 'fig .' 'fig head' 'fig more'; }
   }
 
   .step__num {
@@ -522,7 +521,7 @@ const confronto = [
   }
   .more__h:first-child { margin-top: 0; }
   .more__h :global(svg) { color: var(--brand); }
-  .more a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
+  .more a { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; font-weight: 600; }
 
   .dot { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; vertical-align: baseline; }
   .dot--red { background: var(--red); }
@@ -536,10 +535,12 @@ const confronto = [
     list-style: none; padding: 0; margin: 0 0 clamp(32px, 5vw, 56px);
     display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 14px;
   }
-  .seq__item { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
+  /* Didascalia sopra il telefono: le schermate hanno altezze diverse e cosi' le scritte restano in riga */
+  .seq__item { margin: 0; min-width: 0; display: grid; grid-row: span 2; grid-template-rows: subgrid; gap: 12px; align-items: start; }
   .seq__item :global(.device--phone) { max-width: 250px; width: 100%; border-radius: 30px; padding: 8px; }
   .seq__item :global(.device__screen) { border-radius: 24px; }
-  .seq__cap { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-weight: 600; max-width: 260px; margin-inline: auto; font-size: 1rem; }
+  .seq__cap { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-weight: 600; max-width: 250px; width: 100%; margin-inline: auto; font-size: 1rem; line-height: 1.4; }
+  .seq__cap > :last-child { min-width: 0; }
   .seq__n {
     flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
     background: var(--brand-strong); color: var(--on-brand); font-size: 0.9rem; font-weight: var(--w-strong);

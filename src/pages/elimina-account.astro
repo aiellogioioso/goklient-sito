@@ -139,13 +139,13 @@ const oggetto = 'Eliminazione account goKlient';
     <section aria-labelledby="tempo-title">
       <h2 id="tempo-title">In quanto tempo</h2>
       <p>
-        Dopo la conferma nessun apparecchio sincronizza più e i dati vengono cancellati dal cloud
+        Dopo la conferma nessun apparecchio sincronizza più e i dati vengono cancellati dal cloud{' '}
         <strong>entro 30 giorni</strong>.
       </p>
       <p class="note">
         Ti mandiamo un'email con la data della cancellazione. Fino a quel giorno puoi ripensarci: installa
         goKlient, entra con l'email e la password del tuo account e premi <strong>Annulla l'eliminazione</strong>,
-        nella pagina d'ingresso oppure in Altro, Sincronizzazione cloud. Se non puoi installare l'app, scrivi a
+        nella pagina d'ingresso oppure in Altro, Sincronizzazione cloud. Se non puoi installare l'app, scrivi a{' '}
         <a href={`mailto:${email}`}>{email}</a> dall'indirizzo del tuo account.
         Passati i 30 giorni i dati nel cloud sono cancellati e non si torna indietro.
       </p>
@@ -173,7 +173,7 @@ const oggetto = 'Eliminazione account goKlient';
 </Base>
 
 <style>
-  .ea-draft { font-size: 0.85rem; padding: 8px 14px; margin-bottom: 24px; display: inline-block; }
+  .ea-draft { font-size: 0.85rem; padding: 8px 14px; margin-bottom: 24px; width: fit-content; }
   .ea-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
 
   .ea-ways { margin-top: 28px; }
@@ -187,7 +187,6 @@ const oggetto = 'Eliminazione account goKlient';
 
   .ea-body { padding-block: clamp(40px, 6vw, 72px); }
   .ea-body > section + section { margin-top: clamp(40px, 6vw, 64px); }
-  .ea-body section[id] { scroll-margin-top: 96px; }
   .ea-body h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 
   .ea-before { display: grid; gap: 4px 20px; background: var(--brand-soft); border-color: transparent; }
@@ -208,9 +207,9 @@ const oggetto = 'Eliminazione account goKlient';
 
   .ea-mailbox { display: grid; gap: 14px; margin-bottom: 16px; }
   .ea-field { display: grid; gap: 2px; }
-  .ea-field .small { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+  .ea-field .small { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9rem; }
   .ea-field strong { font-size: 1.15rem; }
-  .ea-mail { font-weight: var(--w-strong); font-size: clamp(1.25rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
+  .ea-mail { display: inline-flex; align-items: center; min-height: 44px; font-weight: var(--w-strong); font-size: clamp(1.25rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
 
   .ea-list li { margin-bottom: 0.5em; }
 
