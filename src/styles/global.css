@@ -143,7 +143,8 @@ h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); }
 h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); letter-spacing: -0.01em; }
 p { margin: 0 0 1em; text-wrap: pretty; }
-figcaption { text-wrap: balance; }
+figcaption, summary { text-wrap: balance; }
+li, dt, dd { text-wrap: pretty; }
 ul, ol { margin: 0 0 1em; padding-left: 1.3em; }
 li { margin-bottom: 0.35em; }
 
@@ -181,7 +182,7 @@ a:hover { color: var(--brand-ink); }
   display: inline-block; font-size: 1rem; font-weight: var(--w-strong); color: var(--brand-strong); margin-bottom: 0.75em;
 }
 /* Sulle sfumature il turchese dei testi passa al tono piu' scuro (contrasto AA) */
-.section--brand .eyebrow, .section--brand .more summary, .section--brand a:not(.btn) { color: var(--brand-ink); }
+.section--brand .eyebrow, .section--brand .more summary, .section--brand :where(a:not(.btn)) { color: var(--brand-ink); }
 .lead { font-size: clamp(1.15rem, 2vw, 1.35rem); color: var(--ink-2); line-height: 1.55; }
 .muted { color: var(--ink-2); }
 .small { font-size: 0.95rem; color: var(--ink-3); }
@@ -273,22 +274,23 @@ a:hover { color: var(--brand-ink); }
 
 /* ---------- Domande apribili ---------- */
 
-.faq { display: grid; gap: 12px; }
+.faq { display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); }
 .faq details {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
-  padding: 0 22px;
 }
 .faq summary {
-  list-style: none; cursor: pointer; padding: 20px 36px 20px 0; font-weight: 600; position: relative;
-  font-size: 1.1rem;
+  list-style: none; cursor: pointer; padding: 20px 58px 20px 22px; font-weight: 600; position: relative;
+  font-size: 1.1rem; border-radius: var(--radius-sm); overflow-wrap: anywhere;
 }
 .faq summary::-webkit-details-marker { display: none; }
 .faq summary::after {
-  content: '+'; position: absolute; right: 0; top: 50%; transform: translateY(-50%);
+  content: '+'; position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
   font-size: 1.6rem; font-weight: 600; color: var(--brand-strong);
 }
 .faq details[open] summary::after { content: '–'; }
-.faq details > div { padding-bottom: 20px; color: var(--ink-2); }
+.faq details > div { padding: 0 22px 20px; color: var(--ink-2); }
+.faq details > div > :last-child { margin-bottom: 0; }
+@media (hover: hover) { .faq summary:hover, .more summary:hover { color: var(--brand-ink); } }
 
 /* ---------- Testo "Completo" apribile ----------
    <details class="more"><summary>Leggi di più</summary><div>…</div></details>
@@ -325,7 +327,7 @@ a:hover { color: var(--brand-ink); }
   list-style: none; padding: 0; margin: 0; display: grid; gap: 14px;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
 }
-@media (max-width: 400px) { .tessere { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+@media (max-width: 400px) { .tessere:not(.tessere--vicini) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
 .tessere li { margin: 0; min-width: 0; }
 .tessera {
   height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
@@ -336,6 +338,13 @@ a:hover { color: var(--brand-ink); }
 .tessera span { overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
 .tessera img { width: 72px; height: 72px; }
 .tessera:hover { transform: translateY(-2px); border-color: var(--brand); color: var(--brand-ink); }
+/* /mestieri: tredici tessere in due righe da sette e sei, non sei, sei e una */
+@media (min-width: 1100px) { .tessere:not(.tessere--vicini) { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+/* "Altri mestieri vicini" sono sempre tre: una riga da tre, o una colonna sul telefono */
+.tessere--vicini { grid-template-columns: minmax(0, 1fr); }
+.tessere--vicini .tessera { flex-direction: row; justify-content: flex-start; padding: 14px 20px; text-align: left; }
+.tessere--vicini .tessera img { width: 56px; height: 56px; }
+@media (min-width: 700px) { .tessere--vicini { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 400px) { .tessera { padding: 16px 8px 14px; } }
 
 /* Segnaposto grande per i testi legali in arrivo */

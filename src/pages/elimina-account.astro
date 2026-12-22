@@ -73,8 +73,6 @@ const oggetto = 'Eliminazione account goKlient';
         <PhoneFrame
           src="/img/schermate/azzera-archivi.webp"
           alt="La finestra «Cosa vuoi cancellare?» di Azzera archivi, con cinque scelte: archivio contatti con eventi, listino dei prodotti, email predefinite, liste delle email inviate, gruppi di destinatari; in basso il pulsante Annulla."
-          width={720}
-          height={1488}
         />
       </div>
     </section>
@@ -100,8 +98,8 @@ const oggetto = 'Eliminazione account goKlient';
       <figure class="card ea-shot">
         <img
           src="/img/schermate/e1-elimina-account.webp"
-          width="720"
-          height="528"
+          width="644"
+          height="485"
           loading="lazy"
           decoding="async"
           alt="La scheda dell'app intitolata «Eliminare l'account goKlient»: spiega che si eliminano l'account e i dati nel cloud, che si fa in due tempi e che serve la password dell'account; sotto, il pulsante rosso «Elimina account goKlient»."
@@ -182,14 +180,14 @@ const oggetto = 'Eliminazione account goKlient';
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   .ea-way .icon-dot { margin-bottom: 10px; }
-  .ea-way strong { font-size: 1.25rem; }
+  .ea-way strong { font-size: 1.25rem; font-family: var(--font-title); letter-spacing: -0.01em; }
   .ea-way:hover { transform: translateY(-2px); border-color: var(--brand-strong); color: var(--ink); }
 
   .ea-body { padding-block: clamp(40px, 6vw, 72px); }
   .ea-body > section + section { margin-top: clamp(40px, 6vw, 64px); }
   .ea-body h2 { font-size: clamp(1.5rem, 3vw, 2rem); }
 
-  .ea-before { display: grid; gap: 4px 20px; background: var(--brand-soft); border-color: transparent; }
+  .ea-before { display: grid; gap: 4px 20px; background: var(--brand-soft); border-color: transparent; box-shadow: none; }
   .ea-before .icon-dot { background: var(--surface); margin-bottom: 8px; }
   .ea-before p { margin: 0; }
   @media (min-width: 640px) { .ea-before { grid-template-columns: auto 1fr; } }

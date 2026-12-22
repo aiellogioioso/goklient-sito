@@ -14,7 +14,7 @@ const description =
 const icone: Record<string, string> = {
   'per-iniziare': 'demo',
   'dati-e-riservatezza': 'lucchetto',
-  'senza-rete': 'offline',
+  'senza-rete': 'senzarete',
   'copie-di-sicurezza': 'copia',
   'piu-apparecchi': 'sync',
   posta: 'email',
@@ -25,33 +25,33 @@ const icone: Record<string, string> = {
 };
 
 /** Schermate facoltative accanto ad alcune risposte (sez. 9, punto 5, e README). */
-const schermate: Record<string, { src: string; alt: string; width: number; height: number; cornice?: boolean }> = {
+const schermate: Record<string, { src: string; alt: string; width?: number; height?: number; cornice?: boolean }> = {
   '4': {
-    src: '/img/schermate/h8-demo-25-mestieri.webp', width: 720, height: 1488,
+    src: '/img/schermate/h8-demo-25-mestieri.webp',
     alt: 'La dimostrazione di goKlient: la griglia dei mestieri, tra cui sceglierne fino a tre',
   },
   '5': {
-    src: '/img/schermate/f6-importazione.webp', width: 720, height: 1488,
+    src: '/img/schermate/f6-importazione.webp',
     alt: "La schermata di importazione di goKlient: clienti dalla rubrica, da un file Excel o da un biglietto da visita",
   },
   '13': {
-    src: '/img/schermate/f16-esportazione.webp', width: 720, height: 1407,
+    src: '/img/schermate/f16-esportazione.webp',
     alt: 'La schermata Esportazione di Gestione archivi, da cui si crea la copia di sicurezza',
   },
   '25': {
-    src: '/img/schermate/f12-destinatari.webp', width: 720, height: 1488,
+    src: '/img/schermate/f12-destinatari.webp',
     alt: "Il primo passo dell'invio di email: i quattro modi di scegliere i clienti a cui scrivere",
   },
   '27': {
-    src: '/img/schermate/p4-preventivo-numerato.webp', width: 720, height: 1407,
+    src: '/img/schermate/p4-preventivo-numerato.webp',
     alt: 'Un preventivo di goKlient con il numero 2026/021, pronto da mandare in PDF',
   },
   '29': {
-    src: '/img/schermate/p4b-revisione.webp', width: 720, height: 1407,
+    src: '/img/schermate/p4b-revisione.webp',
     alt: 'La revisione di un preventivo: stesso numero con una lettera in più, 2026/017a',
   },
   '32': {
-    src: '/img/schermate/e1-elimina-account.webp', width: 720, height: 528, cornice: false,
+    src: '/img/schermate/e1-elimina-account.webp', width: 644, height: 485, cornice: false,
     alt: "Il comando Elimina account goKlient nella pagina Sincronizzazione cloud dell'app",
   },
 };
@@ -88,7 +88,7 @@ const jsonLd = JSON.stringify({
     <div class="container container--narrow">
       <span class="eyebrow">Domande frequenti</span>
       <h1 id="faq-title">Le risposte alle domande più comuni</h1>
-      <p class="lead">Tocca una domanda per leggere la risposta.</p>
+      <p class="lead">Apri una domanda per leggere la risposta.</p>
 
       <nav class="faq-index" id="indice" aria-label="Argomenti delle domande">
         <ul>
@@ -123,7 +123,7 @@ const jsonLd = JSON.stringify({
                     <div class="faq-text" set:html={rispostaHtml(f)} />
                     {img && (img.cornice === false
                       ? <img class="faq-shot--flat" src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
-                      : <PhoneFrame class="faq-shot" src={img.src} alt={img.alt} width={img.width} height={img.height} />)}
+                      : <PhoneFrame class="faq-shot" src={img.src} alt={img.alt} />)}
                   </div>
                 </details>
               );

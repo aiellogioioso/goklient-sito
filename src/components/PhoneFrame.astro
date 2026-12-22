@@ -1,12 +1,13 @@
 ---
 // Cornice neutra (senza marchi di produttori) attorno a una schermata dell'app.
 // variant: "phone" (verticale) o "tablet". La schermata deve gia' essere senza barra di stato.
-import { fasciaSchermata } from '../schermate';
-interface Props { src: string; alt: string; variant?: 'phone' | 'tablet'; width?: number; height?: number; class?: string; eager?: boolean }
-const { src, alt, variant = 'phone', width, height, class: cls = '', eager = false } = Astro.props;
-const fascia = await fasciaSchermata(src);
+// Misure, colore in cima e sfumatura in fondo si leggono dal file (src/schermate.ts).
+import { schermata } from '../schermate';
+interface Props { src: string; alt: string; variant?: 'phone' | 'tablet'; class?: string; eager?: boolean }
+const { src, alt, variant = 'phone', class: cls = '', eager = false } = Astro.props;
+const { width, height, fascia, sfuma } = await schermata(src);
 ---
-<figure class:list={['device', `device--${variant}`, cls]}>
+<figure class:list={['device', `device--${variant}`, { 'device--sfuma': sfuma }, cls]} style={sfuma && `--sfuma: ${sfuma}`}>
   <div class="device__screen" style={`--fascia: ${fascia}`}>
     <img src={src} alt={alt} width={width} height={height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
   </div>
@@ -29,6 +30,12 @@ const fascia = await fasciaSchermata(src);
   /* La fascia della barra di stato continua i colori della schermata (src/schermate.ts) e ne copre il primo bordo */
   .device--phone .device__screen::before { content: ''; position: absolute; inset: 0 0 auto; height: 22px; background: var(--fascia); z-index: 1; }
   .device--phone img { margin-top: -0.8%; }
+  /* Schermata che continua: niente bordo in fondo, il telefono sfuma nella pagina */
+  .device--sfuma {
+    padding-bottom: 0 !important; border-bottom: 0; border-end-start-radius: 0 !important; border-end-end-radius: 0 !important; box-shadow: none;
+    -webkit-mask-image: linear-gradient(to top, transparent, #000 var(--sfuma)); mask-image: linear-gradient(to top, transparent, #000 var(--sfuma));
+  }
+  .device--sfuma .device__screen { border-end-start-radius: 0 !important; border-end-end-radius: 0 !important; }
   .device--tablet .device__screen { border-radius: 16px; }
   .device img { width: 100%; height: auto; }
 </style>

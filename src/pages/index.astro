@@ -68,7 +68,6 @@ const cinque = [
       'Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto a ogni cliente un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana.',
     img: {
       src: '/img/schermate/h1-contatti-demo.webp',
-      h: 1482,
       alt: 'La lista dei contatti sul telefono: in alto la casella Cerca e i filtri per tipo (Tutti, Grossista, Ristorante), sotto i clienti, alcuni con un pallino verde o grigio con il numero degli eventi.',
     },
   },
@@ -79,8 +78,7 @@ const cinque = [
     completo:
       "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se lo attivi, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
     img: {
-      src: '/img/schermate/h1-home-scadenze.webp',
-      h: 1200,
+      src: '/img/schermate/h1-home-demo.webp',
       alt: 'La Home di goKlient sul telefono: i contatori di contatti, eventi e prodotti e, sotto, la striscia rossa che dice quante scadenze sono passate e quante stanno arrivando.',
     },
   },
@@ -92,7 +90,6 @@ const cinque = [
       'Il listino è il tuo catalogo: codice, descrizione, categoria, prezzo. Quando prepari la proposta d\'ordine di un cliente, scegli dal listino invece di riscrivere. Quantità, sconto e spunta "Consegnato"; l\'app calcola il totale. Per ogni prodotto vedi chi l\'ha ordinato e quando.',
     img: {
       src: '/img/schermate/p2-evento-preventivo.webp',
-      h: 1407,
       alt: "La scheda di un evento sul telefono: data, scadenza e tipo di evento, i pulsanti Prodotto + e Preventivo e, sotto, i prodotti scelti dal listino con il numero di articoli e l'importo.",
     },
   },
@@ -104,7 +101,6 @@ const cinque = [
       'Usi la tua casella di posta di sempre. Scegli i destinatari (un gruppo, i clienti di una zona, uno per uno) e un testo già pronto. goKlient spedisce una email separata a ciascuno, con il suo nome al posto giusto. Nessuno vede gli indirizzi degli altri.',
     img: {
       src: '/img/schermate/f12-destinatari.webp',
-      h: 1488,
       alt: 'Il primo passo per inviare una email sul telefono: il menu "A chi inviare la email" con Lista destinatari, Gruppi da email inviate, Selezione diretta e A me per test.',
     },
   },
@@ -117,7 +113,6 @@ const cinque = [
       "Inserisci una volta i dati della tua azienda. Poi, dalla scheda di un evento con una proposta d'ordine, tocchi Preventivo: il foglio è già composto, con la tua intestazione, il cliente, i prodotti, l'imponibile, l'IVA e il totale. Lo correggi come vuoi, poi lo trasformi in un PDF con il suo numero, per esempio 2026/011, e lo mandi per email. Se il cliente chiede una modifica, fai una nuova revisione: tiene lo stesso numero con una lettera, per esempio 2026/011 a, e lo storico resta nella scheda dell'evento.",
     img: {
       src: '/img/schermate/p4-preventivo-numerato.webp',
-      h: 1407,
       alt: "Un preventivo sul telefono con l'intestazione di un'acetaia inventata, il cliente Ristorante La Quercia e il titolo Preventivo n. 2026/021 del 02/11/2026; in basso i pulsanti Revisione e Invia.",
     },
   },
@@ -204,8 +199,6 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <PhoneFrame
             src="/img/schermate/h1-lettera-vino-foto.webp"
             alt="Una lettera della demo del vino nel Word Processor dell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
-            width={720}
-            height={1470}
             eager
           />
           <figcaption>Lettere ai tuoi clienti, con foto</figcaption>
@@ -214,17 +207,13 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <PhoneFrame
             src="/img/schermate/h1-contatti-demo.webp"
             alt="La lista dei contatti della dimostrazione, con la ricerca e i filtri per tipo di cliente."
-            width={720}
-            height={1482}
           />
           <figcaption>I tuoi clienti</figcaption>
         </figure>
         <figure class="hero__slide hero__slide--right">
           <PhoneFrame
-            src="/img/schermate/h1-home-scadenze.webp"
+            src="/img/schermate/h1-home-demo.webp"
             alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
-            width={720}
-            height={1200}
           />
           <figcaption>Le scadenze, prima che scadano</figcaption>
         </figure>
@@ -278,7 +267,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             <div class="feat__fig">
               <div class="feat__panel">
                 <div class="feat__phone">
-                  <PhoneFrame src={f.img.src} alt={f.img.alt} width={720} height={f.img.h} />
+                  <PhoneFrame src={f.img.src} alt={f.img.alt} />
                 </div>
               </div>
             </div>
@@ -314,7 +303,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <Icon name="freccia" size={22} />
         <span>
           <strong><span class="solo-touch">Tocca</span><span class="solo-mouse">Clicca</span> il tuo mestiere</strong> e
-          guarda come goKlient è già pronta per te: i clienti, le scadenze, il listino e le tre lettere. Non lo vedi qui? Sotto trovi{' '}
+          guarda come goKlient è già pronta per te: i clienti, le scadenze, il listino e le tre lettere. Non lo vedi qui? Il pulsante sotto apre{' '}
           <strong>tutti i 28 mestieri</strong>.
         </span>
       </p>
@@ -395,7 +384,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         {!w && <p class="small devices__soon">{testoWindows}</p>}
         <ul class="devices__points">
           <li><Icon name="sync" size={22} /> Lo stesso archivio su tutti i tuoi apparecchi.</li>
-          <li><Icon name="offline" size={22} /> Senza rete lavori lo stesso.</li>
+          <li><Icon name="senzarete" size={22} /> Senza rete lavori lo stesso.</li>
         </ul>
         <p class="note devices__note">Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi o vuoi una copia sempre aggiornata dei tuoi dati.</p>
       </div>
@@ -475,10 +464,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
       </div>
       <div class="demo-fig">
         <PhoneFrame
-          src="/img/schermate/h12-demo-due-mestieri.webp"
-          alt="La dimostrazione sul telefono: fra i mestieri sono scelti Idraulici ed Elettricisti; sotto, i tipi di cliente e le scadenze che verranno preparati e il pulsante Avvia demo."
-          width={720}
-          height={1488}
+          src="/img/schermate/h8-demo-25-mestieri.webp"
+          alt="La dimostrazione sul telefono: “Scegli il tuo mestiere” e sotto le tessere dei mestieri, come Vino, Formaggi, Olio, Erboristeria e Ceramica. Se ne possono combinare fino a tre."
         />
       </div>
     </div>
@@ -549,7 +536,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .hero__btn { font-size: 1rem; min-height: 52px; }
     .hero__btn2 { font-size: 0.95rem; min-height: 46px; }
   }
-  @media (min-width: 521px) { .hero h1 { max-width: 14ch; } }
+  @media (min-width: 900px) { .hero h1 { max-width: 16ch; } }
 
   /* Telefono: le tre schermate scorrono col dito */
   .hero__fan {
@@ -560,11 +547,13 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__slide { flex: 0 0 74%; max-width: 270px; margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; }
   .hero__slide figcaption { text-align: center; font-weight: 600; }
   .hero__slide :global(.device--phone) { max-width: none; }
-  /* Fondo chiaro come lo schermo dell'app (le catture sono in tema chiaro), anche col tema scuro del sito */
-  .hero__slide :global(.device__screen) { aspect-ratio: 9 / 19.5; background-color: #f4f7f6; }
-  .hero__slide :global(.device__screen img) { display: block; }
-  /* La cattura della Home e' piu' corta delle altre: il telefono prende la sua altezza invece di restare vuoto in fondo */
-  .hero__slide--right :global(.device__screen) { aspect-ratio: auto; }
+  /* Scritta sopra il telefono: le schermate hanno altezze diverse e cosi' le scritte restano in riga */
+  .hero__slide figcaption { order: -1; display: grid; align-content: end; min-height: 3.3em; }
+  /* Tablet in verticale: tre telefoni affiancati, niente scorrimento */
+  @media (min-width: 600px) and (max-width: 899px) {
+    .hero__fan { overflow: visible; justify-content: center; }
+    .hero__slide { flex: 1 1 0; }
+  }
 
   /* Computer: ventaglio, la lettera in primo piano */
   @media (min-width: 900px) {
@@ -573,13 +562,14 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
       row-gap: 24px; align-items: start;
     }
     .hero__text { align-self: end; }
-    .hero__fan { position: relative; display: block; overflow: visible; height: 600px; padding: 0; margin: 0; }
-    .hero__slide { position: absolute; width: clamp(184px, 17vw, 236px); max-width: none; }
+    .hero__fan { align-self: center; }
+    .hero__fan { position: relative; display: block; overflow: visible; height: clamp(450px, 43vw, 575px); padding: 0; margin: 0; }
+    .hero__slide { position: absolute; width: clamp(190px, 18.5vw, 250px); max-width: none; }
     /* Sul computer niente scritte: ruotate col telefono erano storte e troppo piccole */
     .hero__slide figcaption { display: none; }
-    .hero__slide--center { left: 50%; top: 0; width: clamp(210px, 19vw, 262px); transform: translateX(-50%); z-index: 2; }
-    .hero__slide--left { left: 2%; top: 64px; transform: rotate(-7deg) scale(0.88); transform-origin: bottom center; }
-    .hero__slide--right { right: 2%; top: 64px; transform: rotate(7deg) scale(0.88); transform-origin: bottom center; }
+    .hero__slide--center { left: 50%; top: 0; width: clamp(214px, 20.5vw, 278px); transform: translateX(-50%); z-index: 2; }
+    .hero__slide--left { left: -3%; top: 64px; transform: rotate(-7deg) scale(0.88); transform-origin: bottom center; }
+    .hero__slide--right { right: -3%; top: 64px; transform: rotate(7deg) scale(0.88); transform-origin: bottom center; }
   }
 
   /* ---------- 1.2 Ti riconosci? ---------- */
@@ -612,9 +602,9 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .feat__breve { margin-bottom: 0; }
 
   .feat__panel {
-    position: relative; overflow: hidden; height: 300px; border-radius: var(--radius);
+    border-radius: var(--radius);
     background: var(--glow), var(--surface); background-origin: border-box; border: 1px solid var(--line);
-    padding: 28px 24px 0;
+    padding: 28px 24px;
   }
   .feat__phone { width: min(220px, 72%); margin-inline: auto; }
   .feat__phone :global(.device--phone) { max-width: none; }
@@ -627,8 +617,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     }
     .feat--rev { grid-template-areas: 'fig .' 'fig head' 'fig more'; }
     .feat__head { align-self: end; }
-    .feat__panel { height: 440px; padding-top: 40px; }
-    .feat__phone { width: min(270px, 70%); }
+    .feat__panel { padding-block: 40px; }
+    .feat__phone { width: min(250px, 70%); }
   }
 
   .feats__link { text-align: center; margin: clamp(48px, 6vw, 72px) 0 0; }
@@ -680,7 +670,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .device-tile--soon { color: var(--ink-3); }
   .device-tile--soon .icon-dot { background: var(--surface-2); color: var(--ink-3); border: 2px dashed var(--line); }
   .devices__sync { flex: none; color: var(--brand); padding-bottom: 24px; }
-  @media (max-width: 359px) { .device-tile .icon-dot { width: 52px; height: 52px; } .devices__sync :global(svg) { width: 20px; } }
+  @media (max-width: 374px) { .devices__row { gap: 4px; } .device-tile { font-size: 0.9rem; } .device-tile .icon-dot { width: 48px; height: 48px; border-radius: 16px; } .devices__sync :global(svg) { width: 18px; } }
   .devices__soon { text-align: center; margin: -8px 0 0; }
   .devices__points { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
   .devices__points li { display: flex; align-items: center; gap: 12px; margin: 0; font-weight: 600; }
