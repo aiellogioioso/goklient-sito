@@ -59,6 +59,8 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
 - Cloud: **non** scrivere che i dati sono "cifrati con la tua chiave" o "cifrati sull'apparecchio prima dell'invio".
 - Telefono prima di tutto: in alto il testo "Breve", sotto i dettagli ("Completo"). Caratteri grandi, pulsanti larghi.
 - Un'azione principale per pagina: **Scarica goKlient** (porta a `/scarica`).
+  Finché l'app non si può scaricare, `etichetta()` in `src/distribuzione.ts` fa dire a questi pulsanti "Presto su Google Play":
+  un pulsante nuovo verso `/scarica` deve usarla, senza scrivere "Scarica" a mano.
 - Le parti tra parentesi quadre del brief ([...]) sono segnaposto: si mostrano con la classe `.placeholder`.
 
 ## Componenti
