@@ -4,6 +4,7 @@ import SceltaMestiere from '../components/SceltaMestiere.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
+import { schermata } from '../schermate';
 import { sezioniFaq, tutteLeFaq, type Faq } from '../data/faq';
 
 const title = 'Domande frequenti su goKlient';
@@ -25,7 +26,7 @@ const icone: Record<string, string> = {
 };
 
 /** Schermate facoltative accanto ad alcune risposte (sez. 9, punto 5, e README). */
-const schermate: Record<string, { src: string; alt: string; width?: number; height?: number; cornice?: boolean }> = {
+const schermate: Record<string, { src: string; alt: string; cornice?: boolean }> = {
   '4': {
     src: '/img/schermate/h8-demo-25-mestieri.webp',
     alt: 'La dimostrazione di goKlient: la griglia dei mestieri, tra cui sceglierne fino a tre',
@@ -51,10 +52,13 @@ const schermate: Record<string, { src: string; alt: string; width?: number; heig
     alt: 'La revisione di un preventivo: stesso numero con una lettera in più, 2026/017a',
   },
   '32': {
-    src: '/img/schermate/e1-elimina-account.webp', width: 644, height: 485, cornice: false,
+    src: '/img/schermate/e1-elimina-account.webp', cornice: false,
     alt: "Il comando Elimina account goKlient nella pagina Sincronizzazione cloud dell'app",
   },
 };
+
+/** Senza telefono attorno: la sola scheda "Elimina account". */
+const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
 
 const esc = (s: string) =>
   s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -122,7 +126,7 @@ const jsonLd = JSON.stringify({
                   <div class:list={['faq-answer', { 'faq-answer--img': img }]}>
                     <div class="faq-text" set:html={rispostaHtml(f)} />
                     {img && (img.cornice === false
-                      ? <img class="faq-shot--flat" src={img.src} alt={img.alt} width={img.width} height={img.height} loading="lazy" decoding="async" />
+                      ? <img class="faq-shot--flat" src={scheda.src} alt={img.alt} width={scheda.width} height={scheda.height} loading="lazy" decoding="async" />
                       : <PhoneFrame class="faq-shot" src={img.src} alt={img.alt} />)}
                   </div>
                 </details>

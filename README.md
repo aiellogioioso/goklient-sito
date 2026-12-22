@@ -66,10 +66,10 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
 ## Componenti
 
 - `Base.astro` – layout: `<Base title="..." description="...">`. Aggiunge da solo intestazione, blocco finale e piè di pagina.
-- `PhoneFrame.astro` – cornice neutra per una schermata: `<PhoneFrame src="/img/schermate/p2-evento-preventivo.webp" alt="..." />`: misure, colore in cima e sfumatura in fondo le legge dal file (`src/schermate.ts`).
-  **Niente elementi tagliati**: una schermata intera sta nel telefono chiuso; una che mostra solo la parte alta di un elenco o di
-  una griglia va aggiunta a `sfumature` in `src/schermate.ts`, e il telefono sfuma in fondo. Prima di metterla nel repo, ritaglia
-  la barra dei pulsanti di Android, le righe a metà e le strisce ai lati.
+- `PhoneFrame.astro` – cornice neutra per una schermata: `<PhoneFrame src="/img/schermate/p2-evento-preventivo.webp" alt="..." />`: misure e colori li legge dal file, e aggiunge `?v=` così il browser non mostra una versione vecchia (`src/schermate.ts`).
+  Il telefono è sempre chiuso e intero. Prima di mettere una schermata nel repo, ritagliala: via la barra dei pulsanti di
+  Android, le righe a metà, le strisce chiare e i doppi contorni che l'app lascia ai lati e sotto la barra verde. Niente
+  schermate mezze vuote: si inquadra la parte piena. Se finisce subito sotto il contenuto, aggiungila a `conPiede`.
 - `DownloadButtons.astro` – pulsante Scarica (APK oggi, Google Play domani) + riga dei requisiti. Prop `secondary={{href, label}}`.
 - `Icon.astro` – icone a linea: clienti, scadenze, ordini, preventivi, email, offline, sync, lucchetto, copia, telefono,
   tablet, computer, scarica, aiuto, testo, mestiere, demo, freccia, spunta, libro, video, persona, cestino.
@@ -99,23 +99,23 @@ Schermate (`schermate/`, circa 720 px di larghezza, barra di stato e pulsanti di
 | File | Altezza | Che cosa mostra | Stato |
 | --- | --- | --- | --- |
 | `p1-mia-azienda.webp` | 1407 | Altro > La mia azienda (parte bassa: IVA, frase, condizioni) | definitiva |
-| `p2-evento-preventivo.webp` | 1407 | Evento con 2 prodotti, pulsanti "Prodotto +" e "Preventivo" | definitiva |
-| `p3-foglio-bozza.webp` | 1407 | Preventivo in bozza con intestazione dell'azienda inventata | definitiva |
-| `p4-preventivo-numerato.webp` | 1407 | Preventivo numerato 2026/021 | definitiva |
-| `p4b-revisione.webp` | 1045 | Revisione con la lettera (2026/017a) | definitiva |
+| `p2-evento-preventivo.webp` | 1276 | Evento con 2 prodotti, pulsanti "Prodotto +" e "Preventivo" | definitiva |
+| `p3-foglio-bozza.webp` | 1266 | Preventivo in bozza con intestazione dell'azienda inventata | definitiva |
+| `p4-preventivo-numerato.webp` | 1266 | Preventivo numerato 2026/021 | definitiva |
+| `p4b-revisione.webp` | 924 | Revisione con la lettera (2026/017a) | definitiva |
 | `p5-elenco-preventivi.webp` | 1065 | Altro > Preventivi | definitiva |
-| `p6-contatti-badge.webp` | 761 | Lista contatti con le "P" | definitiva |
-| `f16-esportazione.webp` | 1407 | Gestione archivi > Esportazione | definitiva |
-| `f16b-avviso-copia.webp` | 1407 | Avviso "portala anche fuori" | definitiva |
+| `p6-contatti-badge.webp` | 757 | Lista contatti con le "P" | definitiva |
+| `f16-esportazione.webp` | 1294 | Gestione archivi > Esportazione | definitiva |
+| `f16b-avviso-copia.webp` | 1294 | Avviso "portala anche fuori" | definitiva |
 | `e1-elimina-account.webp` | 485 | Comando "Elimina account goKlient" (solo la scheda, senza cornice) | definitiva |
 | `h1-home-provvisoria.webp` | 1488 | Home chiara | PROVVISORIA (versione con R, numeri di prova) |
-| `h1-home-demo.webp` | 889 | Home chiara dai contatori in giù, archivio della dimostrazione | PROVVISORIA |
+| `h1-home-demo.webp` | 886 | Home chiara dai contatori in giù, archivio della dimostrazione | PROVVISORIA |
 | `h1-contatti-demo.webp` | 997 | Lista contatti della dimostrazione | PROVVISORIA (filtro a destra tagliato dall'app) |
 | `h13-home-scura-provvisoria.webp` | 1488 | Home scura | PROVVISORIA |
-| `f1-scelta-tipologia.webp` | 1250 | "Scegli i tuoi tipi" | provvisoria pulita |
+| `f1-scelta-tipologia.webp` | 1176 | "Scegli i tuoi tipi" | provvisoria pulita |
 | `f1-scelta-mestieri.webp` | 1488 | Scelta del mestiere | non usarla: elenco a metà scorrimento |
-| `f12-destinatari.webp` | 1010 | Email, passo 1: i quattro modi di scegliere i destinatari | provvisoria pulita |
-| `f6-importazione.webp` | 1079 | Importazione (rubrica, Excel, biglietto) | provvisoria pulita |
+| `f12-destinatari.webp` | 790 | Email, passo 1: i quattro modi di scegliere i destinatari | provvisoria pulita |
+| `f6-importazione.webp` | 963 | Importazione (rubrica, Excel, biglietto) | provvisoria pulita |
 | `f20-aspetto.webp` | 1399 | Menu dell'aspetto (tre tinte) | provvisoria pulita |
 | `azzera-archivi.webp` | 1399 | Azzera archivi | provvisoria pulita |
 | `f4-citta-estera.webp` | 1336 | Città estera compilata da sola | provvisoria pulita |

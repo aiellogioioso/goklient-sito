@@ -100,8 +100,8 @@ const cinque = [
     completo:
       'Usi la tua casella di posta di sempre. Scegli i destinatari (un gruppo, i clienti di una zona, uno per uno) e un testo già pronto. goKlient spedisce una email separata a ciascuno, con il suo nome al posto giusto. Nessuno vede gli indirizzi degli altri.',
     img: {
-      src: '/img/schermate/f12-destinatari.webp',
-      alt: 'Il primo passo per inviare una email sul telefono: il menu "A chi inviare la email" con Lista destinatari, Gruppi da email inviate, Selezione diretta e A me per test.',
+      src: '/img/schermate/h1-lettera-vino-foto.webp',
+      alt: "Una lettera pronta da mandare, sul telefono: l'invito in cantina con una frase in evidenza, la foto di un vigneto e, in basso, il pulsante Invia.",
     },
   },
   {
@@ -198,7 +198,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <figure class="hero__slide hero__slide--center">
           <PhoneFrame
             src="/img/schermate/h1-lettera-vino-foto.webp"
-            alt="Una lettera della demo del vino nel Word Processor dell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
+            alt="Una lettera della demo del vino scritta nell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
             eager
           />
           <figcaption>Lettere ai tuoi clienti, con foto</figcaption>
@@ -568,8 +568,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     /* Sul computer niente scritte: ruotate col telefono erano storte e troppo piccole */
     .hero__slide figcaption { display: none; }
     .hero__slide--center { left: 50%; top: 0; width: clamp(214px, 20.5vw, 278px); transform: translateX(-50%); z-index: 2; }
-    .hero__slide--left { left: -3%; top: 64px; transform: rotate(-7deg) scale(0.88); transform-origin: bottom center; }
-    .hero__slide--right { right: -3%; top: 64px; transform: rotate(7deg) scale(0.88); transform-origin: bottom center; }
+    .hero__slide--left { left: -1%; top: 64px; transform: rotate(-7deg) scale(0.88); transform-origin: bottom center; }
+    .hero__slide--right { right: -1%; top: 64px; transform: rotate(7deg) scale(0.88); transform-origin: bottom center; }
   }
 
   /* ---------- 1.2 Ti riconosci? ---------- */

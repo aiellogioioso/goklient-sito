@@ -5,9 +5,11 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
 import { config } from '../config';
+import { schermata } from '../schermate';
 
 const email = config.emailInfo;
 const oggetto = 'Eliminazione account goKlient';
+const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
 ---
 <Base
   title="Eliminare l'account goKlient e i dati"
@@ -97,9 +99,9 @@ const oggetto = 'Eliminazione account goKlient';
       </ol>
       <figure class="card ea-shot">
         <img
-          src="/img/schermate/e1-elimina-account.webp"
-          width="644"
-          height="485"
+          src={scheda.src}
+          width={scheda.width}
+          height={scheda.height}
           loading="lazy"
           decoding="async"
           alt="La scheda dell'app intitolata «Eliminare l'account goKlient»: spiega che si eliminano l'account e i dati nel cloud, che si fa in due tempi e che serve la password dell'account; sotto, il pulsante rosso «Elimina account goKlient»."

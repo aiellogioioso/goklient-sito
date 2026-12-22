@@ -1,43 +1,39 @@
 // Che cosa serve al telefono disegnato (PhoneFrame) per mostrare bene una schermata, letto dal file stesso:
 // - misure, cosi' le pagine non le ripetono;
 // - fascia: il colore in cima al telefono (dove starebbe la barra di stato) continua il fondo dell'app senza stacchi;
-// - sfuma: vedi sotto.
+// - piede: lo stesso in fondo, solo per le schermate elencate qui sotto;
+// - src con l'impronta del file: quando una schermata cambia, il browser non mostra quella vecchia che ha in memoria.
+import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-/**
- * Schermate che mostrano solo la parte alta di una pagina lunga (elenchi, griglie): il telefono non si chiude ma
- * sfuma in fondo, cosi' nessuna riga sembra tagliata. Il numero e' l'altezza, in pixel del file, da cui comincia
- * la sfumatura. Le schermate intere non sono in questo elenco e hanno il telefono chiuso.
- */
-const sfumature: Record<string, number> = {
-  'h1-contatti-demo': 870,
-  'h1-home-demo': 740,
-  'h8-demo-25-mestieri': 910,
-  'f1-scelta-tipologia': 1090,
-  'f6-importazione': 960,
-  'f12-destinatari': 830,
-  'p4b-revisione': 960,
-  'p6-contatti-badge': 670,
-};
+/** Schermate che finiscono subito sotto il contenuto: serve un po' di fondo sotto, altrimenti tocca la cornice. */
+const conPiede = ['f12-destinatari'];
 
-export interface Schermata { width: number; height: number; fascia: string; sfuma?: string }
+export interface Schermata { src: string; width: number; height: number; fascia: string; piede?: string }
 const gia = new Map<string, Promise<Schermata>>();
 
+/** `n` colori presi da una striscia della schermata, da sinistra a destra. */
+async function colori(file: Buffer, zona: { left: number; top: number; width: number; height: number }, n: number) {
+  const { data: striscia } = await sharp(file).extract(zona).removeAlpha().toBuffer({ resolveWithObject: true });
+  const { data } = await sharp(striscia).resize(n, 1, { fit: 'fill', kernel: 'cubic' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  return Array.from({ length: n }, (_, i) => `rgb(${data[i * 3]} ${data[i * 3 + 1]} ${data[i * 3 + 2]})`);
+}
+
 async function leggi(src: string): Promise<Schermata> {
-  const file = join(process.cwd(), 'public', src);
+  const file = await readFile(join(process.cwd(), 'public', src));
   const { width, height } = await sharp(file).metadata();
-  // Le prime cinque righe portano spesso un residuo della barra di stato: si saltano (PhoneFrame le copre).
-  // Tre righe di pixel ridotte a otto colori, da sinistra a destra
-  const riga = await sharp(file).extract({ left: 0, top: 5, width, height: 3 }).removeAlpha().toBuffer({ resolveWithObject: true });
-  const { data } = await sharp(riga.data).resize(8, 1, { fit: 'fill', kernel: 'cubic' }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
-  const colori = Array.from({ length: 8 }, (_, i) => `rgb(${data[i * 3]} ${data[i * 3 + 1]} ${data[i * 3 + 2]})`);
-  const inizio = sfumature[src.replace(/^.*\/|\.\w+$/g, '')];
-  return {
-    width, height,
-    fascia: `linear-gradient(90deg, ${colori.join(', ')})`,
-    sfuma: inizio ? `${(((height - inizio) / height) * 100).toFixed(1)}%` : undefined,
-  };
+  const cima = await colori(file, { left: 0, top: 1, width, height: 3 }, 8);
+  let piede: string | undefined;
+  if (conPiede.some((nome) => src.includes(nome))) {
+    // Ai due lati c'e' solo il fondo dell'app: i colori in mezzo sarebbero quelli della scheda
+    const [sinistra] = await colori(file, { left: 0, top: height - 4, width: 6, height: 3 }, 1);
+    const [destra] = await colori(file, { left: width - 6, top: height - 4, width: 6, height: 3 }, 1);
+    piede = `linear-gradient(90deg, ${sinistra}, ${destra})`;
+  }
+  const impronta = createHash('sha1').update(file).digest('hex').slice(0, 8);
+  return { src: `${src}?v=${impronta}`, width, height, fascia: `linear-gradient(90deg, ${cima.join(', ')})`, piede };
 }
 
 export function schermata(src: string): Promise<Schermata> {
