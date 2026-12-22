@@ -52,8 +52,8 @@ Rispondi e scrivi in italiano. Chi lavora qui: Giovanni (proprietario del sito) 
 
 - Nelle schermate solo dati della dimostrazione: nomi inventati, indirizzi `@demo.it`, aziende inventate.
   Mai email, telefoni o nomi che sembrano veri, mai barre di stato del telefono con notifiche.
-- Schermate in `public/img/schermate/`, in WebP, 720 px di larghezza, con `width`, `height` e un testo alternativo che
-  descrive che cosa si vede.
+- Schermate in `public/img/schermate/`, in WebP, con `width`, `height` e un testo alternativo che descrive che cosa si
+  vede. Quelle dentro un telefono sono tutte 700×1330: i telefoni del sito sono uguali (vedi README).
 - Foto: solo quelle con licenza verificata. I link Unsplash segnati come non verificabili non si usano.
 
 ## Mac di Giovanni (cartella su iCloud)
