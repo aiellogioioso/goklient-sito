@@ -1,13 +1,12 @@
 ---
 import SceltaMestiere from '../components/SceltaMestiere.astro';
 // Pagina Scarica (brief: sez. 5 punto 4, testi B4, Parte D).
-// Oggi: pulsante del file APK con i passi di installazione. Con config.googlePlay = true: badge di Google Play.
+// Ha tre versioni, scelte da sole in src/distribuzione.ts: in attesa di Google Play, file APK, Google Play.
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
 import { config, testoWindows, rigaRequisiti } from '../config';
+import { via } from '../distribuzione';
 
 const title = 'Scarica goKlient per Android';
 const description = `Scarica goKlient per telefono e tablet Android 11 o successivo e provalo gratis per 30 giorni. ${testoWindows}`;
@@ -15,29 +14,24 @@ const description = `Scarica goKlient per telefono e tablet Android 11 o success
 const { apk } = config;
 // Indirizzo da scrivere nel browser del telefono: viene dal dominio del sito (astro.config.mjs), non scritto a mano.
 const indirizzoScarica = Astro.site ? `${Astro.site.host.replace(/^www\./, '')}/scarica` : '/scarica';
-const haDatiFile = Boolean(apk.versione || apk.data || apk.sha256);
-// Il pulsante compare solo se il file c'e' davvero in public/ (controllo fatto alla build): finche' manca, un link
-// con l'attributo download farebbe salvare al telefono la pagina "non trovata" come se fosse goKlient.apk.
-const apkPresente = existsSync(join(process.cwd(), 'public', apk.url));
 
-const passi = [
-  {
-    testo: 'Tocca <strong>Scarica goKlient per Android</strong> dal telefono o dal tablet. Al termine tocca il file scaricato: lo trovi anche nella cartella <strong>Download</strong>.',
-    alt: 'scaricamento del file',
-  },
-  {
-    testo: 'La prima volta Android chiede il permesso di installare app dal browser che stai usando: tocca <strong>Impostazioni</strong>, attiva <strong>Consenti da questa fonte</strong> e torna indietro.',
-    alt: 'permesso Consenti da questa fonte',
-  },
-  {
-    testo: 'Tocca <strong>Installa</strong>. Se compare un avviso di protezione di Google, scegli di installare comunque: l\'app è firmata da goKlient.',
-    alt: 'pulsante Installa',
-  },
-  {
-    testo: `Apri <strong>goKlient</strong> e scegli: provare subito la dimostrazione, senza account, oppure creare gratuitamente il tuo account (email e password) e partire con i tuoi clienti. Con l'account parte la prova di ${config.prezzi.giorniProva} giorni.`,
-    alt: 'primo avvio',
-  },
-];
+const primoAvvio = `Apri <strong>goKlient</strong> e scegli: provare subito la dimostrazione, senza account, oppure creare gratuitamente il tuo account (email e password) e partire con i tuoi clienti. Con l'account parte la prova di ${config.prezzi.giorniProva} giorni.`;
+
+const passi = via === 'apk'
+  ? [
+      'Tocca <strong>Scarica goKlient per Android</strong> dal telefono o dal tablet. Al termine tocca il file scaricato: lo trovi anche nella cartella <strong>Download</strong>.',
+      'La prima volta Android chiede il permesso di installare app dal browser che stai usando: tocca <strong>Impostazioni</strong>, attiva <strong>Consenti da questa fonte</strong> e torna indietro.',
+      "Tocca <strong>Installa</strong>. Se compare un avviso di protezione di Google, scegli di installare comunque: l'app è firmata da goKlient.",
+      primoAvvio,
+    ]
+  : [
+      via === 'play'
+        ? 'Dal telefono o dal tablet tocca <strong>Scarica da Google Play</strong>, qui sopra.'
+        : 'Quando goKlient sarà su Google Play, apri questa pagina dal telefono o dal tablet e tocca il pulsante per scaricarla.',
+      'Nella pagina di Google Play tocca <strong>Installa</strong> e aspetta che finisca.',
+      primoAvvio,
+    ];
+const quantiPassi = passi.length === 4 ? 'Quattro' : 'Tre';
 ---
 <Base title={title} description={description}>
   <!-- 4.1 Apertura + 4.2 Android -->
@@ -55,33 +49,35 @@ const passi = [
           </div>
           <h2 class="dl-card__title">Telefono e tablet Android</h2>
 
-          {config.googlePlay ? (
+          {via === 'play' && (
             <>
-              <p>Scaricala da Google Play.</p>
-              <a class="dl-badge" href={config.googlePlayUrl}>
-                <span class="placeholder">[badge ufficiale "Disponibile su Google Play": da inserire (D1)]</span>
+              <p>Si scarica da Google Play, come le altre app.</p>
+              <a class="btn btn--primary dl-card__btn" href={config.googlePlayUrl}>
+                <Icon name="scarica" /> Scarica da Google Play
               </a>
             </>
-          ) : (
+          )}
+          {via === 'apk' && (
             <>
               <p>Scarica il file di installazione e segui i passi qui sotto.</p>
-              {apkPresente ? (
-                <a class="btn btn--primary dl-card__btn" href={apk.url} download="goKlient.apk" type="application/vnd.android.package-archive">
-                  <Icon name="scarica" /> Scarica goKlient per Android
-                </a>
-              ) : (
-                <p class="placeholder dl-card__ph">[Pulsante "Scarica goKlient per Android": compare da solo quando il file goKlient.apk è caricato nel sito.]</p>
-              )}
-              <p class="small dl-card__file">File di installazione goKlient.apk</p>
-              {haDatiFile ? (
-                <ul class="small dl-card__meta">
-                  {apk.versione && <li>Versione {apk.versione}</li>}
-                  {apk.data && <li>Pubblicata il {apk.data}</li>}
-                  {apk.sha256 && <li>Impronta SHA-256: <code>{apk.sha256}</code></li>}
-                </ul>
-              ) : (
-                <p class="placeholder dl-card__ph">[versione, data e impronta SHA-256 del file: da inserire]</p>
-              )}
+              <a class="btn btn--primary dl-card__btn" href={apk.url} download="goKlient.apk" type="application/vnd.android.package-archive">
+                <Icon name="scarica" /> Scarica goKlient per Android
+              </a>
+              <ul class="small dl-card__meta">
+                <li>File di installazione goKlient.apk</li>
+                {apk.versione && <li>Versione {apk.versione}</li>}
+                {apk.data && <li>Pubblicata il {apk.data}</li>}
+                {apk.sha256 && <li>Impronta SHA-256: <code>{apk.sha256}</code></li>}
+              </ul>
+            </>
+          )}
+          {via === 'attesa' && (
+            <>
+              <p><span class="badge">Presto su Google Play</span></p>
+              <p>goKlient arriverà su Google Play. Il pulsante per scaricarla comparirà qui.</p>
+              <div class="btn-row">
+                <a class="btn btn--primary" href="/come-funziona">Guarda come funziona <Icon name="freccia" /></a>
+              </div>
             </>
           )}
 
@@ -105,40 +101,40 @@ const passi = [
     </div>
   </section>
 
-  {!config.googlePlay && (
-    <section class="section" aria-labelledby="passi-title">
-      <div class="container">
-        <div class="section-head">
-          <span class="eyebrow">Come si installa</span>
-          <h2 id="passi-title">Quattro passi, dal telefono</h2>
+  <section class="section" aria-labelledby="passi-title">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Come si installa</span>
+        <h2 id="passi-title">{quantiPassi} passi, dal telefono</h2>
+      </div>
+
+      <ol class="steps">
+        {passi.map((p) => (
+          <li class="card step">
+            <p class="step__text" set:html={p} />
+          </li>
+        ))}
+      </ol>
+
+      <div class="grid grid-2 after-steps">
+        <div class="card">
+          <h3>Gli aggiornamenti</h3>
+          {via === 'apk' ? (
+            <p>Per aggiornare scarichi di nuovo il file da questa pagina e lo installi sopra, senza perdere i dati.</p>
+          ) : (
+            <p>Arrivano da Google Play, come per le altre app.</p>
+          )}
         </div>
-
-        <ol class="steps">
-          {passi.map((p) => (
-            <li class="card step">
-              <p class="step__text" set:html={p.testo} />
-              <div class="placeholder step__shot">[schermata del passo: da catturare (D5) · {p.alt}]</div>
-            </li>
-          ))}
-        </ol>
-
-        <div class="grid grid-2 after-steps">
-          <p class="note">
-            I nomi esatti delle voci cambiano un po' da una marca di telefono all'altra.
-            Se qualcosa non torna, <a href="/assistenza">scrivici</a>: ti guidiamo noi.
+        <div class="card">
+          <h3>Qualcosa non torna?</h3>
+          <p>
+            {via === 'apk' && "I nomi esatti delle voci cambiano un po' da una marca di telefono all'altra. "}
+            <a href="/assistenza">Scrivici</a>: ti guidiamo noi.
           </p>
-          <div>
-            <h3>Gli aggiornamenti</h3>
-            <p class="placeholder">
-              [DA DECIDERE con Eugenio: come avvisare i clienti delle nuove versioni (email a chi ha l'abbonamento,
-              avviso nell'app). Oggi l'app non controlla da sola se c'è una versione nuova: per aggiornare si scarica
-              di nuovo il file dal sito e si installa sopra, senza perdere i dati.]
-            </p>
-          </div>
         </div>
       </div>
-    </section>
-  )}
+    </div>
+  </section>
 
   <!-- 4.3 Windows -->
   <section class="section section--tight section--alt" id="windows" aria-labelledby="win-title">
@@ -243,21 +239,18 @@ const passi = [
   .dl-card__title { font-size: clamp(1.4rem, 2.6vw, 1.8rem); margin-bottom: 0.35em; }
   .dl-card__btn { min-height: 64px; font-size: 1.15rem; padding-inline: 32px; }
   @media (max-width: 520px) { .dl-card__btn { width: 100%; } }
-  .dl-card__file { margin: 10px 0 0; }
-  .dl-card__meta { list-style: none; padding: 0; margin: 6px 0 0; }
+  .dl-card__meta { list-style: none; padding: 0; margin: 12px 0 0; }
   .dl-card__meta li { margin: 0; }
   .dl-card__meta code { word-break: break-all; font-size: 0.85rem; }
-  .dl-card__ph { margin: 12px 0 0; }
-  .dl-card__req { margin: 16px 0 0; font-weight: 700; color: var(--ink-2); }
+  .dl-card__req { margin: 16px 0 0; font-weight: 600; color: var(--ink-2); }
   .dl-card__more { margin: 12px 0 0; }
-  .dl-badge { display: inline-block; text-decoration: none; }
 
   /* Riquadro per chi visita dal computer: visibile solo con mouse o trackpad */
   .pc-box { display: none; text-align: center; }
   .pc-box .icon-dot { margin-inline: auto; }
   .pc-box__title { font-size: clamp(1.3rem, 2.4vw, 1.6rem); }
   .pc-box__url {
-    font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; letter-spacing: -0.02em; color: var(--brand-ink);
+    font-size: clamp(1.25rem, 2.3vw, 1.8rem); font-family: var(--font-title); font-weight: var(--w-strong); letter-spacing: -0.02em; color: var(--brand-ink);
     background: var(--brand-soft); border-radius: var(--radius-sm); padding: 16px 12px; margin: 8px 0 16px;
     word-break: break-word;
   }
@@ -273,14 +266,10 @@ const passi = [
   .step { counter-increment: passo; display: flex; flex-direction: column; gap: 18px; margin: 0; }
   .step::before {
     content: counter(passo); display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%;
-    background: var(--brand-strong); color: var(--on-brand); font-weight: 800; font-size: 1.6rem; flex: none;
+    background: var(--brand-strong); color: var(--on-brand); font-weight: var(--w-strong); font-size: 1.6rem; flex: none;
   }
   .step__text { font-size: 1.15rem; margin: 0; }
-  .step__shot {
-    margin-top: auto; min-height: 220px; display: grid; place-items: center; text-align: center;
-  }
-  .after-steps { margin-top: clamp(28px, 4vw, 44px); align-items: start; }
-  .after-steps .note { margin: 0; }
+  .after-steps { margin-top: clamp(16px, 2.5vw, 24px); }
 
   /* Windows */
   .win { display: grid; gap: 4px 20px; align-items: start; }
@@ -291,7 +280,7 @@ const passi = [
   /* E adesso? */
   .first-steps, .link-steps { padding-left: 1.5em; }
   .first-steps li { margin-bottom: 0.7em; padding-left: 4px; }
-  .first-steps li::marker, .link-steps li::marker { font-weight: 800; color: var(--brand-strong); }
+  .first-steps li::marker, .link-steps li::marker { font-weight: var(--w-strong); color: var(--brand-strong); }
 
   .app-note { margin: 24px 0; }
 </style>

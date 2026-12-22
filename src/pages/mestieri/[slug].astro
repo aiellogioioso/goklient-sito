@@ -259,7 +259,7 @@ const testimonianze = config.testimonianze.filter((t) =>
 <style>
   /* a. Apertura */
   .s-hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
-  .s-breve { font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+  .s-breve { font-size: 1.2rem; font-weight: 600; color: var(--ink); }
   .s-more { margin: 0 0 28px; }
   .s-testi__h { text-align: center; }
   /* La lettera della demo, come un foglio appoggiato */
@@ -296,7 +296,7 @@ const testimonianze = config.testimonianze.filter((t) =>
   /* d-e. Listino e ordini */
   .h-card { font-size: clamp(1.4rem, 2.6vw, 1.8rem); }
   .etichetta {
-    margin: 18px 0 10px; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    margin: 18px 0 10px; font-size: 0.85rem; font-weight: var(--w-strong); letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--ink-3);
   }
   .esempi { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -324,7 +324,7 @@ const testimonianze = config.testimonianze.filter((t) =>
     .foglio:nth-child(3) { transform: rotate(1deg); }
   }
   .foglio__testata {
-    display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: var(--w-strong); letter-spacing: 0.06em;
     text-transform: uppercase; color: var(--brand-strong); padding-bottom: 14px; margin-bottom: 18px;
     border-bottom: 2px solid var(--brand-soft);
   }
@@ -346,7 +346,7 @@ const testimonianze = config.testimonianze.filter((t) =>
     margin-bottom: 22px;
   }
   .vicini__head h2 { margin: 0; }
-  .vicini__tutti { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; min-height: 44px; }
+  .vicini__tutti { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--w-strong); min-height: 44px; }
   .vicini__tutti :global(svg) { display: inline; }
   /* .tessere / .tessera: global.css */
 </style>

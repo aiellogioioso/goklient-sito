@@ -472,12 +472,12 @@ const confronto = [
   .cf-index__link {
     display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 10px 16px;
     background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
-    color: var(--ink); font-weight: 700; text-decoration: none; box-shadow: var(--shadow);
+    color: var(--ink); font-weight: 600; text-decoration: none; box-shadow: var(--shadow);
   }
   .cf-index__link:hover { border-color: var(--brand-strong); color: var(--brand-ink); }
   .cf-index__num {
     flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--brand-soft); color: var(--brand-strong); font-weight: 800;
+    background: var(--brand-soft); color: var(--brand-strong); font-weight: var(--w-strong);
   }
   .cf-index__link--new .cf-index__num { background: var(--brand-strong); color: var(--on-brand); }
 
@@ -505,7 +505,7 @@ const confronto = [
 
   .step__num {
     display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
-    background: var(--brand-strong); color: var(--on-brand); font-size: 1.7rem; font-weight: 800; margin-bottom: 16px;
+    background: var(--brand-strong); color: var(--on-brand); font-size: 1.7rem; font-weight: var(--w-strong); margin-bottom: 16px;
     box-shadow: 0 6px 18px rgb(10 124 118 / 25%);
   }
 
@@ -522,7 +522,7 @@ const confronto = [
   }
   .more__h:first-child { margin-top: 0; }
   .more__h :global(svg) { color: var(--brand); }
-  .more a { display: inline-flex; align-items: center; gap: 6px; font-weight: 700; }
+  .more a { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
 
   .dot { display: inline-block; width: 0.75em; height: 0.75em; border-radius: 50%; vertical-align: baseline; }
   .dot--red { background: var(--red); }
@@ -539,10 +539,10 @@ const confronto = [
   .seq__item { margin: 0; min-width: 0; display: flex; flex-direction: column; gap: 12px; }
   .seq__item :global(.device--phone) { max-width: 250px; width: 100%; border-radius: 30px; padding: 8px; }
   .seq__item :global(.device__screen) { border-radius: 24px; }
-  .seq__cap { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-weight: 700; max-width: 260px; margin-inline: auto; font-size: 1rem; }
+  .seq__cap { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-weight: 600; max-width: 260px; margin-inline: auto; font-size: 1rem; }
   .seq__n {
     flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
-    background: var(--brand-strong); color: var(--on-brand); font-size: 0.9rem; font-weight: 800;
+    background: var(--brand-strong); color: var(--on-brand); font-size: 0.9rem; font-weight: var(--w-strong);
   }
   @media (min-width: 1000px) { .seq { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } .seq__cap { font-size: inherit; } }
 
@@ -554,7 +554,7 @@ const confronto = [
   /* ---------- Computer: presto ---------- */
   .cf-soon {
     display: flex; align-items: center; gap: 16px; margin: 0; padding: 18px 22px;
-    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-weight: 700;
+    background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); font-weight: 600;
   }
   .cf-soon .icon-dot { margin: 0; flex: none; }
 

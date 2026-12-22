@@ -11,7 +11,7 @@ const { src, alt, variant = 'phone', width, height, class: cls = '', eager = fal
 </figure>
 
 <style>
-  .device { margin: 0; width: 100%; background: #12302e; padding: 10px; box-shadow: var(--shadow-lg); position: relative; }
+  .device { margin: 0; width: 100%; background: var(--device); padding: 10px; box-shadow: var(--shadow-lg); position: relative; }
   /* Sul telefono la cornice resta piu' piccola dello schermo: pagine meno lunghe */
   .device--phone { border-radius: 38px; max-width: min(320px, 62vw); margin-inline: auto; }
   @media (min-width: 900px) { .device--phone { max-width: 320px; } }

@@ -168,7 +168,7 @@ const jsonLd = JSON.stringify({
   .faq-index a {
     display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 18px;
     border-radius: 999px; background: var(--surface); border: 1px solid var(--line);
-    color: var(--ink); font-weight: 700; font-size: 1rem; text-decoration: none; box-shadow: var(--shadow);
+    color: var(--ink); font-weight: 600; font-size: 1rem; text-decoration: none; box-shadow: var(--shadow);
     transition: background-color 0.15s ease, border-color 0.15s ease;
   }
   .faq-index a :global(svg) { color: var(--brand-strong); flex: none; }
@@ -183,7 +183,7 @@ const jsonLd = JSON.stringify({
   .faq-group__head h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.8rem); }
   .faq-group__top { margin: 14px 0 0; text-align: right; }
   .faq-group__top a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 700;
+    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600;
   }
 
   .faq details { scroll-margin-top: 96px; }
@@ -203,7 +203,7 @@ const jsonLd = JSON.stringify({
   /* Chiusura: "Non hai trovato la risposta? Scrivici" */
   .faq-more {
     margin-top: clamp(48px, 7vw, 72px); display: grid; gap: 16px; align-items: center;
-    background: linear-gradient(150deg, var(--mint), var(--sand));
+    background: var(--glow), var(--surface);
   }
   .faq-more .icon-dot { margin: 0; }
   .faq-more h2 { font-size: clamp(1.4rem, 3vw, 1.8rem); margin: 0; }

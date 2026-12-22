@@ -42,8 +42,9 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
   `_headers`, e `robots.txt` indica la mappa del sito `sitemap.xml` (generata da `src/pages/sitemap.xml.ts`).
   Poi controllare con `curl -I https://goklient.app/` che non ci sia `X-Robots-Tag` e inviare la sitemap a Google
   Search Console.
-- Il pulsante "Scarica goKlient per Android" compare da solo quando il file indicato in `config.apk.url`
-  (oggi `/scarica/goklient.apk`) esiste in `public/`. Finché manca, al suo posto c'è un segnaposto.
+- La pagina Scarica, i pulsanti e la domanda "Come installo goKlient" cambiano da soli (`src/distribuzione.ts`):
+  con `config.googlePlay: true` **e** `config.googlePlayUrl` compilato mandano a Google Play; altrimenti, se il file di
+  `config.apk.url` esiste in `public/`, propongono il file; altrimenti dicono che l'app arriverà su Google Play.
 - Cache (`netlify.toml`): `/_astro/*` per un anno, perché i nomi hanno l'impronta; `/img/*` per un giorno. Chi
   sostituisce un'immagine tenendo lo stesso nome la vede aggiornata entro un giorno: per vederla subito, cambiare nome.
 - `public/og.png` è l'immagine che compare quando si condivide un link (WhatsApp, Facebook): 1200×630.
@@ -73,6 +74,14 @@ Classi CSS comuni (in `global.css`): `container`, `container--narrow`, `section`
 `section--brand`, `section-head`, `section-head--center`, `eyebrow`, `lead`, `muted`, `small`, `grid grid-2|grid-3|grid-4`,
 `split`, `split--reverse`, `stack`, `card`, `icon-dot`, `note`, `badge`, `checks`, `crosses`, `btn btn--primary|btn--ghost|btn--small`,
 `btn-row`, `faq` (con `<details><summary>…</summary><div>…</div></details>`), `table-wrap`, `placeholder`.
+
+## Stile (allineato all'app "Liquid Glass", 22/12/2026)
+
+- Colori, raggi, ombre, pesi e luce di fondo sono variabili in cima a `global.css`: nelle pagine si usano quelle, mai
+  un colore o un `font-weight: 800` scritto a mano. Un solo accento, il turchese; il resto è neutro.
+- Titoli e pulsanti in Manrope (`--font-title`, come nell'app), testi nel carattere di sistema (`--font`).
+- `--surface` e `--surface-2` sono **traslucidi**: dove sotto passa del testo serve `--surface-solid`.
+- `backdrop-filter` solo nella barra in alto. Le schede stanno su una sfumatura: la sfocatura non si vedrebbe.
 
 ## Immagini disponibili (`public/img/`)
 

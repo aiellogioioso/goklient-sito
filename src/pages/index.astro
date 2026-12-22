@@ -8,6 +8,7 @@ import DownloadButtons from '../components/DownloadButtons.astro';
 import Icon from '../components/Icon.astro';
 import Testimonianze from '../components/Testimonianze.astro';
 import { config, testoWindows, rigaRequisiti } from '../config';
+import { via } from '../distribuzione';
 import { mestieri } from '../data/mestieri';
 import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
@@ -168,7 +169,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           {w ? 'Sul telefono, sul tablet e sul computer.' : 'Sul telefono e sul tablet.'}
         </p>
         <div class="hero__cta">
-          {config.googlePlay
+          {via === 'play'
             ? <a class="btn btn--primary hero__btn" href={config.googlePlayUrl}>Scarica goKlient e provala gratis</a>
             : <a class="btn btn--primary hero__btn" href="/scarica"><Icon name="scarica" /> Scarica goKlient e provala gratis</a>}
           <p class="small hero__cta-note">Subito la demo, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
@@ -548,7 +549,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__cta-note { margin: 0 0 0 4px; }
   .hero__price { margin: 0 0 6px 4px; font-size: 1rem; color: var(--ink-2); }
   .hero__price strong { color: var(--ink); }
-  .hero__price a { font-weight: 700; white-space: nowrap; }
+  .hero__price a { font-weight: 600; white-space: nowrap; }
   .hero__btn2 { min-height: 48px; }
   .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
   .hero__trust li { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
@@ -565,12 +566,12 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
 
   /* Telefono: le tre schermate scorrono col dito */
   .hero__fan {
-    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 4px 12px;
-    margin-inline: -4px; scrollbar-width: none; align-items: flex-start;
+    display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory;
+    padding: 4px var(--gutter) 28px; margin: 0 calc(-1 * var(--gutter)) -16px; scrollbar-width: none; align-items: flex-start;
   }
   .hero__fan::-webkit-scrollbar { display: none; }
   .hero__slide { flex: 0 0 74%; max-width: 270px; margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; }
-  .hero__slide figcaption { text-align: center; font-weight: 700; }
+  .hero__slide figcaption { text-align: center; font-weight: 600; }
   .hero__slide :global(.device--phone) { max-width: none; }
   /* Fondo chiaro come lo schermo dell'app (le catture sono in tema chiaro), anche col tema scuro del sito */
   .hero__slide :global(.device__screen) { aspect-ratio: 9 / 19.5; background: #f4f7f6; }
@@ -624,12 +625,12 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .feat__more { grid-area: more; margin-top: 0; }
   .feat__num { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
   .feat__icon { margin: 0; }
-  .feat__n { font-weight: 800; font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
+  .feat__n { font-weight: var(--w-strong); font-size: 0.9rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ink-3); }
   .feat__breve { margin-bottom: 0; }
 
   .feat__panel {
     position: relative; overflow: hidden; height: 300px; border-radius: var(--radius);
-    background: linear-gradient(160deg, var(--mint), var(--sand)); border: 1px solid var(--line);
+    background: var(--glow), var(--surface); border: 1px solid var(--line);
     padding: 28px 24px 0;
   }
   .feat__phone { width: min(220px, 72%); margin-inline: auto; }
@@ -641,13 +642,13 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   }
   .strip {
     width: min(400px, 100%); aspect-ratio: 720 / 420; overflow: hidden; border-radius: 22px;
-    background: var(--mint); box-shadow: var(--shadow-lg); border: 8px solid #12302e;
+    background: #e3f3ef; box-shadow: var(--shadow-lg); border: 8px solid var(--device);
   }
   @media (prefers-color-scheme: dark) { .strip { outline: 1px solid var(--line); } }
   .strip img { width: 100%; height: auto; margin-top: -12.5%; }
   .strip__cap {
     display: inline-flex; align-items: center; gap: 8px; margin: 0; padding: 8px 16px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--line); font-weight: 700; font-size: 0.98rem; color: var(--ink-2);
+    background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 0.98rem; color: var(--ink-2);
     text-align: center;
   }
   .strip__cap :global(svg) { color: var(--brand); flex: none; }
@@ -689,7 +690,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .tile:hover { transform: translateY(-2px); border-color: var(--brand-strong); color: var(--brand-ink); }
   .tile img { width: 52px; height: 52px; }
   .tile__name {
-    font-weight: 700; font-size: 0.95rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; max-width: 100%;
+    font-weight: 600; font-size: 0.95rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; max-width: 100%;
   }
   @media (min-width: 560px) { .tiles { gap: 14px; } }
   @media (min-width: 900px) {
@@ -706,7 +707,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     list-style: none; padding: 0; margin: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
   }
   .devices__row li { margin: 0; }
-  .device-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 700; font-size: 0.98rem; }
+  .device-tile { display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 600; font-size: 0.98rem; }
   .device-tile .icon-dot { margin: 0; width: 64px; height: 64px; border-radius: 20px; }
   .device-tile .icon-dot :global(svg) { width: 32px; height: 32px; }
   .device-tile--soon { color: var(--ink-3); }
@@ -722,7 +723,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .dati { display: grid; gap: 16px; }
   .dati__icon { width: 60px; height: 60px; }
   .dati__link { margin: 0; }
-  .dati__link a { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; min-height: 44px; }
+  .dati__link a { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--w-strong); min-height: 44px; }
   .dati__more .checks { margin: 8px 0 0; }
   .dati__more .checks li { color: var(--ink); }
   @media (min-width: 900px) {

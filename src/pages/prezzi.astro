@@ -143,16 +143,16 @@ const fraseWindows = config.windowsDisponibile
 
   /* Nome del piano (Mensile / Annuale). Niente cerchietto: sembrava un pulsante di scelta, ma qui non si sceglie nulla. */
   .option__tab {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: 800; font-size: 1.05rem;
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px; font-weight: var(--w-strong); font-size: 1.05rem;
     margin-bottom: 14px !important;
   }
   .option__badge { background: var(--brand-strong); color: var(--on-brand); }
 
   .option__price { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; line-height: 1.1; }
-  .option__num { font-size: clamp(2.2rem, 6vw, 3rem); font-weight: 800; letter-spacing: -0.03em; color: var(--ink); }
-  .option__unit { font-size: 1.15rem; font-weight: 700; color: var(--ink-2); }
+  .option__num { font-size: clamp(2.2rem, 6vw, 3rem); font-weight: var(--w-strong); letter-spacing: -0.03em; color: var(--ink); }
+  .option__unit { font-size: 1.15rem; font-weight: 600; color: var(--ink-2); }
   .option__vat { margin-top: 10px !important; font-size: 1.05rem; color: var(--ink-2); }
-  .option__extra { margin-top: 6px !important; font-weight: 700; color: var(--brand-ink); }
+  .option__extra { margin-top: 6px !important; font-weight: 600; color: var(--brand-ink); }
 
   .plan__note { margin: 16px 0 0; }
 

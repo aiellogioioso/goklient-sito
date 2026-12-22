@@ -200,7 +200,7 @@ const oggetto = 'Eliminazione account goKlient';
   .ea-steps li { counter-increment: passo; position: relative; padding-left: 52px; margin-bottom: 16px; min-height: 36px; }
   .ea-steps li::before {
     content: counter(passo); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--brand-strong); color: var(--on-brand); font-weight: 800;
+    display: grid; place-items: center; background: var(--brand-strong); color: var(--on-brand); font-weight: var(--w-strong);
   }
 
   .ea-shot { margin: 0; padding: 12px; max-width: 480px; }
@@ -208,9 +208,9 @@ const oggetto = 'Eliminazione account goKlient';
 
   .ea-mailbox { display: grid; gap: 14px; margin-bottom: 16px; }
   .ea-field { display: grid; gap: 2px; }
-  .ea-field .small { font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
+  .ea-field .small { font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.8rem; }
   .ea-field strong { font-size: 1.15rem; }
-  .ea-mail { font-weight: 800; font-size: clamp(1.25rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
+  .ea-mail { font-weight: var(--w-strong); font-size: clamp(1.25rem, 4vw, 1.6rem); overflow-wrap: anywhere; }
 
   .ea-list li { margin-bottom: 0.5em; }
 

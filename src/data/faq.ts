@@ -2,6 +2,7 @@
 // Le parti che dipendono da Windows, dai prezzi e dalla casella di posta si leggono da config.ts,
 // cosi' basta cambiare l'interruttore e tutte le pagine (anche la Home) si aggiornano.
 import { config, testoWindows } from '../config';
+import { via } from '../distribuzione';
 
 export interface Faq {
   id: string;        // ancora nella pagina: /domande-frequenti#domanda-11
@@ -23,6 +24,13 @@ const faq = (numero: string, domanda: string, risposta: string, link?: Faq['link
   ...(link ? { link } : {}),
 });
 
+/** Cambia da sola con il modo in cui si scarica l'app (src/distribuzione.ts). */
+const comeSiInstalla = {
+  play: 'Dalla pagina Scarica del sito, o cercando goKlient su Google Play: tocchi Installa e la apri. Se qualcosa non torna, scrivici e ti guidiamo.',
+  apk: `Dalla pagina Scarica del sito: tocchi "Scarica goKlient per Android", apri il file scaricato e, la prima volta, permetti l'installazione dal browser che stai usando. La pagina Scarica spiega i passi uno per uno; se qualcosa non torna, scrivici e ti guidiamo. Su Google Play arriverà in seguito.`,
+  attesa: 'goKlient arriverà su Google Play: il pulsante per scaricarla comparirà nella pagina Scarica del sito. Se hai una domanda, scrivici.',
+}[via];
+
 export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
   {
     id: 'per-iniziare',
@@ -33,7 +41,7 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
       faq('2', `Su quali apparecchi funziona?`,
         `Su telefoni e tablet Android, con Android 11 o successivo. ${testoWindows} Non c'è per iPhone, iPad e Mac.`),
       faq('2b', `Come installo goKlient sul telefono?`,
-        `Dalla pagina Scarica del sito: tocchi "Scarica goKlient per Android", apri il file scaricato e, la prima volta, permetti l'installazione dal browser che stai usando. La pagina Scarica spiega i passi uno per uno; se qualcosa non torna, scrivici e ti guidiamo. Su Google Play arriverà in seguito. Alla prima apertura puoi provare subito la dimostrazione, senza account, oppure creare gratuitamente il tuo account goKlient (email e password): con l'account parte la prova gratuita di ${giorniProva} giorni.`,
+        `${comeSiInstalla} Alla prima apertura puoi provare subito la dimostrazione, senza account, oppure creare gratuitamente il tuo account goKlient (email e password): con l'account parte la prova gratuita di ${giorniProva} giorni.`,
         [{ testo: 'pagina Scarica', href: '/scarica' }, { testo: 'scrivici', href: '/assistenza' }]),
       faq('3', `Devo essere bravo con il computer?`,
         `No. Se sai usare il telefono, sai usare goKlient. Su molte pagine c'è un pulsante "?" che spiega che cosa puoi fare, e il manuale completo, con le figure, si apre dall'app.`),

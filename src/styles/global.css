@@ -1,8 +1,12 @@
-/* goKlient – stile del sito.
-   Colori presi dall'app: turchese #0F9E97, sfondo menta -> sabbia, schede bianche arrotondate, pulsanti a pillola.
-   Per i testi e i pulsanti si usa un turchese piu' scuro (#0A7C76) che ha contrasto sufficiente sul bianco. */
+/* goKlient – stile del sito, allineato all'app con l'aspetto "Liquid Glass" (22/12/2026).
+   Un solo accento, il turchese #0F9E97; tutto il resto e' neutro. Sfondo grigio caldo con una luce menta e sabbia in
+   alto, come nell'app; schede chiare e traslucide, angoli ampi, un filo sottile attorno.
+   Per i testi e i pulsanti si usa un turchese piu' scuro (#08706A) che ha contrasto sufficiente sui fondi chiari.
+   La sfocatura vera (backdrop-filter) sta solo nella barra in alto: sulle schede non si vedrebbe, perche' dietro c'e'
+   gia' una sfumatura, e rallenterebbe i telefoni meno recenti. */
 
-/* Manrope: solo il sottoinsieme latin (copre italiano, accenti, virgolette e trattini). Gli altri sottoinsiemi
+/* Manrope, il carattere dei titoli e dei pulsanti dell'app; i testi usano il carattere di sistema.
+   Solo il sottoinsieme latin (copre italiano, accenti, virgolette e trattini). Gli altri sottoinsiemi
    del pacchetto (cirillico, greco, vietnamita, latin-ext) non servono e appesantivano il CSS che blocca la pagina.
    Lo stesso file e' precaricato in Base.astro. */
 @font-face {
@@ -17,33 +21,45 @@
 
 :root {
   --brand: #0f9e97;          /* colore del marchio: icone, dettagli, illustrazioni */
-  --brand-strong: #0a7c76;   /* pulsanti e link: contrasto AA con il bianco */
-  --brand-ink: #075f5b;      /* titoli in evidenza, hover */
-  --brand-soft: #d7efeb;     /* fondi tenui, badge */
-  --brand-light: #5fded0;
+  --brand-strong: #08706a;   /* pulsanti e link: contrasto AA sul bianco e sul grigio caldo */
+  --brand-ink: #075f5b;      /* titoli in evidenza, hover, link sulle sfumature */
+  --brand-soft: rgb(15 158 151 / 14%); /* fondi tenui, badge */
 
-  --mint: #e3f3ef;
-  --sand: #f4ece2;
-  --bg: #fbfaf7;
-  --surface: #ffffff;
-  --surface-2: #f3f7f6;
-  --line: #d8e3e0;
+  --bg: #f1f0ed;
+  --surface: rgb(255 255 255 / 72%);   /* schede */
+  --surface-2: rgb(255 255 255 / 42%); /* fasce e fondi secondari */
+  --surface-solid: #fbfbfa;            /* dove sotto passa del testo: menu del telefono */
+  --glass: rgb(250 250 248 / 72%);     /* barra in alto, con la sfocatura */
+  --line: rgb(20 22 26 / 13%);
+  --shine: rgb(255 255 255 / 75%);     /* filo di luce sul bordo alto delle schede */
+  --device: #14161a;                   /* cornice dei telefoni */
 
-  --ink: #12302e;            /* testo principale */
-  --ink-2: #3f5754;          /* testo secondario */
-  --ink-3: #536865;          /* note piccole: contrasto AA anche sul fondo menta/sabbia */
+  /* Luce di fondo: menta in alto a sinistra, sabbia a destra */
+  --glow-1: rgb(96 222 208 / 52%);
+  --glow-2: rgb(255 206 150 / 46%);
+  --glow: radial-gradient(60% 75% at 12% 12%, var(--glow-1), transparent 100%),
+    radial-gradient(55% 80% at 92% 62%, var(--glow-2), transparent 100%);
+
+  --ink: #14161a;            /* testo principale */
+  --ink-2: #4a4d52;          /* testo secondario */
+  --ink-3: #55585e;          /* note piccole: contrasto AA anche sulle sfumature */
   --on-brand: #ffffff;       /* testo sopra il turchese pieno (pulsanti, cerchi numerati) */
 
   --red: #b3261e;
-  --orange: #c26a00;
+  --orange: #a85a00;
   --green: #2e7d32;
 
-  --radius: 24px;
-  --radius-sm: 14px;
-  --shadow: 0 1px 2px rgb(18 48 46 / 6%), 0 8px 24px rgb(18 48 46 / 8%);
-  --shadow-lg: 0 2px 4px rgb(18 48 46 / 6%), 0 24px 60px rgb(18 48 46 / 14%);
+  --radius: 26px;
+  --radius-sm: 18px;
+  --shadow: 0 10px 28px rgb(20 22 26 / 6%), inset 0 1px 0 var(--shine);
+  --shadow-lg: 0 24px 60px rgb(20 22 26 / 16%);
 
-  --font: 'Manrope Variable', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  /* Pesi come nell'app: titoli e pulsanti decisi ma non neri */
+  --w-title: 640;
+  --w-strong: 620;
+
+  --font: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-title: 'Manrope Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --maxw: 1160px;
   --gutter: clamp(16px, 4vw, 32px);
 
@@ -54,22 +70,25 @@
   :root {
     --brand-strong: #2fd4c4;
     --brand-ink: #7de8dc;
-    --brand-soft: #123c39;
-    --mint: #0d2624;
-    --sand: #1a1f1d;
-    --bg: #0e1716;
-    --surface: #152321;
-    --surface-2: #1a2b29;
-    --line: #2a3d3a;
-    --ink: #e8f2f0;
-    --ink-2: #b6c8c5;
-    --ink-3: #93a7a4;
+    --brand-soft: rgb(47 212 196 / 16%);
+    --bg: #0b0c0e;
+    --surface: rgb(255 255 255 / 7.5%);
+    --surface-2: rgb(255 255 255 / 4%);
+    --surface-solid: #17191c;
+    --glass: rgb(18 20 23 / 72%);
+    --line: rgb(255 255 255 / 15%);
+    --shine: rgb(255 255 255 / 9%);
+    --glow-1: rgb(13 120 113 / 48%);
+    --glow-2: rgb(58 52 150 / 42%);
+    --ink: #f3f4f6;
+    --ink-2: #c3c6cb;
+    --ink-3: #b0b4ba;
     --on-brand: #062f2d;
     --red: #ff8a80;
     --orange: #ffb74d;
     --green: #81c784;
-    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 8px 24px rgb(0 0 0 / 30%);
-    --shadow-lg: 0 2px 4px rgb(0 0 0 / 30%), 0 24px 60px rgb(0 0 0 / 40%);
+    --shadow: 0 10px 28px rgb(0 0 0 / 30%), inset 0 1px 0 var(--shine);
+    --shadow-lg: 0 24px 60px rgb(0 0 0 / 45%);
   }
 }
 
@@ -93,14 +112,22 @@ body {
   color: var(--ink);
   background: var(--bg);
   overflow-x: clip;
+  position: relative;
   /* Con i caratteri grandi del telefono una parola o un indirizzo lungo (goklient.app/account) va a capo invece di
      uscire dallo schermo. Agisce solo quando la parola non ci sta. */
   overflow-wrap: break-word;
 }
 
+/* La luce in cima a ogni pagina: passa anche sotto la barra e sfuma nel grigio caldo */
+body::before {
+  content: ''; position: absolute; inset: 0 0 auto; height: min(960px, 100%); z-index: -1; pointer-events: none;
+  background: var(--glow);
+  -webkit-mask-image: linear-gradient(#000 45%, transparent); mask-image: linear-gradient(#000 45%, transparent);
+}
+
 img, svg { max-width: 100%; height: auto; display: block; }
 
-h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 0.5em; letter-spacing: -0.02em; font-weight: 800; }
+h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 0.5em; letter-spacing: -0.024em; font-weight: var(--w-title); font-family: var(--font-title); }
 h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); }
 h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); letter-spacing: -0.01em; }
@@ -127,17 +154,22 @@ a:hover { color: var(--brand-ink); }
 .section { padding-block: clamp(56px, 9vw, 112px); }
 .section--tight { padding-block: clamp(40px, 6vw, 72px); }
 .section--alt { background: var(--surface-2); }
-.section--brand { background: linear-gradient(160deg, var(--mint), var(--sand)); }
+/* Fascia con la luce di fondo, sfumata sopra e sotto. In cima alla pagina la luce c'e' gia' (body::before). */
+.section--brand { position: relative; isolation: isolate; }
+.section--brand:not(:first-child)::before {
+  content: ''; position: absolute; inset: 0; z-index: -1; background: var(--glow);
+  -webkit-mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+  mask-image: linear-gradient(transparent, #000 22%, #000 78%, transparent);
+}
 
 .section-head { max-width: 760px; margin-bottom: clamp(28px, 4vw, 48px); }
 .section-head--center { margin-inline: auto; text-align: center; }
 
 .eyebrow {
-  display: inline-block; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.08em;
-  text-transform: uppercase; color: var(--brand-strong); margin-bottom: 0.75em;
+  display: inline-block; font-size: 1rem; font-weight: var(--w-strong); color: var(--brand-strong); margin-bottom: 0.75em;
 }
-/* Sul fondo menta/sabbia il turchese dei testi piccoli passa al tono piu' scuro (contrasto AA) */
-.section--brand .eyebrow, .section--brand .more summary { color: var(--brand-ink); }
+/* Sulle sfumature il turchese dei testi passa al tono piu' scuro (contrasto AA) */
+.section--brand .eyebrow, .section--brand .more summary, .section--brand a:not(.btn) { color: var(--brand-ink); }
 .lead { font-size: clamp(1.15rem, 2vw, 1.35rem); color: var(--ink-2); line-height: 1.55; }
 .muted { color: var(--ink-2); }
 .small { font-size: 0.95rem; color: var(--ink-3); }
@@ -178,7 +210,7 @@ a:hover { color: var(--brand-ink); }
 }
 
 .badge {
-  display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 700;
+  display: inline-flex; align-items: center; gap: 6px; font-size: 0.85rem; font-weight: 600;
   padding: 5px 12px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-ink);
 }
 
@@ -187,7 +219,7 @@ a:hover { color: var(--brand-ink); }
 .checks li { position: relative; padding-left: 34px; margin-bottom: 0.7em; }
 .checks li::before {
   content: ''; position: absolute; left: 0; top: 0.3em; width: 22px; height: 22px; border-radius: 50%;
-  background: var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230a7c76' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
+  background: var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308706a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
 @media (prefers-color-scheme: dark) {
   .checks li::before {
@@ -198,22 +230,22 @@ a:hover { color: var(--brand-ink); }
 .crosses { list-style: none; padding: 0; }
 .crosses li { position: relative; padding-left: 34px; margin-bottom: 0.7em; }
 .crosses li::before {
-  content: '–'; position: absolute; left: 6px; top: 0; font-weight: 800; color: var(--ink-3);
+  content: '–'; position: absolute; left: 6px; top: 0; font-weight: var(--w-strong); color: var(--ink-3);
 }
 
 /* ---------- Pulsanti ---------- */
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  min-height: 54px; padding: 0 28px; border-radius: 999px; font: inherit; font-weight: 800;
+  min-height: 54px; padding: 0 28px; border-radius: 999px; font: inherit; font-family: var(--font-title); font-weight: var(--w-strong);
   font-size: 1.05rem; text-decoration: none; border: 2px solid transparent; cursor: pointer;
   transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .btn:hover { transform: translateY(-1px); }
 .btn svg { width: 22px; height: 22px; flex: none; }
-.btn--primary { background: var(--brand-strong); color: var(--on-brand); box-shadow: 0 6px 18px rgb(10 124 118 / 28%); }
+.btn--primary { background: var(--brand-strong); color: var(--on-brand); box-shadow: 0 6px 18px rgb(8 112 106 / 24%); }
 .btn--primary:hover { background: var(--brand-ink); color: var(--on-brand); }
-.btn--ghost { background: var(--surface); color: var(--brand-strong); border-color: var(--brand-strong); }
+.btn--ghost { background: var(--surface); color: var(--brand-strong); border: 1.5px solid var(--brand-strong); }
 .btn--ghost:hover { background: var(--brand-soft); color: var(--brand-ink); }
 .btn--small { min-height: 44px; padding: 0 20px; font-size: 0.98rem; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
@@ -227,7 +259,7 @@ a:hover { color: var(--brand-ink); }
   padding: 0 22px;
 }
 .faq summary {
-  list-style: none; cursor: pointer; padding: 20px 36px 20px 0; font-weight: 700; position: relative;
+  list-style: none; cursor: pointer; padding: 20px 36px 20px 0; font-weight: 600; position: relative;
   font-size: 1.1rem;
 }
 .faq summary::-webkit-details-marker { display: none; }
@@ -246,7 +278,7 @@ a:hover { color: var(--brand-ink); }
 .more { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 8px; }
 .more summary {
   list-style: none; cursor: pointer; position: relative; padding: 14px 40px 14px 0; min-height: 52px;
-  font-weight: 800; color: var(--brand-strong);
+  font-weight: var(--w-strong); color: var(--brand-strong);
 }
 .more summary::-webkit-details-marker { display: none; }
 .more summary::after {
@@ -277,7 +309,7 @@ a:hover { color: var(--brand-ink); }
 .tessere li { margin: 0; min-width: 0; }
 .tessera {
   height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
-  padding: 20px 12px 18px; text-align: center; text-decoration: none; color: var(--ink); font-weight: 800;
+  padding: 20px 12px 18px; text-align: center; text-decoration: none; color: var(--ink); font-weight: var(--w-strong);
   line-height: 1.25; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
   box-shadow: var(--shadow); transition: transform 0.15s ease, border-color 0.15s ease;
 }
@@ -297,7 +329,7 @@ a:hover { color: var(--brand-ink); }
 .table-wrap { overflow-x: auto; border-radius: var(--radius-sm); border: 1px solid var(--line); }
 table { width: 100%; border-collapse: collapse; background: var(--surface); }
 th, td { text-align: left; padding: 14px 16px; border-bottom: 1px solid var(--line); vertical-align: top; }
-th { background: var(--surface-2); font-weight: 800; }
+th { background: var(--surface-2); font-weight: var(--w-strong); }
 tr:last-child td { border-bottom: 0; }
 
 /* Segnaposto per contenuti che arriveranno: visibili nel prototipo */
