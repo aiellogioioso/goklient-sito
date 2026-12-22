@@ -14,7 +14,7 @@ import { trovaFaq, faqHome, type Faq } from '../data/faq';
 const title = "goKlient - Clienti, proposte d'ordine e preventivi";
 // Scheda della societa' e dell'app per Google (piano SEO del 04/12/2026, nota 74 punto 7).
 // Solo dati gia' scritti sul sito: societa' e prezzi da config. Niente valutazioni o recensioni.
-const sitoHome = Astro.site ?? new URL('https://goklient.app');
+const sitoHome = Astro.site ?? new URL('https://www.goklient.app');
 const prezzoNum = (t: string) => t.replace(',', '.');
 // La sede si legge da config.societa.sede ("Via ..., 34070 Comune (GO)"): se cambia forma, l'indirizzo non compare.
 const sedeParti = config.societa?.sede.match(/^(.+), (\d{5}) (.+) \(([A-Z]{2})\)$/) ?? null;
