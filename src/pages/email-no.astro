@@ -7,7 +7,7 @@ import Base from '../layouts/Base.astro';
 // Server dell'app (lo stesso dell'abbonamento). Accetta solo richieste da goklient.app e dalle anteprime abilitate.
 const api = 'https://func-goklient-sync.azurewebsites.net/api/email-no';
 ---
-<Base title="Email sulla prova - goKlient" description="Non ricevere più le email di goKlient sulla prova e su come abbonarti." finalBlock={false} noindex>
+<Base title="Email sulla prova - goKlient" description="Non ricevere più da goKlient l'avviso di fine prova e gli inviti ad abbonarti." finalBlock={false} noindex>
   <section class="section en" data-api={api}>
     <div class="container container--narrow">
       <div class="card en-card">
@@ -16,15 +16,15 @@ const api = 'https://func-goklient-sync.azurewebsites.net/api/email-no';
         <p id="en-attesa" role="status">Un momento…</p>
 
         <div id="en-chiedi" hidden>
-          <p>Quando la prova sta per finire, o è finita, ti scriviamo per ricordartelo e per dirti come abbonarti.
-            Se non vuoi più ricevere queste email, premi il pulsante.</p>
-          <p>Gli avvisi sui tuoi dati, per esempio prima che i dati nel cloud vengano cancellati, continuano ad
-            arrivare: servono a proteggerli.</p>
-          <button type="button" class="btn btn--primary en-btn" id="en-conferma">Non voglio più ricevere queste email</button>
+          <p>Quando la prova sta per finire ti scriviamo per ricordartelo, e nelle nostre email ti diciamo anche come
+            abbonarti. Se non vuoi più ricevere questo avviso e questi inviti, premi il pulsante.</p>
+          <p>Gli avvisi sui tuoi dati continuano ad arrivare, compreso quello di fine prova, senza inviti ad abbonarti:
+            servono a proteggerli.</p>
+          <button type="button" class="btn btn--primary en-btn" id="en-conferma">Non voglio più ricevere questi inviti</button>
         </div>
 
         <div id="en-fatto" role="status" hidden>
-          <p><strong>Fatto: non ti scriveremo più per la prova o per abbonarti.</strong></p>
+          <p><strong>Fatto: non ti scriveremo più per ricordarti la fine della prova e per invitarti ad abbonarti.</strong></p>
           <p>Gli avvisi sui tuoi dati continuano ad arrivare.</p>
         </div>
 
@@ -74,7 +74,7 @@ const api = 'https://func-goklient-sync.azurewebsites.net/api/email-no';
     b.textContent = 'Un momento…';
     await chiama('POST');
     b.disabled = false;
-    b.textContent = 'Non voglio più ricevere queste email';
+    b.textContent = 'Non voglio più ricevere questi inviti';
   });
 
   if (!a || !f) mostra('en-non-valido');
