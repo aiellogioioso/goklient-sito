@@ -8,7 +8,7 @@ import DownloadButtons from '../components/DownloadButtons.astro';
 import Icon from '../components/Icon.astro';
 import Testimonianze from '../components/Testimonianze.astro';
 import { config, testoWindows, rigaRequisiti } from '../config';
-import { via } from '../distribuzione';
+import { via, inAttesa, etichetta } from '../distribuzione';
 import { mestieri } from '../data/mestieri';
 import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
@@ -175,8 +175,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <div class="hero__cta">
           {via === 'play'
             ? <a class="btn btn--primary hero__btn" href={config.googlePlayUrl}>Scarica goKlient e provala gratis</a>
-            : <a class="btn btn--primary hero__btn" href="/scarica"><Icon name="scarica" /> Scarica goKlient e provala gratis</a>}
-          <p class="small hero__cta-note">Subito la demo, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
+            : <a class="btn btn--primary hero__btn" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient e provala gratis')}</a>}
+          <p class="small hero__cta-note">{inAttesa ? 'Quando arriva: subito la demo' : 'Subito la demo'}, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
           {/* Prezzo in vista (revisione del 17/12/2026): stessi numeri di /prezzi, letti da config.prezzi */}
           <p class="hero__price">
             Dopo la prova: <strong>{config.prezzi.mensile.imponibile} euro + IVA al mese</strong> ({config.prezzi.mensile.ivato} euro
@@ -470,7 +470,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           </p>
         </div>
         <div class="btn-row demo-btn">
-          <a class="btn btn--primary" href="/scarica"><Icon name="scarica" /> Scarica e prova la demo</a>
+          <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica e prova la demo')}</a>
         </div>
       </div>
       <div class="demo-fig">
@@ -511,7 +511,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     <div class="container">
       <div class="close">
         <h2 id="close-title">Vicino ai tuoi clienti.</h2>
-        <p class="lead close__sub">Scarica goKlient e prova la dimostrazione del tuo mestiere.</p>
+        <p class="lead close__sub">{inAttesa ? 'goKlient arriva presto su Google Play, con la dimostrazione del tuo mestiere.' : 'Scarica goKlient e prova la dimostrazione del tuo mestiere.'}</p>
         <div class="close__row">
           <DownloadButtons showNote={false} />
         </div>

@@ -14,3 +14,8 @@ const { googlePlay, googlePlayUrl, apk } = config as { googlePlay: boolean; goog
 
 export const via: Via =
   googlePlay && googlePlayUrl ? 'play' : existsSync(join(process.cwd(), 'public', apk.url)) ? 'apk' : 'attesa';
+
+// Finche' l'app non si puo' scaricare, i pulsanti che portano a /scarica dicono "Presto su Google Play" (Rosso,
+// 22/12/2026): un "Scarica" che non scarica faceva girare in tondo. Al lancio ognuno torna alla sua scritta da solo.
+export const inAttesa = via === 'attesa';
+export const etichetta = (testo: string) => (inAttesa ? 'Presto su Google Play' : testo);

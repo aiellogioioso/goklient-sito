@@ -2,6 +2,7 @@
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { menu } from '../config';
+import { inAttesa, etichetta } from '../distribuzione';
 const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
@@ -13,7 +14,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       <ul>
         {menu.map((m) => <li><a href={m.href} aria-current={isActive(m.href) ? 'page' : undefined}>{m.label}</a></li>)}
       </ul>
-      <a class="btn btn--primary btn--small" href="/scarica"><Icon name="scarica" size={20} /> Scarica</a>
+      <a class="btn btn--primary btn--small" href="/scarica">{!inAttesa && <Icon name="scarica" size={20} />} {etichetta('Scarica')}</a>
     </nav>
 
     <details class="nav-mobile">
@@ -23,7 +24,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
           <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
           {menu.map((m) => <li><a href={m.href} aria-current={isActive(m.href) ? 'page' : undefined}>{m.label}</a></li>)}
         </ul>
-        <a class="btn btn--primary" href="/scarica"><Icon name="scarica" /> Scarica goKlient</a>
+        <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient')}</a>
       </nav>
     </details>
   </div>
@@ -65,7 +66,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
   .nav-desktop { display: none; align-items: center; gap: 20px; }
   .nav-desktop ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
-  .nav-desktop li { margin: 0; white-space: nowrap; }
+  .nav-desktop li { margin: 0; }
+  .nav-desktop li, .nav-desktop .btn { white-space: nowrap; }
   .nav-desktop ul a {
     display: block; padding: 10px 12px; border-radius: 999px; text-decoration: none; color: var(--ink);
     font-weight: 600; font-size: 1rem;
@@ -119,7 +121,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   }
 
   /* In em: con i caratteri ingranditi dal browser si passa al menu compatto invece di andare su piu' righe */
-  @media (min-width: 68.75em) {
+  @media (min-width: 73.75em) {
     .nav-desktop { display: flex; }
     .nav-mobile { display: none; }
   }

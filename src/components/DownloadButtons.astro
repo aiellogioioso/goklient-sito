@@ -2,7 +2,7 @@
 // Pulsanti di scaricamento: portano a /scarica, oppure a Google Play quando l'app c'e' (src/distribuzione.ts).
 import Icon from './Icon.astro';
 import { config, rigaRequisiti } from '../config';
-import { via } from '../distribuzione';
+import { via, inAttesa, etichetta } from '../distribuzione';
 interface Props { secondary?: { href: string; label: string } | null; showNote?: boolean }
 const { secondary = null, showNote = true } = Astro.props;
 ---
@@ -10,7 +10,7 @@ const { secondary = null, showNote = true } = Astro.props;
   <div class="btn-row">
     {via === 'play'
       ? <a class="btn btn--primary" href={config.googlePlayUrl}>Scarica da Google Play</a>
-      : <a class="btn btn--primary" href="/scarica"><Icon name="scarica" /> Scarica goKlient</a>}
+      : <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient')}</a>}
     {secondary && <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>}
   </div>
   {showNote && <p class="small dl__note">{rigaRequisiti}</p>}

@@ -5,6 +5,7 @@ import SceltaMestiere from '../components/SceltaMestiere.astro';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { config } from '../config';
+import { inAttesa, etichetta } from '../distribuzione';
 
 const p = config.prezzi;
 const title = `Prezzi di goKlient: ${p.mensile.imponibile} euro + IVA al mese, prova gratis`;
@@ -56,7 +57,7 @@ const fraseWindows = config.windowsDisponibile
         </p>
 
         <div class="plan__cta">
-          <a class="btn btn--primary plan__btn" href="/scarica"><Icon name="scarica" /> Prova gratis per {p.giorniProva} giorni</a>
+          <a class="btn btn--primary plan__btn" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta(`Prova gratis per ${p.giorniProva} giorni`)}</a>
           <p class="small">Dal sito la prova non chiede la carta.</p>
         </div>
 
