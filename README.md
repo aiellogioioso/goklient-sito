@@ -35,6 +35,8 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
 
 ## Anteprima e lancio
 
+- A volte Netlify costruisce l'anteprima di una PR dal commit precedente e la dà per riuscita: dopo un push apri una pagina
+  e controlla che la modifica ci sia davvero.
 - Finché `config.anteprima` è `true` nessuna pagina va su Google: meta robots `noindex` in ogni pagina, `robots.txt`
   che blocca tutto e, scritto dalla build, il file `dist/_headers` con `X-Robots-Tag: noindex, nofollow`
   (vedi `astro.config.mjs`). Sulle anteprime delle PR Netlify aggiunge anche un suo `noindex`.
