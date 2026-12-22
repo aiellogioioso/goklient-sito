@@ -125,7 +125,8 @@ Schermate (`schermate/`, circa 720 px di larghezza, barra di stato e pulsanti di
 Mestieri: `mestieri/<chiave>.svg` (stemma del mestiere, 25, per le tessere) e, come immagine di apertura di ogni
 pagina di mestiere, la lettera vera della demo `lettere/<chiave>.webp` (1000×1395, 25, con la foto del mestiere
 dentro; decisione di Eugenio del 19/11/2026). Le lettere le prepara la sessione dell'app (repository dell'app,
-`_docs/_img_settori/lettere_sito/`, script `_docs/gen_lettere_sito.py`). Crediti delle foto in
+`_docs/_img_settori/lettere_sito/`, script `_docs/gen_lettere_sito.py`). Da rigenerare: in quasi tutte
+lo stemma è allargato in modo diverso (molto in sport, estetica, vivai e stampa; giusto in casa). Crediti delle foto in
 [CREDITI_FOTO.md](CREDITI_FOTO.md). I disegni `scene/<chiave>.svg` restano come ripiego. Chiavi: agente, aceto, agri, auto, birra,
 caffe, ceramica, conserve, distilleria, dolci, elettricisti, erbe, fiori, formaggi, impianti, legno, miele, olio, pesca,
 salumi, sport, stampa, verde, vino, vivai.
