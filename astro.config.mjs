@@ -21,7 +21,7 @@ const intestazioniAnteprima = {
 // Indirizzi senza barra finale: /privacy, /elimina-account, /condizioni
 // sono gia' comunicati a Google Play e non devono cambiare.
 export default defineConfig({
-  site: 'https://goklient.app',
+  site: 'https://www.goklient.app',
   trailingSlash: 'never',
   build: { format: 'file' },
   integrations: [intestazioniAnteprima],
