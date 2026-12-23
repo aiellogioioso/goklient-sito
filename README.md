@@ -35,6 +35,8 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
 
 ## Anteprima e lancio
 
+- A volte Netlify costruisce l'anteprima di una PR dal commit precedente e la dà per riuscita: dopo un push apri una pagina
+  e controlla che la modifica ci sia davvero.
 - Finché `config.anteprima` è `true` nessuna pagina va su Google: meta robots `noindex` in ogni pagina, `robots.txt`
   che blocca tutto e, scritto dalla build, il file `dist/_headers` con `X-Robots-Tag: noindex, nofollow`
   (vedi `astro.config.mjs`). Sulle anteprime delle PR Netlify aggiunge anche un suo `noindex`.
@@ -42,8 +44,9 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
   `_headers`, e `robots.txt` indica la mappa del sito `sitemap.xml` (generata da `src/pages/sitemap.xml.ts`).
   Poi controllare con `curl -I https://goklient.app/` che non ci sia `X-Robots-Tag` e inviare la sitemap a Google
   Search Console.
-- Il pulsante "Scarica goKlient per Android" compare da solo quando il file indicato in `config.apk.url`
-  (oggi `/scarica/goklient.apk`) esiste in `public/`. Finché manca, al suo posto c'è un segnaposto.
+- La pagina Scarica, i pulsanti e la domanda "Come installo goKlient" cambiano da soli (`src/distribuzione.ts`):
+  con `config.googlePlay: true` **e** `config.googlePlayUrl` compilato mandano a Google Play; altrimenti, se il file di
+  `config.apk.url` esiste in `public/`, propongono il file; altrimenti dicono che l'app arriverà su Google Play.
 - Cache (`netlify.toml`): `/_astro/*` per un anno, perché i nomi hanno l'impronta; `/img/*` per un giorno. Chi
   sostituisce un'immagine tenendo lo stesso nome la vede aggiornata entro un giorno: per vederla subito, cambiare nome.
 - `public/og.png` è l'immagine che compare quando si condivide un link (WhatsApp, Facebook): 1200×630.
@@ -58,12 +61,18 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
 - Cloud: **non** scrivere che i dati sono "cifrati con la tua chiave" o "cifrati sull'apparecchio prima dell'invio".
 - Telefono prima di tutto: in alto il testo "Breve", sotto i dettagli ("Completo"). Caratteri grandi, pulsanti larghi.
 - Un'azione principale per pagina: **Scarica goKlient** (porta a `/scarica`).
+  Finché l'app non si può scaricare, `etichetta()` in `src/distribuzione.ts` fa dire a questi pulsanti "Presto su Google Play":
+  un pulsante nuovo verso `/scarica` deve usarla, senza scrivere "Scarica" a mano.
 - Le parti tra parentesi quadre del brief ([...]) sono segnaposto: si mostrano con la classe `.placeholder`.
 
 ## Componenti
 
 - `Base.astro` – layout: `<Base title="..." description="...">`. Aggiunge da solo intestazione, blocco finale e piè di pagina.
-- `PhoneFrame.astro` – cornice neutra per una schermata: `<PhoneFrame src="/img/schermate/p2-evento-preventivo.webp" alt="..." width={720} height={1407} />`.
+- `PhoneFrame.astro` – cornice neutra per una schermata: `<PhoneFrame src="/img/schermate/p2-evento-preventivo.webp" alt="..." />`: misure e colori li legge dal file, e aggiunge `?v=` così il browser non mostra una versione vecchia (`src/schermate.ts`).
+  I telefoni del sito sono **tutti uguali**: stessa cornice, stessa larghezza (`--telefono` in `global.css`), schermata sempre
+  700×1330 (la build si ferma se il formato è un altro). Un ritaglio più corto si mostra senza telefono attorno
+  (`cornice: false` nelle domande frequenti). Prima di mettere una schermata nel repo: via la barra dei pulsanti di Android,
+  le righe a metà, le strisce chiare e i doppi contorni ai lati e sotto la barra verde; niente schermate mezze vuote.
 - `DownloadButtons.astro` – pulsante Scarica (APK oggi, Google Play domani) + riga dei requisiti. Prop `secondary={{href, label}}`.
 - `Icon.astro` – icone a linea: clienti, scadenze, ordini, preventivi, email, offline, sync, lucchetto, copia, telefono,
   tablet, computer, scarica, aiuto, testo, mestiere, demo, freccia, spunta, libro, video, persona, cestino.
@@ -74,38 +83,65 @@ Classi CSS comuni (in `global.css`): `container`, `container--narrow`, `section`
 `split`, `split--reverse`, `stack`, `card`, `icon-dot`, `note`, `badge`, `checks`, `crosses`, `btn btn--primary|btn--ghost|btn--small`,
 `btn-row`, `faq` (con `<details><summary>…</summary><div>…</div></details>`), `table-wrap`, `placeholder`.
 
+## Stile (allineato all'app "Liquid Glass", 22/12/2026)
+
+- Colori, raggi, ombre, pesi e luce di fondo sono variabili in cima a `global.css`: nelle pagine si usano quelle, mai
+  un colore o un `font-weight: 800` scritto a mano. Un solo accento, il turchese; il resto è neutro.
+- Titoli e pulsanti in Manrope (`--font-title`, come nell'app), testi nel carattere di sistema (`--font`).
+- `--surface` e `--surface-2` sono **traslucidi**: dove sotto passa del testo serve `--surface-solid`.
+- `--glow` ha già dentro una grana leggerissima (`img/grana-*.png`): senza, le sfumature mostrano anelli concentrici.
+  Se un riquadro con `--glow` ha un bordo traslucido, aggiungi `background-origin: border-box`.
+- Lo spazio sotto l'intestazione per ancore e tasto Tab è `scroll-padding-top` su `html`: niente `scroll-margin-top`.
+- Astro toglie lo spazio fra un a capo e un tag (`testo` a capo `<a>`): si scrive `{' '}` a fine riga.
+- `backdrop-filter` solo nella barra in alto. Le schede stanno su una sfumatura: la sfocatura non si vedrebbe.
+
 ## Immagini disponibili (`public/img/`)
 
-Schermate (`schermate/`, 720 px di larghezza, barra di stato già tolta):
+Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e pulsanti di Android già tolti; gli originali interi sono nella storia di git prima del 22/12/2026):
 
 | File | Altezza | Che cosa mostra | Stato |
 | --- | --- | --- | --- |
 | `p1-mia-azienda.webp` | 1407 | Altro > La mia azienda (parte bassa: IVA, frase, condizioni) | definitiva |
-| `p2-evento-preventivo.webp` | 1407 | Evento con 2 prodotti, pulsanti "Prodotto +" e "Preventivo" | definitiva |
-| `p3-foglio-bozza.webp` | 1407 | Preventivo in bozza con intestazione dell'azienda inventata | definitiva |
-| `p4-preventivo-numerato.webp` | 1407 | Preventivo numerato 2026/021 | definitiva |
-| `p4b-revisione.webp` | 1407 | Revisione con la lettera (2026/017a) | definitiva |
+| `p2-evento-preventivo.webp` | 1330 | Evento con 2 prodotti, pulsanti "Prodotto +" e "Preventivo" | definitiva |
+| `p3-foglio-bozza.webp` | 1330 | Preventivo in bozza con intestazione dell'azienda inventata | definitiva |
+| `p4-preventivo-numerato.webp` | 1330 | Preventivo numerato 2026/021 | definitiva |
+| `p4b-revisione.webp` | 1330 | Revisione con la lettera (2026/017a) | definitiva |
 | `p5-elenco-preventivi.webp` | 1065 | Altro > Preventivi | definitiva |
-| `p6-contatti-badge.webp` | 771 | Lista contatti con le "P" | definitiva |
-| `f16-esportazione.webp` | 1407 | Gestione archivi > Esportazione | definitiva |
-| `f16b-avviso-copia.webp` | 1407 | Avviso "portala anche fuori" | definitiva |
-| `e1-elimina-account.webp` | 528 | Comando "Elimina account goKlient" (solo la scheda, senza cornice) | definitiva |
+| `p6-contatti-badge.webp` | 1330 | Lista contatti con le "P" | definitiva |
+| `f16-esportazione.webp` | 1330 | Gestione archivi > Esportazione | definitiva |
+| `f16b-avviso-copia.webp` | 1330 | Avviso "portala anche fuori" | definitiva |
+| `e1-elimina-account.webp` | 485 | Comando "Elimina account goKlient" (solo la scheda, senza cornice) | definitiva |
 | `h1-home-provvisoria.webp` | 1488 | Home chiara | PROVVISORIA (versione con R, numeri di prova) |
+| `h1-home-demo.webp` | 1330 | Home chiara dai contatori in giù, archivio della dimostrazione | PROVVISORIA |
+| `h1-contatti-demo.webp` | 1330 | Lista contatti della dimostrazione | PROVVISORIA (filtro a destra tagliato dall'app) |
 | `h13-home-scura-provvisoria.webp` | 1488 | Home scura | PROVVISORIA |
-| `f1-scelta-tipologia.webp` | 1488 | "Scegli i tuoi tipi" | provvisoria pulita |
-| `f1-scelta-mestieri.webp` | 1488 | Scelta del mestiere | provvisoria pulita |
-| `f12-destinatari.webp` | 1488 | Email, passo 1: i quattro modi di scegliere i destinatari | provvisoria pulita |
-| `f6-importazione.webp` | 1488 | Importazione (rubrica, Excel, biglietto) | provvisoria pulita |
-| `f20-aspetto.webp` | 1488 | Menu dell'aspetto (tre tinte) | provvisoria pulita |
-| `azzera-archivi.webp` | 1488 | Azzera archivi | provvisoria pulita |
+| `f1-scelta-tipologia.webp` | 1330 | "Scegli i tuoi tipi" | provvisoria pulita |
+| `f1-scelta-mestieri.webp` | 1488 | Scelta del mestiere | non usarla: elenco a metà scorrimento |
+| `f12-destinatari.webp` | 790 | Email, passo 1: i quattro modi di scegliere i destinatari | provvisoria pulita |
+| `f6-importazione.webp` | 1330 | Importazione (rubrica, Excel, biglietto) | provvisoria pulita |
+| `f20-aspetto.webp` | 1330 | Menu dell'aspetto (tre tinte) | provvisoria pulita |
+| `azzera-archivi.webp` | 1330 | Azzera archivi | provvisoria pulita |
 | `f4-citta-estera.webp` | 1336 | Città estera compilata da sola | provvisoria pulita |
-| `h8-demo-25-mestieri.webp` | 1488 | Dimostrazione: griglia dei mestieri | provvisoria pulita |
-| `h12-demo-due-mestieri.webp` | 1488 | Dimostrazione: due mestieri scelti | provvisoria pulita |
+| `h8-demo-25-mestieri.webp` | 1330 | Dimostrazione: griglia dei mestieri | provvisoria pulita |
+| `h12-demo-due-mestieri.webp` | 1488 | Dimostrazione: due mestieri scelti | non usarla: prima fila di tessere tagliata |
+
+**Schermate composte** (22/12/2026, decisione di Giovanni): completate con parti vere di altre schermate dell'app, in attesa delle
+catture nuove a tutto schermo. Vanno sostituite appena arrivano.
+
+- `h1-contatti-demo`: tolta una riga intera e quella a metà.
+- `p6-contatti-badge`: ultime due righe, comandi e barra in basso da `h1-contatti-demo`.
+- `p4b-revisione`: tolta la riga di testo a metà; tabella da `p2-evento-preventivo`, col totale della revisione.
+- `h1-home-demo`: scheda "Le tue email" e barra in basso da `h1-home-provvisoria`.
+- `f1-scelta-tipologia`: tolta la voce a metà in fondo.
+- `h8-demo-25-mestieri`: tolte le tessere a metà in fondo.
+- `f6-importazione`: tolta la voce a metà in fondo.
+- `p2-evento-preventivo`: allungato il fondo.
 
 Mestieri: `mestieri/<chiave>.svg` (stemma del mestiere, 25, per le tessere) e, come immagine di apertura di ogni
 pagina di mestiere, la lettera vera della demo `lettere/<chiave>.webp` (1000×1395, 25, con la foto del mestiere
 dentro; decisione di Eugenio del 19/11/2026). Le lettere le prepara la sessione dell'app (repository dell'app,
-`_docs/_img_settori/lettere_sito/`, script `_docs/gen_lettere_sito.py`). Crediti delle foto in
+`_docs/_img_settori/lettere_sito/`, script `_docs/gen_lettere_sito.py`). Da rigenerare: in quasi tutte
+lo stemma è allargato in modo diverso (molto in sport, estetica, vivai e stampa; giusto in casa). Crediti delle foto in
 [CREDITI_FOTO.md](CREDITI_FOTO.md). I disegni `scene/<chiave>.svg` restano come ripiego. Chiavi: agente, aceto, agri, auto, birra,
 caffe, ceramica, conserve, distilleria, dolci, elettricisti, erbe, fiori, formaggi, impianti, legno, miele, olio, pesca,
 salumi, sport, stampa, verde, vino, vivai.

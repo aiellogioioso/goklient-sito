@@ -14,6 +14,7 @@ const api = 'https://func-goklient-sync.azurewebsites.net/api/email-no';
         <h1 id="en-titolo">Le email sulla prova</h1>
 
         <p id="en-attesa" role="status">Un momento…</p>
+        <noscript><p>Questa pagina ha bisogno di JavaScript. Se non puoi attivarlo, <a href="/assistenza">scrivi all'assistenza</a>.</p></noscript>
 
         <div id="en-chiedi" hidden>
           <p>Quando la prova sta per finire ti scriviamo per ricordartelo, e nelle nostre email ti diciamo anche come
@@ -29,12 +30,14 @@ const api = 'https://func-goklient-sync.azurewebsites.net/api/email-no';
         </div>
 
         <div id="en-non-valido" role="alert" hidden>
-          <p>Il collegamento non è valido. Apri quello dell'ultima email ricevuta oppure
+          <p>Il collegamento non è valido. Apri quello dell'ultima email ricevuta oppure{' '}
             <a href="/assistenza">scrivi all'assistenza</a>.</p>
         </div>
 
         <div id="en-riprova" role="alert" hidden>
-          <p>In questo momento non riusciamo a completare la richiesta. Riprova più tardi.</p>
+          <p>In questo momento non riusciamo a completare la richiesta. Riprova fra poco oppure{' '}
+            <a href="/assistenza">scrivi all'assistenza</a>.</p>
+          <button type="button" class="btn btn--ghost en-btn" id="en-ancora">Riprova</button>
         </div>
       </div>
     </div>
@@ -76,6 +79,8 @@ const api = 'https://func-goklient-sync.azurewebsites.net/api/email-no';
     b.disabled = false;
     b.textContent = 'Non voglio più ricevere questi inviti';
   });
+
+  $('en-ancora').addEventListener('click', () => location.reload());
 
   if (!a || !f) mostra('en-non-valido');
   else chiama('GET');

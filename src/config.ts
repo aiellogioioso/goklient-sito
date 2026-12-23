@@ -56,7 +56,7 @@ export const config = {
     partitaIva: '01294300312',
     codiceFiscale: '01294300312',
     rea: 'GO\u2011218723', // trattino che non va a capo
-    capitale: '€ 10.000,00 (versato € 2.500,00)',
+    capitale: '€\u00a010.000,00 (versato €\u00a02.500,00)',
     pec: 'goklientsrl@pec.it',
     // Numero della societa' (nota 129 dell'app, 19/12/2026): dato della societa', non canale di assistenza.
     telefono: '+39 375 8710992',
