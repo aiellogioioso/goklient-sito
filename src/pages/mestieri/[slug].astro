@@ -1,5 +1,6 @@
 ---
 // Pagina di settore: una sola pagina modello genera le 25 pagine (struttura a-h, sez. 5 del brief; testi: parte C).
+import { inAttesa, etichetta } from '../../distribuzione';
 import Base from '../../layouts/Base.astro';
 import DownloadButtons from '../../components/DownloadButtons.astro';
 import PhoneFrame from '../../components/PhoneFrame.astro';
@@ -47,7 +48,7 @@ const alt = `Una delle tre lettere che la demo prepara per ${m.nome}: intestazio
 
 const vicini = m.vicini.map(perKey);
 // Percorso Home > Mestieri > questo mestiere, per i risultati di Google (piano SEO del 04/12/2026, nota 74 punto 7).
-const sito = Astro.site ?? new URL('https://goklient.app');
+const sito = Astro.site ?? new URL('https://www.goklient.app');
 const percorso = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'BreadcrumbList',
@@ -177,7 +178,7 @@ const testimonianze = config.testimonianze.filter((t) =>
         ))}
       </ul>
       {inPiu && (
-        <p class="note s-inpiu"><strong>In più:</strong> {inPiu}</p>
+        <p class="note s-inpiu"><strong>In più:</strong> {inPiu.replace(/([^.!?])$/, '$1.')}</p>
       )}
     </div>
   </section>
@@ -220,16 +221,14 @@ const testimonianze = config.testimonianze.filter((t) =>
         </p>
         <p class="small">Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi.</p>
         <div class="btn-row s-demo-btn">
-          <a class="btn btn--primary" href="/scarica"><Icon name="demo" /> Prova la demo per {m.tessera}</a>
+          <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="demo" />} {etichetta(`Prova la demo per ${m.tessera}`)}</a>
         </div>
         <p class="small">{rigaRequisiti}</p>
       </div>
       <div class="demo__img">
         <PhoneFrame
-          src="/img/schermate/h12-demo-due-mestieri.webp"
-          alt="La scelta dei mestieri nella dimostrazione di goKlient sul telefono, con due mestieri selezionati"
-          width={720}
-          height={1488}
+          src="/img/schermate/h8-demo-25-mestieri.webp"
+          alt="La scelta dei mestieri nella dimostrazione di goKlient sul telefono: una tessera per ogni mestiere"
         />
       </div>
     </div>
@@ -242,7 +241,7 @@ const testimonianze = config.testimonianze.filter((t) =>
         <h2 id="vicini-titolo">Altri mestieri vicini</h2>
         <a class="vicini__tutti" href="/mestieri">Tutti i 28 mestieri <Icon name="freccia" size={20} /></a>
       </div>
-      <ul class="tessere">
+      <ul class="tessere tessere--vicini">
         {vicini.map((v) => (
           <li>
             <a class="tessera" href={`/mestieri/${v.slug}`}>
@@ -259,7 +258,7 @@ const testimonianze = config.testimonianze.filter((t) =>
 <style>
   /* a. Apertura */
   .s-hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
-  .s-breve { font-size: 1.2rem; font-weight: 700; color: var(--ink); }
+  .s-breve { font-size: 1.2rem; font-weight: 600; color: var(--ink); }
   .s-more { margin: 0 0 28px; }
   .s-testi__h { text-align: center; }
   /* La lettera della demo, come un foglio appoggiato */
@@ -268,7 +267,6 @@ const testimonianze = config.testimonianze.filter((t) =>
     display: block; background: #fff; border-radius: 6px; box-shadow: var(--shadow-lg); overflow: hidden;
     transform: rotate(1.2deg); cursor: zoom-in;
   }
-  .scena__foglio:focus-visible { outline: 3px solid var(--brand); outline-offset: 4px; }
   .scena__foglio img { display: block; width: 100%; height: auto; }
   .scena figcaption { margin: 16px 4px 0; text-align: center; color: var(--ink-2); }
   @media (max-width: 899px) { .scena { max-width: min(380px, 86vw); } .scena__foglio { transform: none; } }
@@ -285,7 +283,11 @@ const testimonianze = config.testimonianze.filter((t) =>
 
   /* c. Scadenze */
   .scadenze { list-style: none; padding: 0; margin: 0; }
+  /* Le schede che avanzano nell'ultima riga stanno al centro, mai una sola a sinistra */
+  @media (min-width: 640px) { .scadenze { --col: 2; --gap: clamp(16px, 2.5vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; } .scadenza { flex: 0 1 calc((100% - (var(--col) - 1) * var(--gap)) / var(--col)); } }
+  @media (min-width: 860px) { .scadenze { --col: 3; } }
   .scadenza { margin: 0; display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; }
+  .scadenza > div { min-width: 0; overflow-wrap: anywhere; }
   .scadenza h3 { font-size: 1.15rem; margin: 2px 0 0.3em; }
   .scadenza__icon {
     flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
@@ -296,7 +298,7 @@ const testimonianze = config.testimonianze.filter((t) =>
   /* d-e. Listino e ordini */
   .h-card { font-size: clamp(1.4rem, 2.6vw, 1.8rem); }
   .etichetta {
-    margin: 18px 0 10px; font-size: 0.85rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+    margin: 18px 0 10px; font-size: 0.85rem; font-weight: var(--w-strong); letter-spacing: 0.06em; text-transform: uppercase;
     color: var(--ink-3);
   }
   .esempi { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 8px; }
@@ -309,28 +311,32 @@ const testimonianze = config.testimonianze.filter((t) =>
   /* f. Lettere: tre fogli di carta */
   .fogli {
     list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(20px, 3vw, 32px);
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+    grid-template-columns: minmax(0, 1fr);
   }
+  @media (min-width: 820px) { .fogli { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .foglio {
     margin: 0; position: relative; min-height: 240px; padding: 26px 26px 30px; background: var(--surface);
     border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow);
+    /* Angolo piegato: il foglio e' tagliato in diagonale, il triangolo e' il risvolto */
+    clip-path: polygon(-40px -40px, calc(100% - 30px) -40px, calc(100% - 30px) 0, 100% 30px, calc(100% + 40px) 30px, calc(100% + 40px) calc(100% + 60px), -40px calc(100% + 60px));
   }
   .foglio::after {
-    content: ''; position: absolute; top: -1px; right: -1px; width: 30px; height: 30px;
-    background: linear-gradient(225deg, var(--surface-2) 50%, var(--line) 50%); border-bottom-left-radius: 6px;
+    content: ''; position: absolute; top: -1px; right: -1px; width: 31px; height: 31px;
+    background: linear-gradient(45deg, var(--brand-soft) 50%, transparent 50%); border-bottom-left-radius: 6px;
   }
   @media (min-width: 900px) {
     .foglio:nth-child(1) { transform: rotate(-1.2deg); }
     .foglio:nth-child(3) { transform: rotate(1deg); }
   }
   .foglio__testata {
-    display: flex; align-items: center; gap: 8px; font-size: 0.8rem; font-weight: 800; letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: var(--w-strong); letter-spacing: 0.06em;
     text-transform: uppercase; color: var(--brand-strong); padding-bottom: 14px; margin-bottom: 18px;
     border-bottom: 2px solid var(--brand-soft);
   }
+  .foglio__testata :global(svg) { flex: none; }
   .foglio h3 { font-size: 1.25rem; margin-bottom: 18px; }
   .foglio__righe { display: grid; gap: 10px; }
-  .foglio__righe span { display: block; height: 8px; border-radius: 4px; background: var(--surface-2); border: 1px solid var(--line); }
+  .foglio__righe span { display: block; height: 8px; border-radius: 4px; background: var(--line); }
   .foglio__righe span:nth-child(2) { width: 92%; }
   .foglio__righe span:nth-child(4) { width: 85%; }
   .foglio__righe span:nth-child(5) { width: 55%; }
@@ -338,7 +344,6 @@ const testimonianze = config.testimonianze.filter((t) =>
 
   /* g. Demo */
   .s-demo-btn { margin: 24px 0 14px; }
-  .demo__img :global(.device) { max-width: min(260px, 62vw); }
 
   /* h. Vicini */
   .vicini__head {
@@ -346,7 +351,7 @@ const testimonianze = config.testimonianze.filter((t) =>
     margin-bottom: 22px;
   }
   .vicini__head h2 { margin: 0; }
-  .vicini__tutti { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; min-height: 44px; }
+  .vicini__tutti { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--w-strong); min-height: 44px; }
   .vicini__tutti :global(svg) { display: inline; }
   /* .tessere / .tessera: global.css */
 </style>

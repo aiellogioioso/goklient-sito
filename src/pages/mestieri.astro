@@ -28,8 +28,6 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
         <PhoneFrame
           src="/img/schermate/h8-demo-25-mestieri.webp"
           alt="La griglia dei mestieri nella dimostrazione di goKlient, sul telefono: ogni mestiere ha la sua tessera con lo stemma"
-          width={720}
-          height={1488}
         />
       </div>
     </div>
@@ -105,8 +103,6 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
         <PhoneFrame
           src="/img/schermate/f1-scelta-tipologia.webp"
           alt="La schermata «Scegli i tuoi tipi» di goKlient sul telefono, dove si sceglie se partire dalle tipologie standard o da un mestiere"
-          width={720}
-          height={1488}
         />
       </div>
     </div>
@@ -129,9 +125,8 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
   }
   .passi li::before {
     content: counter(passo); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%;
-    display: grid; place-items: center; background: var(--brand-strong); color: var(--on-brand); font-weight: 800;
+    display: grid; place-items: center; background: var(--brand-strong); color: var(--on-brand); font-weight: var(--w-strong);
   }
   .passi strong { color: var(--ink); }
   .passi__badges { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-  .manca__img :global(.device) { max-width: min(280px, 62vw); }
 </style>

@@ -30,7 +30,8 @@ const ogImage = new URL('/og.png', Astro.site);
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#0f9e97" />
+    <meta name="theme-color" content="#f1f0ed" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b0c0e" media="(prefers-color-scheme: dark)" />
     {(noindex || config.anteprima) && <meta name="robots" content="noindex, nofollow" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="it_IT" />
@@ -53,10 +54,11 @@ const ogImage = new URL('/og.png', Astro.site);
     {finalBlock && <FinalBlock />}
     <Footer />
     <script is:inline>
-      // Testi "Completo" (details.more): sul telefono restano chiusi, dal computer si aprono da soli.
+      // Testi "Completo" (details.more): restano chiusi anche dal computer (revisione del 17/12/2026: aperti tutti
+      // facevano un muro di testo). Dal computer si apre da solo solo quello segnato con data-apri-computer.
       (function () {
         if (window.matchMedia && window.matchMedia('(min-width: 900px)').matches) {
-          document.querySelectorAll('details.more').forEach(function (d) { d.open = true; });
+          document.querySelectorAll('details.more[data-apri-computer]').forEach(function (d) { d.open = true; });
         }
       })();
     </script>
