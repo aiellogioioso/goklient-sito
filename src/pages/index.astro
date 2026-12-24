@@ -207,6 +207,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <PhoneFrame
             src="/img/schermate/h1-contatti-demo.webp"
             alt="La lista dei contatti della dimostrazione, con la ricerca e i filtri per tipo di cliente."
+            eager
           />
           <figcaption>I tuoi clienti</figcaption>
         </figure>
@@ -214,6 +215,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <PhoneFrame
             src="/img/schermate/h1-home-demo.webp"
             alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
+            eager
           />
           <figcaption>Le scadenze, prima che scadano</figcaption>
         </figure>
@@ -457,7 +459,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           </p>
         </div>
         <div class="btn-row demo-btn">
-          <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica e prova la demo')}</a>
+          <a class="btn btn--ghost" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica e prova la demo')}</a>
         </div>
       </div>
       <div class="demo-fig">
@@ -498,7 +500,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <h2 id="close-title">Vicino ai tuoi clienti.</h2>
         <p class="lead close__sub">{inAttesa ? 'goKlient arriva presto su Google Play, con la dimostrazione del tuo mestiere.' : 'Scarica goKlient e prova la dimostrazione del tuo mestiere.'}</p>
         <div class="close__row">
-          <DownloadButtons showNote={false} />
+          <DownloadButtons showNote={false} pieno={false} />
         </div>
       </div>
     </div>
@@ -523,7 +525,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__price strong { color: var(--ink); }
   .hero__price a { font-weight: 600; white-space: nowrap; }
   .hero__btn2 { min-height: 48px; }
-  .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  /* Una sotto l'altra: affiancate restavano spaiate, due e una */
+  .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .hero__trust li { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
   .hero__req { margin: 12px 0 0; }
   @media (max-width: 520px) {
@@ -542,6 +545,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     padding: 4px var(--gutter) 28px; margin: 0 calc(-1 * var(--gutter)) -16px; scrollbar-width: none; align-items: flex-start;
   }
   .hero__fan::-webkit-scrollbar { display: none; }
+  /* Qui due telefoni riempivano giusto lo schermo e il terzo non si intuiva: piu' distanti, il secondo resta a meta' */
+  @media (min-width: 510px) and (max-width: 576px) { .hero__fan { gap: 56px; } }
   .hero__slide { flex: 0 0 var(--telefono); margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; }
   .hero__slide figcaption { text-align: center; font-weight: 600; }
   /* Scritta sopra il telefono, su due righe al massimo: i telefoni partono tutti alla stessa altezza */
@@ -567,15 +572,19 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .hero__slide--left { left: 28px; top: 24px; transform: rotate(-7deg); transform-origin: bottom center; }
     .hero__slide--right { right: 28px; top: 24px; transform: rotate(7deg); transform-origin: bottom center; }
   }
+  /* Tablet in orizzontale: il ventaglio si stringe e resta nella colonna, senza toccare il bordo dello schermo */
+  @media (min-width: 900px) and (max-width: 1279px) { .hero__slide--left { left: 58px; } .hero__slide--right { right: 58px; } }
 
   /* ---------- 1.2 Ti riconosci? ---------- */
   .tr-list { list-style: none; padding: 0; margin: 0; }
   .tr-list li { margin: 0; }
   .tr-card { position: relative; }
-  @media (max-width: 899px) {
+  /* Sotto 53.75em le schede sono in colonna (.grid-3): icona accanto al testo */
+  @media (max-width: 53.7em) {
     .tr-card { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; }
     .tr-card .icon-dot { margin: 0; flex: none; width: 44px; height: 44px; border-radius: 14px; }
-    .tr-card__text { margin: 0; }
+    /* Una riga sola sta a meta' dell'icona; da due righe in su si parte dall'alto */
+    .tr-card__text { margin: 0; display: grid; align-content: center; min-height: 44px; }
   }
   .tr-card__text { font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
   .tr-after {
@@ -628,7 +637,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   @media (hover: hover) and (pointer: fine) { .solo-mouse { display: inline; } .solo-touch { display: none; } }
   .tiles {
     list-style: none; padding: 0; margin: 0;
-    display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+    display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); /* otto tessere: due o quattro per riga */
   }
   .tiles li { margin: 0; }
   .tile {
@@ -642,9 +651,9 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .tile__name {
     font-weight: 600; font-size: 0.95rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; max-width: 100%;
   }
-  @media (min-width: 560px) { .tiles { gap: 14px; } }
+  @media (min-width: 560px) { .tiles { gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (min-width: 900px) {
-    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 920px; margin-inline: auto; }
+    .tiles { max-width: 920px; margin-inline: auto; }
     .tile { padding: 20px 10px 16px; }
     .tile img { width: 64px; height: 64px; }
     .tile__name { font-size: 1rem; }
@@ -671,7 +680,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .devices__note { margin: 0; }
 
   /* ---------- 1.6 Dati ---------- */
-  .dati { display: grid; gap: 16px; }
+  .dati { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
   .dati__icon { width: 60px; height: 60px; }
   .dati__link { margin: 0; }
   .dati__link a { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--w-strong); min-height: 44px; }

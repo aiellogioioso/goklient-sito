@@ -141,9 +141,10 @@ body::before {
 }
 
 img, svg { max-width: 100%; height: auto; display: block; }
+svg { flex: none; } /* accanto a un testo lungo le icone non si stringono */
 
 h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 0.5em; letter-spacing: -0.024em; font-weight: var(--w-title); font-family: var(--font-title); text-wrap: balance; }
-h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); }
+h1 { font-size: clamp(min(2.1rem, 15.5vw), 5.5vw, 3.6rem); } /* 15.5vw: coi caratteri ingranditi "Professional" resta intero */
 h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); letter-spacing: -0.01em; }
 p { margin: 0 0 1em; text-wrap: pretty; }
@@ -184,6 +185,7 @@ a:hover { color: var(--brand-ink); }
 
 .eyebrow {
   display: inline-block; font-size: 1rem; font-weight: var(--w-strong); color: var(--brand-strong); margin-bottom: 0.75em;
+  text-wrap: balance;
 }
 /* Sulle sfumature il turchese dei testi passa al tono piu' scuro (contrasto AA) */
 .section--brand .eyebrow, .section--brand .more summary, .section--brand :where(a:not(.btn)) { color: var(--brand-ink); }
@@ -193,9 +195,10 @@ a:hover { color: var(--brand-ink); }
 
 .grid { display: grid; gap: clamp(16px, 2.5vw, 28px); }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
-/* Gruppi di tre: una colonna o tre, mai due piu' una da sola sotto */
+/* Gruppi di tre: una colonna o tre, mai due piu' una da sola sotto. Soglia in em (53.75em = 860 px), come il menu:
+   coi caratteri ingranditi dal browser si passa a una colonna invece di stringere tre schede */
 .grid-3 { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 860px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 53.75em) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 
 /* Testo + immagine affiancati; .split--reverse mette l'immagine a sinistra.
@@ -243,7 +246,7 @@ a:hover { color: var(--brand-ink); }
 .checks { list-style: none; padding: 0; }
 .checks li { position: relative; padding-left: 34px; margin-bottom: 0.7em; }
 .checks li::before {
-  content: ''; position: absolute; left: 0; top: 0.3em; width: 22px; height: 22px; border-radius: 50%;
+  content: ''; position: absolute; left: 0; top: calc(0.8em - 11px); width: 22px; height: 22px; border-radius: 50%; /* a meta' della prima riga */
   background: var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308706a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
 @media (prefers-color-scheme: dark) {
@@ -264,6 +267,7 @@ a:hover { color: var(--brand-ink); }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 54px; padding: 6px 28px; text-align: center; line-height: 1.25; border-radius: 999px; font: inherit; font-family: var(--font-title); font-weight: var(--w-strong);
   font-size: 1.05rem; text-decoration: none; border: 2px solid transparent; cursor: pointer;
+  text-wrap: balance;
   transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .btn:hover { transform: translateY(-1px); }
@@ -328,10 +332,18 @@ a:hover { color: var(--brand-ink); }
 
 /* ---------- Tessere dei mestieri (indice e "Altri mestieri vicini") ---------- */
 .tessere {
-  list-style: none; padding: 0; margin: 0; display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 150px), 1fr));
+  list-style: none; padding: 0; margin: 0; display: grid; --spazio: 14px; gap: var(--spazio);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
-@media (max-width: 400px) { .tessere:not(.tessere--vicini) { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } }
+/* /mestieri: famiglie da tredici, tre, sei e sei. Due colonne sul telefono, tre sul tablet, sette dal computer
+   (sette e sei, non sei, sei e una); la tessera che resta da sola in fondo sta al centro, larga come le altre
+   (stessa regola dei promemoria nelle pagine di mestiere). Soglie in em: coi caratteri ingranditi meno colonne, nomi interi. */
+@media (max-width: 400px) { .tessere { --spazio: 10px; } }
+@media (max-width: 37.45em) { .tessere:not(.tessere--vicini) li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--spazio)) / 2); } }
+@media (min-width: 37.5em) and (max-width: 63.95em) {
+  .tessere:not(.tessere--vicini) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .tessere:not(.tessere--vicini) li:last-child:nth-child(3n + 1) { grid-column: 2; }
+}
 .tessere li { margin: 0; min-width: 0; }
 .tessera {
   height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px;
@@ -342,14 +354,21 @@ a:hover { color: var(--brand-ink); }
 .tessera span { overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
 .tessera img { width: 72px; height: 72px; }
 .tessera:hover { transform: translateY(-2px); border-color: var(--brand); color: var(--brand-ink); }
-/* /mestieri: tredici tessere in due righe da sette e sei, non sei, sei e una */
-@media (min-width: 1100px) { .tessere:not(.tessere--vicini) { grid-template-columns: repeat(7, minmax(0, 1fr)); } }
+@media (min-width: 64em) {
+  .tessere:not(.tessere--vicini) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+  /* "Abbigliamento" intero, senza trattino */
+  .tessere:not(.tessere--vicini) .tessera { padding-inline: 6px; font-size: clamp(0.95rem, 1.4vw, 1rem); }
+}
 /* "Altri mestieri vicini" sono sempre tre: una riga da tre, o una colonna sul telefono */
 .tessere--vicini { grid-template-columns: minmax(0, 1fr); }
 .tessere--vicini .tessera { flex-direction: row; justify-content: flex-start; padding: 14px 20px; text-align: left; }
 .tessere--vicini .tessera img { width: 56px; height: 56px; }
-@media (min-width: 700px) { .tessere--vicini { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 400px) { .tessera { padding: 16px 8px 14px; } }
+@media (min-width: 43.75em) { .tessere--vicini { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Tablet in verticale: stemma sopra il nome, di lato "Falegnameria" non ci stava */
+@media (min-width: 43.75em) and (max-width: 51.95em) {
+  .tessere--vicini .tessera { flex-direction: column; justify-content: center; gap: 10px; padding: 16px 12px 14px; text-align: center; }
+}
+@media (max-width: 400px) { .tessera { padding: 16px 4px 14px; } }
 
 /* Segnaposto grande per i testi legali in arrivo */
 .lg-placeholder {

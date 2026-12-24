@@ -74,6 +74,7 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
   (`cornice: false` nelle domande frequenti). Prima di mettere una schermata nel repo: via la barra dei pulsanti di Android,
   le righe a metà, le strisce chiare e i doppi contorni ai lati e sotto la barra verde; niente schermate mezze vuote.
 - `DownloadButtons.astro` – pulsante Scarica (APK oggi, Google Play domani) + riga dei requisiti. Prop `secondary={{href, label}}`.
+  Un solo pulsante pieno nel contenuto di ogni pagina: dal secondo in poi `pieno={false}` (solo contorno).
 - `Icon.astro` – icone a linea: clienti, scadenze, ordini, preventivi, email, offline, sync, lucchetto, copia, telefono,
   tablet, computer, scarica, aiuto, testo, mestiere, demo, freccia, spunta, libro, video, persona, cestino.
 - `Logo.astro` – logo orizzontale provvisorio (icona + scritta).
@@ -92,6 +93,7 @@ Classi CSS comuni (in `global.css`): `container`, `container--narrow`, `section`
 - `--glow` ha già dentro una grana leggerissima (`img/grana-*.png`): senza, le sfumature mostrano anelli concentrici.
   Se un riquadro con `--glow` ha un bordo traslucido, aggiungi `background-origin: border-box`.
 - Lo spazio sotto l'intestazione per ancore e tasto Tab è `scroll-padding-top` su `html`: niente `scroll-margin-top`.
+- Soglie delle griglie in `em`, non in px: coi caratteri ingranditi dal browser le colonne diminuiscono e i testi restano interi.
 - Astro toglie lo spazio fra un a capo e un tag (`testo` a capo `<a>`): si scrive `{' '}` a fine riga.
 - `backdrop-filter` solo nella barra in alto. Le schede stanno su una sfumatura: la sfocatura non si vedrebbe.
 
