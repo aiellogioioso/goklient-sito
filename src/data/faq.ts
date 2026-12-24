@@ -103,7 +103,7 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
     titolo: 'Più apparecchi',
     domande: [
       faq('17', w ? `Posso usarla sul telefono e sul computer insieme?` : `Posso usarla sul telefono e sul tablet insieme?`,
-        `Sì. Crei il tuo accesso goKlient sul primo apparecchio (Altro, Sincronizzazione cloud). Sugli altri entri con la stessa email e la stessa password: ritrovi gli stessi clienti, aggiornati ogni volta che apri goKlient. ${testoWindows}`),
+        `Sì. Crei il tuo account goKlient sul primo apparecchio, alla prima apertura, e attivi il cloud da Altro, Sincronizzazione cloud. Sugli altri entri con la stessa email e la stessa password: ritrovi gli stessi clienti, aggiornati ogni volta che apri goKlient. ${testoWindows}`),
       faq('18', `Se perdo il telefono perdo i clienti?`,
         `Se usi il cloud, no: sul telefono nuovo installi goKlient, entri con il tuo accesso e premi "Sincronizza ora". Torna tutto ciò che era stato sincronizzato. Se non usi il cloud, ti serve una copia di sicurezza su file fatta prima.`),
       faq('18b', `Ho cambiato o ripristinato il telefono: occupo un posto in più?`,
