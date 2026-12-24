@@ -680,7 +680,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .devices__note { margin: 0; }
 
   /* ---------- 1.6 Dati ---------- */
-  .dati { display: grid; gap: 16px; }
+  .dati { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
   .dati__icon { width: 60px; height: 60px; }
   .dati__link { margin: 0; }
   .dati__link a { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--w-strong); min-height: 44px; }

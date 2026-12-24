@@ -194,14 +194,14 @@ const jsonLd = JSON.stringify({
 
   .faq-answer :global(.faq-text p) { margin: 0 0 0.75em; }
   .faq-answer :global(.faq-text p:last-child) { margin-bottom: 0; }
-  .faq-answer--img { display: grid; gap: 20px; }
+  .faq-answer--img { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .faq-answer :global(.faq-shot) { width: 100%; margin: 0 auto; }
   .faq-shot--flat {
     width: 100%; max-width: 320px; margin: 0 auto; border-radius: var(--radius-sm); border: 1px solid var(--line); box-shadow: var(--shadow);
   }
   @media (min-width: 720px) {
-    .faq-answer--img { grid-template-columns: 1fr var(--telefono); align-items: start; }
+    .faq-answer--img { grid-template-columns: minmax(0, 1fr) var(--telefono); align-items: start; }
     .faq-answer--img :global(.faq-shot) { margin: 0; }
-    .faq-answer--img .faq-shot--flat { grid-column: 1 / -1; margin: 0; }
+    .faq-answer--img .faq-shot--flat { margin: 0; }
   }
 </style>

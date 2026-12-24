@@ -63,6 +63,8 @@ const anno = 2026;
   .site-footer li a { display: inline-block; text-wrap: balance; padding: 8px 0; color: var(--ink); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
   .site-footer li a:hover { color: var(--brand-strong); text-decoration: underline; }
   .site-footer__legal { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; }
+  /* Telefoni in orizzontale e tablet piccoli: goKlient a sinistra, gli altri due gruppi uno sotto l'altro a destra */
+  @media (min-width: 30em) and (max-width: 46.2em) { .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-footer__cols > :first-child { grid-row: span 2; } }
   /* Tre colonne larghe quanto le voci: nessuna voce spezzata, nessuna colonna da sola sotto (in em: segue i caratteri grandi) */
   @media (min-width: 46.25em) { .site-footer__cols { grid-template-columns: repeat(3, auto); justify-content: space-between; } }
   @media (min-width: 62em) { .site-footer__top { grid-template-columns: minmax(0, 1fr) auto; } .site-footer__cols { column-gap: clamp(28px, 4vw, 56px); } }

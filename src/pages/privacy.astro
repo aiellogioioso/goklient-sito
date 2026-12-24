@@ -102,11 +102,12 @@ import { config } from '../config';
   .lg-hero .lead { margin: 0; }
 
   .lg-points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; }
-  .lg-points li { margin: 0; display: grid; gap: 4px 20px; }
+  .lg-points li { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 20px; }
   .lg-points .icon-dot { margin-bottom: 6px; }
   .lg-points h3 { font-size: 1.2rem; }
   .lg-points p { margin-bottom: 0.5em; }
   .lg-points p:last-child { margin-bottom: 0; }
-  @media (min-width: 640px) { .lg-points li { grid-template-columns: auto 1fr; } }
+  .lg-points a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; }
+  @media (min-width: 640px) { .lg-points li { grid-template-columns: auto minmax(0, 1fr); } }
 
 </style>

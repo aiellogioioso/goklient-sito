@@ -180,7 +180,7 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
   /* In em: coi caratteri ingranditi una scheda sotto l'altra, e l'indirizzo resta dentro */
   .ea-ways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); }
   .ea-way {
-    display: grid; gap: 4px; text-decoration: none; color: var(--ink);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; text-decoration: none; color: var(--ink);
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   .ea-way .icon-dot { margin-bottom: 10px; }

@@ -48,8 +48,13 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       d.open = false;
       if (!h.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
     }, true);
+    // Il focus che esce chiude solo da tastiera: col dito si sposta prima del tocco, e il menu gia' chiuso
+    // lasciava passare il tocco al link sotto.
+    var tastiera = true;
+    document.addEventListener('pointerdown', function () { tastiera = false; }, true);
+    document.addEventListener('keydown', function () { tastiera = true; }, true);
     d.addEventListener('focusout', function (e) {
-      if (d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
+      if (tastiera && d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
     });
   })();
 </script>
@@ -87,6 +92,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     font-weight: var(--w-strong); background: var(--surface);
   }
   .nav-mobile summary::-webkit-details-marker { display: none; }
+  /* Coi caratteri molto ingranditi la scritta si ferma dove finisce la barra */
+  .nav-mobile__label { font-size: min(1em, 7vw); }
   .nav-mobile__bars, .nav-mobile__bars::before, .nav-mobile__bars::after {
     display: block; width: 20px; height: 2.5px; border-radius: 2px; background: var(--ink); position: relative;
   }
