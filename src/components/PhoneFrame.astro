@@ -17,7 +17,7 @@ if (variant === 'phone' && (s.width !== formato.width || s.height !== formato.he
   <div class="device__screen" style={`--fascia: ${s.fascia}`}>
     <picture>
       {leggera && <source type="image/avif" srcset={leggera} sizes={misure.schermate} />}
-      <img src={s.src} alt={alt} width={s.width} height={s.height} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} decoding="async" />
+      <img src={s.src} alt={alt} width={s.width} height={s.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
     </picture>
   </div>
 </figure>
