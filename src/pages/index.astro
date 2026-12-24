@@ -545,6 +545,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     padding: 4px var(--gutter) 28px; margin: 0 calc(-1 * var(--gutter)) -16px; scrollbar-width: none; align-items: flex-start;
   }
   .hero__fan::-webkit-scrollbar { display: none; }
+  /* Qui due telefoni riempivano giusto lo schermo e il terzo non si intuiva: piu' distanti, il secondo resta a meta' */
+  @media (min-width: 510px) and (max-width: 576px) { .hero__fan { gap: 56px; } }
   .hero__slide { flex: 0 0 var(--telefono); margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; }
   .hero__slide figcaption { text-align: center; font-weight: 600; }
   /* Scritta sopra il telefono, su due righe al massimo: i telefoni partono tutti alla stessa altezza */

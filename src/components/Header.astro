@@ -40,9 +40,14 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && d.open) { d.open = false; s.focus(); }
     });
+    // In cattura: il tocco fuori chiude e basta, senza attivare il link o la domanda che sta sotto.
+    // Fa eccezione la barra: il logo resta un collegamento.
+    var h = d.closest('.site-header');
     document.addEventListener('click', function (e) {
-      if (d.open && !d.contains(e.target)) d.open = false;
-    });
+      if (!d.open || d.contains(e.target)) return;
+      d.open = false;
+      if (!h.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
+    }, true);
     d.addEventListener('focusout', function (e) {
       if (d.open && e.relatedTarget && !d.contains(e.relatedTarget)) d.open = false;
     });
@@ -54,6 +59,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   .site-header { position: sticky; top: 0; z-index: 50; padding: 8px clamp(8px, 2vw, 20px) 0; pointer-events: none; }
   .site-header__bar {
     position: relative; display: flex; align-items: center; justify-content: space-between; min-height: 64px; gap: 24px; pointer-events: auto;
+    max-width: max(var(--maxw), 72.5em); /* coi caratteri ingranditi la barra cresce, cosi' il pulsante resta dentro */
     padding-inline: 16px 10px; border-radius: 32px; background: var(--glass); border: 1px solid var(--line);
     box-shadow: var(--shadow);
     /* Prima -webkit-, poi quella standard: al contrario la build toglie la standard e la sfocatura sparisce */
