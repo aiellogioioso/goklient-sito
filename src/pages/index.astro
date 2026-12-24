@@ -207,6 +207,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <PhoneFrame
             src="/img/schermate/h1-contatti-demo.webp"
             alt="La lista dei contatti della dimostrazione, con la ricerca e i filtri per tipo di cliente."
+            eager
           />
           <figcaption>I tuoi clienti</figcaption>
         </figure>
@@ -214,6 +215,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <PhoneFrame
             src="/img/schermate/h1-home-demo.webp"
             alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
+            eager
           />
           <figcaption>Le scadenze, prima che scadano</figcaption>
         </figure>
@@ -457,7 +459,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           </p>
         </div>
         <div class="btn-row demo-btn">
-          <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica e prova la demo')}</a>
+          <a class="btn btn--ghost" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica e prova la demo')}</a>
         </div>
       </div>
       <div class="demo-fig">
@@ -498,7 +500,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <h2 id="close-title">Vicino ai tuoi clienti.</h2>
         <p class="lead close__sub">{inAttesa ? 'goKlient arriva presto su Google Play, con la dimostrazione del tuo mestiere.' : 'Scarica goKlient e prova la dimostrazione del tuo mestiere.'}</p>
         <div class="close__row">
-          <DownloadButtons showNote={false} />
+          <DownloadButtons showNote={false} pieno={false} />
         </div>
       </div>
     </div>
@@ -534,7 +536,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .hero__btn { font-size: 1rem; min-height: 52px; }
     .hero__btn2 { font-size: 0.95rem; min-height: 46px; }
   }
-  @media (min-width: 900px) { .hero h1 { max-width: 16ch; } }
+  /* Le tre frasi una sotto l'altra: affiancate restavano spaiate, due e una */
+  @media (min-width: 900px) { .hero h1 { max-width: 16ch; } .hero__trust { flex-direction: column; } }
 
   /* Telefono: le tre schermate scorrono col dito */
   .hero__fan {
@@ -628,7 +631,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   @media (hover: hover) and (pointer: fine) { .solo-mouse { display: inline; } .solo-touch { display: none; } }
   .tiles {
     list-style: none; padding: 0; margin: 0;
-    display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+    display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); /* otto tessere: due o quattro per riga */
   }
   .tiles li { margin: 0; }
   .tile {
@@ -642,9 +645,9 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .tile__name {
     font-weight: 600; font-size: 0.95rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; max-width: 100%;
   }
-  @media (min-width: 560px) { .tiles { gap: 14px; } }
+  @media (min-width: 560px) { .tiles { gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (min-width: 900px) {
-    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 920px; margin-inline: auto; }
+    .tiles { max-width: 920px; margin-inline: auto; }
     .tile { padding: 20px 10px 16px; }
     .tile img { width: 64px; height: 64px; }
     .tile__name { font-size: 1rem; }

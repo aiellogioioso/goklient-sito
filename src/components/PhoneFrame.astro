@@ -33,5 +33,7 @@ if (variant === 'phone' && (s.width !== formato.width || s.height !== formato.he
   /* La fascia della barra di stato continua i colori della schermata; un pixel in piu' copre la giunta */
   .device--phone .device__screen::before { content: ''; position: absolute; inset: 0 0 auto; height: 25px; background: var(--fascia); z-index: 1; }
   .device--tablet .device__screen { border-radius: 16px; }
-  .device img { width: 100%; height: auto; display: block; }
+  /* Mentre la schermata si carica il telefono ha il colore dell'app, non un vetro nero. Due pixel piu' stretto
+     ai lati e in basso: li' il fondo non spunta. In alto si attacca alla fascia. */
+  .device img { width: 100%; height: auto; display: block; background: var(--fascia) center top / calc(100% - 4px) calc(100% - 2px) no-repeat; }
 </style>

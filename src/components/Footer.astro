@@ -42,7 +42,7 @@ const anno = 2026;
     </div>
     <div class="site-footer__legal small">
       {s ? (
-        <p>{s.ragioneSociale} · {s.sede} · {s.codiceFiscale === s.partitaIva ? `C.F. e P.IVA ${s.partitaIva}` : `P.IVA ${s.partitaIva} · C.F. ${s.codiceFiscale}`} · REA {s.rea} · Capitale sociale {s.capitale} · PEC <a href={`mailto:${s.pec}`}>{s.pec}</a> · Tel. <a href={`tel:${s.telefono.replace(/ /g, '')}`}>{s.telefono.replace(/ /g, '\u00a0')}</a></p>
+        <p>{s.ragioneSociale}&nbsp;· {s.sede}&nbsp;· {s.codiceFiscale === s.partitaIva ? `C.F. e P.IVA ${s.partitaIva}` : `P.IVA ${s.partitaIva} · C.F. ${s.codiceFiscale}`}&nbsp;· REA {s.rea}&nbsp;· Capitale sociale {s.capitale}&nbsp;· PEC <a href={`mailto:${s.pec}`}>{s.pec}</a>&nbsp;· Tel. <a href={`tel:${s.telefono.replace(/ /g, '')}`}>{s.telefono.replace(/ /g, '\u00a0')}</a></p>
       ) : (
         <p class="placeholder">[goKlient s.r.l. in costituzione: ragione sociale, sede, partita IVA, codice fiscale, REA, capitale, PEC da inserire appena disponibili]</p>
       )}
@@ -62,5 +62,7 @@ const anno = 2026;
   .site-footer li a { display: inline-block; text-wrap: balance; padding: 8px 0; color: var(--ink); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
   .site-footer li a:hover { color: var(--brand-strong); text-decoration: underline; }
   .site-footer__legal { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; }
-  @media (min-width: 900px) { .site-footer__top { grid-template-columns: 1fr 2fr; } }
+  /* Tre colonne larghe quanto le voci: nessuna voce spezzata, nessuna colonna da sola sotto (in em: segue i caratteri grandi) */
+  @media (min-width: 46.25em) { .site-footer__cols { grid-template-columns: repeat(3, auto); justify-content: space-between; } }
+  @media (min-width: 62em) { .site-footer__top { grid-template-columns: minmax(0, 1fr) auto; } .site-footer__cols { column-gap: clamp(28px, 4vw, 56px); } }
 </style>

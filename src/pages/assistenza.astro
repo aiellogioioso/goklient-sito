@@ -159,7 +159,7 @@ const email = config.emailAssistenza;
   .as-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
   .as-jump a {
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--line); font-weight: 600; text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 1rem; text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
   }
   .as-jump a:hover { border-color: var(--brand-strong); color: var(--brand-ink); }
 
@@ -198,5 +198,5 @@ const email = config.emailAssistenza;
   .as-company div { display: grid; gap: 2px; }
   .as-company dt { font-size: 0.9rem; font-weight: 600; color: var(--ink-3); }
   .as-company dd { margin: 0; }
-  @media (min-width: 640px) { .as-company div { grid-template-columns: 180px 1fr; gap: 16px; } }
+  @media (min-width: 640px) { .as-company div { grid-template-columns: 15em 1fr; gap: 16px; align-items: baseline; } }
 </style>

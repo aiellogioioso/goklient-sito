@@ -6,6 +6,8 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
 const inDomande = path === '/domande-frequenti';
 const inAssistenza = path === '/assistenza';
 const inScarica = path === '/scarica';
+// Un solo pulsante pieno per pagina: dove c'e' gia' nel testo, qui "Scarica" ha solo il contorno e viene per ultimo.
+const haGiaIlPieno = ['', '/index', '/come-funziona', '/prezzi'].includes(path) || path.startsWith('/mestieri');
 const invito = inDomande ? 'Scrivici: ti rispondiamo per email.' : inAssistenza ? 'Guarda le domande frequenti.' : 'Guarda le domande frequenti o scrivici.';
 ---
 <section class="section section--tight final" aria-labelledby="final-title">
@@ -18,7 +20,7 @@ const invito = inDomande ? 'Scrivici: ti rispondiamo per email.' : inAssistenza 
       <div class="btn-row">
         {!inDomande && <a class="btn btn--ghost" href="/domande-frequenti">Domande frequenti</a>}
         {!inAssistenza && <a class="btn btn--ghost" href="/assistenza">Scrivici</a>}
-        {!inScarica && <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient')}</a>}
+        {!inScarica && <a class={`btn ${haGiaIlPieno ? 'btn--ghost' : 'btn--primary'}`} href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient')}</a>}
       </div>
     </div>
   </div>
@@ -30,8 +32,9 @@ const invito = inDomande ? 'Scrivici: ti rispondiamo per email.' : inAssistenza 
     border: 1px solid var(--line);
   }
   .final__box h2 { margin-bottom: 0.2em; }
-  .final__box .lead { margin: 0; }
-  @media (min-width: 1024px) { .final__box { grid-template-columns: 1fr auto; } }
+  .final__box .lead { margin: 0; font-size: clamp(1.15rem, 2vw, 1.2rem); }
+  /* Affiancati solo quando titolo e invito stanno su una riga ciascuno */
+  @media (min-width: 1160px) { .final__box { grid-template-columns: 1fr auto; } }
   /* Sul telefono i pulsanti vanno in colonna: Scarica, l'azione principale, sta in cima */
   @media (max-width: 520px) { .final__box .btn--primary { order: -1; } }
 </style>
