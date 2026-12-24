@@ -257,7 +257,7 @@ const testimonianze = config.testimonianze.filter((t) =>
 
 <style>
   /* a. Apertura */
-  .s-hero h1 { font-size: clamp(2rem, 4.4vw, 3.1rem); }
+  .s-hero h1 { font-size: clamp(min(2rem, 11.5vw), 4.4vw, 3.1rem); }
   .s-breve { font-size: 1.2rem; font-weight: 600; color: var(--ink); }
   .s-more { margin: 0 0 28px; }
   .s-testi__h { text-align: center; }
@@ -285,7 +285,7 @@ const testimonianze = config.testimonianze.filter((t) =>
   .scadenze { list-style: none; padding: 0; margin: 0; }
   /* Le schede che avanzano nell'ultima riga stanno al centro, mai una sola a sinistra */
   @media (min-width: 40em) { .scadenze { --col: 2; --gap: clamp(16px, 2.5vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; } .scadenza { flex: 0 1 calc((100% - (var(--col) - 1) * var(--gap)) / var(--col)); } }
-  @media (min-width: 53.75em) { .scadenze { --col: 3; } }
+  @media (min-width: 56.25em) { .scadenze { --col: 3; } }
   .scadenza { margin: 0; display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; }
   /* Solo il nome: sta a meta' dell'icona. Con la frase sotto si parte dall'alto */
   .scadenza > div { min-width: 0; min-height: 40px; display: grid; align-content: center; overflow-wrap: anywhere; }

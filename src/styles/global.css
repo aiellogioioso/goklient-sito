@@ -141,9 +141,10 @@ body::before {
 }
 
 img, svg { max-width: 100%; height: auto; display: block; }
+svg { flex: none; } /* accanto a un testo lungo le icone non si stringono */
 
 h1, h2, h3, h4 { line-height: 1.15; margin: 0 0 0.5em; letter-spacing: -0.024em; font-weight: var(--w-title); font-family: var(--font-title); text-wrap: balance; }
-h1 { font-size: clamp(2.1rem, 5.5vw, 3.6rem); }
+h1 { font-size: clamp(min(2.1rem, 15.5vw), 5.5vw, 3.6rem); } /* 15.5vw: coi caratteri ingranditi "Professional" resta intero */
 h2 { font-size: clamp(1.7rem, 3.6vw, 2.5rem); }
 h3 { font-size: clamp(1.25rem, 2.2vw, 1.5rem); letter-spacing: -0.01em; }
 p { margin: 0 0 1em; text-wrap: pretty; }
@@ -336,10 +337,10 @@ a:hover { color: var(--brand-ink); }
 }
 /* /mestieri: famiglie da tredici, tre, sei e sei. Due colonne sul telefono, tre sul tablet, sette dal computer
    (sette e sei, non sei, sei e una); la tessera che resta da sola in fondo sta al centro, larga come le altre
-   (stessa regola dei promemoria nelle pagine di mestiere). */
+   (stessa regola dei promemoria nelle pagine di mestiere). Soglie in em: coi caratteri ingranditi meno colonne, nomi interi. */
 @media (max-width: 400px) { .tessere { --spazio: 10px; } }
-@media (max-width: 599px) { .tessere:not(.tessere--vicini) li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--spazio)) / 2); } }
-@media (min-width: 600px) and (max-width: 1023px) {
+@media (max-width: 37.45em) { .tessere:not(.tessere--vicini) li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--spazio)) / 2); } }
+@media (min-width: 37.5em) and (max-width: 63.95em) {
   .tessere:not(.tessere--vicini) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tessere:not(.tessere--vicini) li:last-child:nth-child(3n + 1) { grid-column: 2; }
 }
@@ -353,7 +354,7 @@ a:hover { color: var(--brand-ink); }
 .tessera span { overflow-wrap: anywhere; hyphens: auto; max-width: 100%; }
 .tessera img { width: 72px; height: 72px; }
 .tessera:hover { transform: translateY(-2px); border-color: var(--brand); color: var(--brand-ink); }
-@media (min-width: 1024px) {
+@media (min-width: 64em) {
   .tessere:not(.tessere--vicini) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
   /* "Abbigliamento" intero, senza trattino */
   .tessere:not(.tessere--vicini) .tessera { padding-inline: 6px; font-size: clamp(0.95rem, 1.4vw, 1rem); }
@@ -362,8 +363,12 @@ a:hover { color: var(--brand-ink); }
 .tessere--vicini { grid-template-columns: minmax(0, 1fr); }
 .tessere--vicini .tessera { flex-direction: row; justify-content: flex-start; padding: 14px 20px; text-align: left; }
 .tessere--vicini .tessera img { width: 56px; height: 56px; }
-@media (min-width: 700px) { .tessere--vicini { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 400px) { .tessera { padding: 16px 8px 14px; } }
+@media (min-width: 43.75em) { .tessere--vicini { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Tablet in verticale: stemma sopra il nome, di lato "Falegnameria" non ci stava */
+@media (min-width: 43.75em) and (max-width: 51.95em) {
+  .tessere--vicini .tessera { flex-direction: column; justify-content: center; gap: 10px; padding: 16px 12px 14px; text-align: center; }
+}
+@media (max-width: 400px) { .tessera { padding: 16px 4px 14px; } }
 
 /* Segnaposto grande per i testi legali in arrivo */
 .lg-placeholder {

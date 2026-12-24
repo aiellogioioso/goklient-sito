@@ -46,6 +46,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     document.addEventListener('click', function (e) {
       if (!d.open || d.contains(e.target)) return;
       d.open = false;
+      if (!s.offsetWidth) return; // tablet girato col menu aperto: c'e' la barra intera, il tocco vale
       if (!h.contains(e.target)) { e.preventDefault(); e.stopPropagation(); }
     }, true);
     // Il focus che esce chiude solo da tastiera: col dito si sposta prima del tocco, e il menu gia' chiuso
