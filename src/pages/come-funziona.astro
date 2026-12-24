@@ -459,9 +459,10 @@ const confronto = [
   }
   .cf-index__link:hover { border-color: var(--brand-strong); color: var(--brand-ink); }
   .cf-index__num {
-    flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+    flex: none; width: max(36px, 2em); height: max(36px, 2em); border-radius: 50%; display: grid; place-items: center;
     background: var(--brand-soft); color: var(--brand-strong); font-weight: var(--w-strong);
   }
+  .cf-index__num :global(svg) { width: max(20px, 1.1em); height: max(20px, 1.1em); }
   .cf-index__link--new .cf-index__num { background: var(--brand-strong); color: var(--on-brand); }
 
   /* ---------- Passo: titolo, schermata, dettagli ---------- */
@@ -485,7 +486,7 @@ const confronto = [
   }
 
   .step__num {
-    display: inline-grid; place-items: center; width: 60px; height: 60px; border-radius: 50%;
+    display: inline-grid; place-items: center; width: max(60px, 2.2em); height: max(60px, 2.2em); border-radius: 50%;
     background: var(--brand-strong); color: var(--on-brand); font-size: 1.7rem; font-weight: var(--w-strong); margin-bottom: 16px;
     box-shadow: 0 6px 18px rgb(10 124 118 / 25%);
   }
@@ -522,11 +523,11 @@ const confronto = [
   .seq__cap { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-weight: 600; max-width: var(--telefono); width: 100%; margin-inline: auto; font-size: 1rem; line-height: 1.4; }
   .seq__cap > :last-child { min-width: 0; overflow-wrap: anywhere; }
   .seq__n {
-    flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center;
+    flex: none; width: max(28px, 1.9em); height: max(28px, 1.9em); border-radius: 50%; display: grid; place-items: center;
     background: var(--brand-strong); color: var(--on-brand); font-size: 0.9rem; font-weight: var(--w-strong);
   }
-  @media (min-width: 600px) { .seq { grid-template-columns: 1fr 1fr; } }
-  @media (min-width: 1140px) { .seq { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } .seq__cap { font-size: inherit; } }
+  @media (min-width: 37.5em) { .seq { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 71.25em) { .seq { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; } .seq__cap { font-size: inherit; } }
 
   .cf-quote__card h3 { font-size: 1.15rem; }
   .cf-quote__notes { max-width: 760px; margin: clamp(28px, 4vw, 40px) auto 0; }

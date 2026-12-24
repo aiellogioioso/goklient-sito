@@ -171,7 +171,7 @@ const testimonianze = config.testimonianze.filter((t) =>
       <ul class="fogli">
         {m.lettere.map((l) => (
           <li class="foglio">
-            <span class="foglio__testata"><Icon name="email" size={18} /> Lettera pronta · {m.tessera}</span>
+            <span class="foglio__testata"><Icon name="email" size={18} /> Lettera pronta&nbsp;· {m.tessera}</span>
             <h3>{l}</h3>
             <span class="foglio__righe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
           </li>
@@ -284,8 +284,8 @@ const testimonianze = config.testimonianze.filter((t) =>
   /* c. Scadenze */
   .scadenze { list-style: none; padding: 0; margin: 0; }
   /* Le schede che avanzano nell'ultima riga stanno al centro, mai una sola a sinistra */
-  @media (min-width: 640px) { .scadenze { --col: 2; --gap: clamp(16px, 2.5vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; } .scadenza { flex: 0 1 calc((100% - (var(--col) - 1) * var(--gap)) / var(--col)); } }
-  @media (min-width: 860px) { .scadenze { --col: 3; } }
+  @media (min-width: 40em) { .scadenze { --col: 2; --gap: clamp(16px, 2.5vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; } .scadenza { flex: 0 1 calc((100% - (var(--col) - 1) * var(--gap)) / var(--col)); } }
+  @media (min-width: 53.75em) { .scadenze { --col: 3; } }
   .scadenza { margin: 0; display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; }
   /* Solo il nome: sta a meta' dell'icona. Con la frase sotto si parte dall'alto */
   .scadenza > div { min-width: 0; min-height: 40px; display: grid; align-content: center; overflow-wrap: anywhere; }
@@ -314,7 +314,7 @@ const testimonianze = config.testimonianze.filter((t) =>
     list-style: none; padding: 0; margin: 0; display: grid; gap: clamp(20px, 3vw, 32px);
     grid-template-columns: minmax(0, 1fr);
   }
-  @media (min-width: 820px) { .fogli { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (min-width: 56.25em) { .fogli { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .foglio {
     margin: 0; position: relative; min-height: 240px; padding: 26px 26px 30px; background: var(--surface);
     border: 1px solid var(--line); border-radius: 6px; box-shadow: var(--shadow);
@@ -325,12 +325,12 @@ const testimonianze = config.testimonianze.filter((t) =>
     content: ''; position: absolute; top: -1px; right: -1px; width: 31px; height: 31px;
     background: linear-gradient(45deg, var(--brand-soft) 50%, transparent 50%); border-bottom-left-radius: 6px;
   }
-  @media (min-width: 900px) {
+  @media (min-width: 56.25em) {
     .foglio:nth-child(1) { transform: rotate(-1.2deg); }
     .foglio:nth-child(3) { transform: rotate(1deg); }
   }
   .foglio__testata {
-    display: flex; align-items: center; gap: 8px; font-size: 0.9rem; font-weight: var(--w-strong); letter-spacing: 0.06em;
+    display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: var(--w-strong); letter-spacing: 0.03em;
     text-transform: uppercase; color: var(--brand-strong); padding-bottom: 14px; margin-bottom: 18px;
     border-bottom: 2px solid var(--brand-soft);
   }

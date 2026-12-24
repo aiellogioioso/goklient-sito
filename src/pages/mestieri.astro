@@ -119,12 +119,13 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
 
   /* .tessere / .tessera: global.css */
 
+  /* I cerchi numerati crescono col carattere (em) e stanno a meta' della prima riga */
   .passi { list-style: none; padding: 0; margin: 0 0 32px; counter-reset: passo; }
   .passi li {
-    counter-increment: passo; position: relative; padding: 0 0 0 52px; margin-bottom: 1.1em; color: var(--ink-2);
+    counter-increment: passo; position: relative; padding: 0 0 0 calc(max(36px, 2em) + 16px); margin-bottom: 1.1em; color: var(--ink-2);
   }
   .passi li::before {
-    content: counter(passo); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%;
+    content: counter(passo); position: absolute; left: 0; top: calc(0.8em - max(18px, 1em)); width: max(36px, 2em); height: max(36px, 2em); border-radius: 50%;
     display: grid; place-items: center; background: var(--brand-strong); color: var(--on-brand); font-weight: var(--w-strong);
   }
   .passi strong { color: var(--ink); }

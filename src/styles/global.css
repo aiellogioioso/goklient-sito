@@ -194,9 +194,10 @@ a:hover { color: var(--brand-ink); }
 
 .grid { display: grid; gap: clamp(16px, 2.5vw, 28px); }
 .grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
-/* Gruppi di tre: una colonna o tre, mai due piu' una da sola sotto */
+/* Gruppi di tre: una colonna o tre, mai due piu' una da sola sotto. Soglia in em (53.75em = 860 px), come il menu:
+   coi caratteri ingranditi dal browser si passa a una colonna invece di stringere tre schede */
 .grid-3 { grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 860px) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (min-width: 53.75em) { .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .grid-4 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); }
 
 /* Testo + immagine affiancati; .split--reverse mette l'immagine a sinistra.

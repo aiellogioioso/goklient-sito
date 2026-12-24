@@ -525,7 +525,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__price strong { color: var(--ink); }
   .hero__price a { font-weight: 600; white-space: nowrap; }
   .hero__btn2 { min-height: 48px; }
-  .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  /* Una sotto l'altra: affiancate restavano spaiate, due e una */
+  .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .hero__trust li { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
   .hero__req { margin: 12px 0 0; }
   @media (max-width: 520px) {
@@ -536,8 +537,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .hero__btn { font-size: 1rem; min-height: 52px; }
     .hero__btn2 { font-size: 0.95rem; min-height: 46px; }
   }
-  /* Le tre frasi una sotto l'altra: affiancate restavano spaiate, due e una */
-  @media (min-width: 900px) { .hero h1 { max-width: 16ch; } .hero__trust { flex-direction: column; } }
+  @media (min-width: 900px) { .hero h1 { max-width: 16ch; } }
 
   /* Telefono: le tre schermate scorrono col dito */
   .hero__fan {
@@ -577,7 +577,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .tr-list { list-style: none; padding: 0; margin: 0; }
   .tr-list li { margin: 0; }
   .tr-card { position: relative; }
-  @media (max-width: 899px) {
+  /* Sotto 53.75em le schede sono in colonna (.grid-3): icona accanto al testo */
+  @media (max-width: 53.7em) {
     .tr-card { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; }
     .tr-card .icon-dot { margin: 0; flex: none; width: 44px; height: 44px; border-radius: 14px; }
     /* Una riga sola sta a meta' dell'icona; da due righe in su si parte dall'alto */

@@ -34,7 +34,7 @@ const invito = inDomande ? 'Scrivici: ti rispondiamo per email.' : inAssistenza 
   .final__box h2 { margin-bottom: 0.2em; }
   .final__box .lead { margin: 0; font-size: clamp(1.15rem, 2vw, 1.2rem); }
   /* Affiancati solo quando titolo e invito stanno su una riga ciascuno */
-  @media (min-width: 1160px) { .final__box { grid-template-columns: 1fr auto; } }
+  @media (min-width: 72.5em) { .final__box { grid-template-columns: 1fr auto; } }
   /* Sul telefono i pulsanti vanno in colonna: Scarica, l'azione principale, sta in cima */
   @media (max-width: 520px) { .final__box .btn--primary { order: -1; } }
 </style>

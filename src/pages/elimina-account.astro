@@ -177,7 +177,8 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
   .ea-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
 
   .ea-ways { margin-top: 28px; }
-  @media (min-width: 640px) { .ea-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  /* In em: coi caratteri ingranditi una scheda sotto l'altra, e l'indirizzo resta dentro */
+  .ea-ways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); }
   .ea-way {
     display: grid; gap: 4px; text-decoration: none; color: var(--ink);
     transition: transform 0.15s ease, border-color 0.15s ease;
@@ -198,9 +199,9 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
   .ea-h-card { font-size: clamp(1.3rem, 2.6vw, 1.6rem) !important; }
 
   .ea-steps { padding: 0; list-style: none; counter-reset: passo; margin-bottom: 24px; }
-  .ea-steps li { counter-increment: passo; position: relative; padding-left: 52px; margin-bottom: 16px; min-height: 36px; }
+  .ea-steps li { counter-increment: passo; position: relative; padding-left: calc(max(36px, 2em) + 16px); margin-bottom: 16px; min-height: max(36px, 2em); }
   .ea-steps li::before {
-    content: counter(passo); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%;
+    content: counter(passo); position: absolute; left: 0; top: calc(0.8em - max(18px, 1em)); width: max(36px, 2em); height: max(36px, 2em); border-radius: 50%;
     display: grid; place-items: center; background: var(--brand-strong); color: var(--on-brand); font-weight: var(--w-strong);
   }
 
@@ -218,7 +219,7 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
   /* Righe a tutta larghezza, titolo a sinistra: in tre colonne le schede erano di 218 px, coi titoli su tre righe */
   .ea-rest { gap: 16px; }
   .ea-rest h3 { font-size: 1.15rem; }
-  @media (min-width: 640px) { .ea-rest .card { display: grid; grid-template-columns: 13em 1fr; gap: 24px; align-items: baseline; } .ea-rest h3 { margin: 0; } }
+  @media (min-width: 44em) { .ea-rest .card { display: grid; grid-template-columns: 13em 1fr; gap: 24px; align-items: baseline; } .ea-rest h3 { margin: 0; } }
 
   .ea-device .split { align-items: start; }
 </style>

@@ -55,7 +55,7 @@ const anno = 2026;
   /* Fondo pieno: sulle pagine corte la luce in cima non passa sotto il pie' di pagina */
   .site-footer { background: linear-gradient(var(--surface-2), var(--surface-2)) var(--bg); border-top: 1px solid var(--line); padding-block: 56px 32px; margin-top: 24px; }
   .site-footer__top { display: grid; gap: 40px; }
-  .site-footer__brand .small { margin-top: 16px; max-width: 320px; }
+  .site-footer__brand .small { margin-top: 16px; max-width: max(320px, 21em); }
   .site-footer__cols { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); }
   .site-footer__h { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
   .site-footer ul { list-style: none; padding: 0; margin: 0; }
