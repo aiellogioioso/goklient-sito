@@ -5,12 +5,13 @@
 // "Aggiorna le preferenze sui cookie" servono solo se il sito usa cookie di profilazione: oggi no, quindi non ci sono.
 // Niente riassunto "In breve" scritto da noi: il testo di LegalBlink dice che il sito rilascia cookie tecnici, e
 // l'iframe stesso carica risorse da app.legalblink.it. Vale solo il loro testo.
+// Il sito non conta le visite: se un giorno si aggiunge uno strumento, vanno aggiornati prima i testi legali.
 // Nessun banner: se servira', lo prepara lo studio legale (CLAUDE.md).
 import Base from '../layouts/Base.astro';
 ---
 <Base
   title="Cookie - goKlient"
-  description="Quali cookie usa il sito goklient.app e come si contano le visite."
+  description="Quali cookie usa il sito goklient.app: la cookie policy di goKlient S.R.L."
 >
   <section class="section section--brand lg-hero">
     <div class="container container--narrow">
@@ -22,13 +23,7 @@ import Base from '../layouts/Base.astro';
 
   <section class="section section--tight">
     <div class="container container--narrow">
-      <h2>Statistiche delle visite</h2>
-      <p class="placeholder">
-        [Strumento per contare le visite: da scegliere. Quando è scelto, qui si scrive quale, che cosa conta e se usa
-        cookie.]
-      </p>
-
-      <h2>Il testo completo</h2>
+      <h2>Cookie policy</h2>
       <iframe
         class="lg-policy"
         src="https://app.legalblink.it/api/documents/6b095f8dd930720023f5cc0b/cookie-policy-it"
