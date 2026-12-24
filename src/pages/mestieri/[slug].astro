@@ -99,7 +99,7 @@ const testimonianze = config.testimonianze.filter((t) =>
       <div class="card s-clienti">
         <div class="icon-dot"><Icon name="clienti" /></div>
         <div>
-          <h2 id="clienti-titolo">I tuoi clienti</h2>
+          <h2 id="clienti-titolo" class="h-card">I tuoi clienti</h2>
           <p class="muted">I tipi di cliente già pronti quando scegli questo mestiere. Puoi rinominarli quando vuoi.</p>
           <ul class="pillole">
             {m.clienti.map((c) => <li class="badge">{c}</li>)}
@@ -287,13 +287,14 @@ const testimonianze = config.testimonianze.filter((t) =>
   @media (min-width: 640px) { .scadenze { --col: 2; --gap: clamp(16px, 2.5vw, 28px); display: flex; flex-wrap: wrap; justify-content: center; } .scadenza { flex: 0 1 calc((100% - (var(--col) - 1) * var(--gap)) / var(--col)); } }
   @media (min-width: 860px) { .scadenze { --col: 3; } }
   .scadenza { margin: 0; display: flex; gap: 14px; align-items: flex-start; padding: 20px 22px; }
-  .scadenza > div { min-width: 0; overflow-wrap: anywhere; }
-  .scadenza h3 { font-size: 1.15rem; margin: 2px 0 0.3em; }
+  /* Solo il nome: sta a meta' dell'icona. Con la frase sotto si parte dall'alto */
+  .scadenza > div { min-width: 0; min-height: 40px; display: grid; align-content: center; overflow-wrap: anywhere; }
+  .scadenza h3 { font-size: 1.15rem; margin: 0; }
   .scadenza__icon {
     flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center;
     background: var(--brand-soft); color: var(--brand-strong);
   }
-  .scadenza__frase { margin: 0; color: var(--ink-2); font-style: italic; }
+  .scadenza__frase { margin: 0.3em 0 0; color: var(--ink-2); font-style: italic; }
 
   /* d-e. Listino e ordini */
   .h-card { font-size: clamp(1.4rem, 2.6vw, 1.8rem); }

@@ -27,12 +27,12 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
       <div class="grid grid-2 ea-ways">
         <a class="card ea-way" href="#dall-app">
           <span class="icon-dot"><Icon name="telefono" /></span>
-          <strong>Dall'app</strong>
+          <strong>Dall'app <Icon name="freccia" size={20} /></strong>
           <span class="muted">Altro, Sincronizzazione cloud, "Elimina account goKlient"</span>
         </a>
         <a class="card ea-way" href="#senza-app">
           <span class="icon-dot"><Icon name="email" /></span>
-          <strong>Senza l'app</strong>
+          <strong>Senza l'app <Icon name="freccia" size={20} /></strong>
           <span class="muted">Con un'email a {email}</span>
         </a>
       </div>
@@ -177,12 +177,14 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
   .ea-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
 
   .ea-ways { margin-top: 28px; }
+  @media (min-width: 640px) { .ea-ways { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .ea-way {
     display: grid; gap: 4px; text-decoration: none; color: var(--ink);
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   .ea-way .icon-dot { margin-bottom: 10px; }
-  .ea-way strong { font-size: 1.25rem; font-family: var(--font-title); letter-spacing: -0.01em; }
+  .ea-way strong { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-family: var(--font-title); letter-spacing: -0.01em; }
+  .ea-way strong :global(svg) { color: var(--brand-strong); flex: none; }
   .ea-way:hover { transform: translateY(-2px); border-color: var(--brand-strong); color: var(--ink); }
 
   .ea-body { padding-block: clamp(40px, 6vw, 72px); }
@@ -213,8 +215,10 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
 
   .ea-list li { margin-bottom: 0.5em; }
 
-  .ea-rest { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  /* Righe a tutta larghezza, titolo a sinistra: in tre colonne le schede erano di 218 px, coi titoli su tre righe */
+  .ea-rest { gap: 16px; }
   .ea-rest h3 { font-size: 1.15rem; }
+  @media (min-width: 640px) { .ea-rest .card { display: grid; grid-template-columns: 13em 1fr; gap: 24px; align-items: baseline; } .ea-rest h3 { margin: 0; } }
 
   .ea-device .split { align-items: start; }
 </style>

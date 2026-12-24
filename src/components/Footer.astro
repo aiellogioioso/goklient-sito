@@ -52,7 +52,8 @@ const anno = 2026;
 </footer>
 
 <style>
-  .site-footer { background: var(--surface-2); border-top: 1px solid var(--line); padding-block: 56px 32px; margin-top: 24px; }
+  /* Fondo pieno: sulle pagine corte la luce in cima non passa sotto il pie' di pagina */
+  .site-footer { background: linear-gradient(var(--surface-2), var(--surface-2)) var(--bg); border-top: 1px solid var(--line); padding-block: 56px 32px; margin-top: 24px; }
   .site-footer__top { display: grid; gap: 40px; }
   .site-footer__brand .small { margin-top: 16px; max-width: 320px; }
   .site-footer__cols { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); }

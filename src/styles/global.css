@@ -184,6 +184,7 @@ a:hover { color: var(--brand-ink); }
 
 .eyebrow {
   display: inline-block; font-size: 1rem; font-weight: var(--w-strong); color: var(--brand-strong); margin-bottom: 0.75em;
+  text-wrap: balance;
 }
 /* Sulle sfumature il turchese dei testi passa al tono piu' scuro (contrasto AA) */
 .section--brand .eyebrow, .section--brand .more summary, .section--brand :where(a:not(.btn)) { color: var(--brand-ink); }
@@ -243,7 +244,7 @@ a:hover { color: var(--brand-ink); }
 .checks { list-style: none; padding: 0; }
 .checks li { position: relative; padding-left: 34px; margin-bottom: 0.7em; }
 .checks li::before {
-  content: ''; position: absolute; left: 0; top: 0.3em; width: 22px; height: 22px; border-radius: 50%;
+  content: ''; position: absolute; left: 0; top: calc(0.8em - 11px); width: 22px; height: 22px; border-radius: 50%; /* a meta' della prima riga */
   background: var(--brand-soft) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2308706a' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 14px no-repeat;
 }
 @media (prefers-color-scheme: dark) {
@@ -264,6 +265,7 @@ a:hover { color: var(--brand-ink); }
   display: inline-flex; align-items: center; justify-content: center; gap: 10px;
   min-height: 54px; padding: 6px 28px; text-align: center; line-height: 1.25; border-radius: 999px; font: inherit; font-family: var(--font-title); font-weight: var(--w-strong);
   font-size: 1.05rem; text-decoration: none; border: 2px solid transparent; cursor: pointer;
+  text-wrap: balance;
   transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
 }
 .btn:hover { transform: translateY(-1px); }
@@ -328,16 +330,17 @@ a:hover { color: var(--brand-ink); }
 
 /* ---------- Tessere dei mestieri (indice e "Altri mestieri vicini") ---------- */
 .tessere {
-  list-style: none; padding: 0; margin: 0; display: grid; gap: 14px;
+  list-style: none; padding: 0; margin: 0; display: grid; --spazio: 14px; gap: var(--spazio);
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 /* /mestieri: famiglie da tredici, tre, sei e sei. Due colonne sul telefono, tre sul tablet, sette dal computer
-   (sette e sei, non sei, sei e una); la tessera che resterebbe da sola in fondo prende tutta la riga. */
-@media (max-width: 400px) { .tessere { gap: 10px; } }
-@media (max-width: 599px) { .tessere:not(.tessere--vicini) li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
+   (sette e sei, non sei, sei e una); la tessera che resta da sola in fondo sta al centro, larga come le altre
+   (stessa regola dei promemoria nelle pagine di mestiere). */
+@media (max-width: 400px) { .tessere { --spazio: 10px; } }
+@media (max-width: 599px) { .tessere:not(.tessere--vicini) li:last-child:nth-child(odd) { grid-column: 1 / -1; justify-self: center; width: calc((100% - var(--spazio)) / 2); } }
 @media (min-width: 600px) and (max-width: 1023px) {
   .tessere:not(.tessere--vicini) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .tessere:not(.tessere--vicini) li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+  .tessere:not(.tessere--vicini) li:last-child:nth-child(3n + 1) { grid-column: 2; }
 }
 .tessere li { margin: 0; min-width: 0; }
 .tessera {
