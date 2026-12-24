@@ -15,6 +15,8 @@ export interface Mestiere {
   slug: string;
   tessera: string;
   nome: string;
+  /** Nome del mestiere nella demo dell'app, se è diverso dalla tessera del sito. */
+  nomeApp?: string;
   famiglia: Famiglia;
   codice: string;
   titolo: string;
@@ -552,8 +554,9 @@ export const mestieri: Mestiere[] = [
   {
     key: "fiori",
     slug: "floricoltori",
-    tessera: "Floricoltori",
-    nome: "Floricoltori",
+    tessera: "Fioristi",
+    nome: "Fioristi",
+    nomeApp: "Floricoltori",
     famiglia: "terra",
     codice: "C21",
     titolo: "goKlient per floricoltori",
