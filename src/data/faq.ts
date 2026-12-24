@@ -160,7 +160,7 @@ Che cosa fare:
     titolo: "Eliminare l'account",
     domande: [
       faq('32', `Come elimino il mio account goKlient?`,
-        `Dall'app: Altro, Sincronizzazione cloud, "Elimina account goKlient". Si fa in due tempi, la richiesta e poi la conferma dopo almeno 4 ore. Dopo la conferma i dati vengono cancellati dal cloud entro 30 giorni e fino ad allora puoi ripensarci. Senza l'app, scrivi a ${config.emailInfo} dall'indirizzo del tuo account, con oggetto "Eliminazione account goKlient". Tutti i dettagli nella pagina "Eliminare l'account e i dati".`,
+        `Dall'app: Altro, Sincronizzazione cloud, "Elimina account goKlient". Si fa in due tempi, la richiesta e poi la conferma tra 4 e 48 ore dopo. Dopo la conferma i dati vengono cancellati dal cloud entro 30 giorni e fino ad allora puoi ripensarci. Senza l'app, scrivi a ${config.emailInfo} dall'indirizzo del tuo account, con oggetto "Eliminazione account goKlient". Tutti i dettagli nella pagina "Eliminare l'account e i dati".`,
         [
           { testo: config.emailInfo, href: `mailto:${config.emailInfo}` },
           { testo: `Eliminare l'account e i dati`, href: '/elimina-account' },
