@@ -1,5 +1,6 @@
 ---
 // Pagina di settore: una sola pagina modello genera le 25 pagine (struttura a-h, sez. 5 del brief; testi: parte C).
+import { srcsetAvif, misure } from '../../leggere';
 import { inAttesa, etichetta } from '../../distribuzione';
 import Base from '../../layouts/Base.astro';
 import DownloadButtons from '../../components/DownloadButtons.astro';
@@ -85,7 +86,10 @@ const testimonianze = config.testimonianze.filter((t) =>
         </div>
         <figure class="scena">
           <a class="scena__foglio" href={m.immagine}>
-            <img src={m.immagine} alt={alt} width={imgW} height={imgH} loading="eager" decoding="async" />
+            <picture>
+              <source type="image/avif" srcset={await srcsetAvif(m.immagine)} sizes={misure.lettere} />
+              <img src={m.immagine} alt={alt} width={imgW} height={imgH} loading="eager" decoding="async" />
+            </picture>
           </a>
           <figcaption class="small">Una delle tre lettere pronte nella demo per {m.tessera}: la mandi a te stesso per email e vedi come arriva a un cliente. <a href={m.immagine}>Apri la lettera a grandezza piena</a>.</figcaption>
         </figure>

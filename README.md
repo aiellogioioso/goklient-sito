@@ -97,6 +97,9 @@ Classi CSS comuni (in `global.css`): `container`, `container--narrow`, `section`
 
 ## Immagini disponibili (`public/img/`)
 
+Nel sito si mettono solo i WebP: dalle cartelle `schermate/` e `lettere/` la build ricava da sola le versioni AVIF, più leggere
+e in due larghezze (`src/leggere.ts`), e il browser sceglie. Il WebP resta la riserva per i browser vecchi.
+
 Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e pulsanti di Android già tolti; gli originali interi sono nella storia di git prima del 22/12/2026):
 
 | File | Altezza | Che cosa mostra | Stato |

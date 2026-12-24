@@ -4,16 +4,21 @@
 // Tutti i telefoni hanno le stesse proporzioni e la stessa larghezza (--telefono, in global.css): la schermata deve essere
 // nel formato unico, altrimenti la build si ferma. Colori e misure si leggono dal file (src/schermate.ts).
 import { schermata, formato } from '../schermate';
+import { srcsetAvif, misure } from '../leggere';
 interface Props { src: string; alt: string; variant?: 'phone' | 'tablet'; class?: string; eager?: boolean }
 const { src, alt, variant = 'phone', class: cls = '', eager = false } = Astro.props;
 const s = await schermata(src);
+const leggera = variant === 'phone' ? await srcsetAvif(src) : null;
 if (variant === 'phone' && (s.width !== formato.width || s.height !== formato.height)) {
   throw new Error(`${src} e' ${s.width}x${s.height}: dentro un telefono serve ${formato.width}x${formato.height} (vedi README)`);
 }
 ---
 <figure class:list={['device', `device--${variant}`, cls]}>
   <div class="device__screen" style={`--fascia: ${s.fascia}`}>
-    <img src={s.src} alt={alt} width={s.width} height={s.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    <picture>
+      {leggera && <source type="image/avif" srcset={leggera} sizes={misure.schermate} />}
+      <img src={s.src} alt={alt} width={s.width} height={s.height} loading={eager ? 'eager' : 'lazy'} decoding="async" />
+    </picture>
   </div>
 </figure>
 
