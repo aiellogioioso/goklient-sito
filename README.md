@@ -104,8 +104,8 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 | `p1-mia-azienda.webp` | 1407 | Altro > La mia azienda (parte bassa: IVA, frase, condizioni) | definitiva |
 | `p2-evento-preventivo.webp` | 1330 | Evento con 2 prodotti, pulsanti "Prodotto +" e "Preventivo" | definitiva |
 | `p3-foglio-bozza.webp` | 1330 | Preventivo in bozza con intestazione dell'azienda inventata | definitiva |
-| `p4-preventivo-numerato.webp` | 1330 | Preventivo numerato 2026/021 | definitiva |
-| `p4b-revisione.webp` | 1330 | Revisione con la lettera (2026/017a) | definitiva |
+| `p4-preventivo-numerato.webp` | 1330 | Preventivo numerato 2026/001 | definitiva |
+| `p4b-revisione.webp` | 1330 | Revisione con la lettera (2026/001a) | definitiva |
 | `p5-elenco-preventivi.webp` | 1065 | Altro > Preventivi | definitiva |
 | `p6-contatti-badge.webp` | 1330 | Lista contatti con le "P" | definitiva |
 | `f16-esportazione.webp` | 1330 | Gestione archivi > Esportazione | definitiva |
@@ -127,9 +127,8 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 
 **Schermate composte** (22/12/2026, decisione di Giovanni): completate con parti vere di altre schermate dell'app, in attesa delle
 catture nuove a tutto schermo. Vanno sostituite appena arrivano. Il 24/12/2026 sono state sostituite con le catture della
-beta 4.4.31 tutte quelle composte tranne questa (i preventivi nuovi aspettano dati della dimostrazione):
+beta 4.4.31 tutte quelle composte.
 
-- `p4b-revisione`: tolta la riga di testo a metà; tabella da `p2-evento-preventivo`, col totale della revisione.
 
 Mestieri: `mestieri/<chiave>.svg` (stemma del mestiere, 25, per le tessere) e, come immagine di apertura di ogni
 pagina di mestiere, la lettera vera della demo `lettere/<chiave>.webp` (1000×1395, 25, con la foto del mestiere
