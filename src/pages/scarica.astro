@@ -9,7 +9,7 @@ import { config, testoWindows, rigaRequisiti } from '../config';
 import { via } from '../distribuzione';
 
 const title = 'Scarica goKlient per Android';
-const description = `Scarica goKlient per telefono e tablet Android 11 o successivo e provalo gratis per 30 giorni. ${testoWindows}`;
+const description = `Scarica goKlient per telefono e tablet Android 11 o successivo e provala gratis per ${config.prezzi.giorniProva} giorni, senza carta.`;
 
 const { apk } = config;
 // Indirizzo da scrivere nel browser del telefono: viene dal dominio del sito (astro.config.mjs), non scritto a mano.
@@ -145,7 +145,7 @@ const quantiPassi = passi.length === 4 ? 'Quattro' : 'Tre';
           <h2 id="win-title" class="win__title">Computer Windows</h2>
           {config.windowsDisponibile ? (
             <>
-              <p>{testoWindows} Sul computer ritroverai gli stessi clienti, proposte d'ordine e scadenze del telefono.</p>
+              <p>{testoWindows} Sul computer ritrovi gli stessi clienti, proposte d'ordine e scadenze del telefono.</p>
               <p class="small">Si scarica dal Microsoft Store. Requisiti: Windows 10 versione 1809 o successiva, oppure Windows 11.</p>
               <p class="placeholder">[collegamento al Microsoft Store: da inserire]</p>
             </>
@@ -171,10 +171,10 @@ const quantiPassi = passi.length === 4 ? 'Quattro' : 'Tre';
           <li>Apri goKlient. Se vuoi provarla, scegli la dimostrazione, anche senza account, e il tuo mestiere.</li>
           <li>Quando sei pronto per i tuoi clienti, crei gratuitamente il tuo account.</li>
           <li>Configura la tua casella di posta da <strong>Email, Configura casella</strong>.</li>
-          <li>Se usi più apparecchi, attiva il cloud da <strong>Altro, Sincronizzazione cloud</strong>.</li>
+          <li>Se usi più apparecchi o fai preventivi in PDF, attiva il cloud da <strong>Altro, Sincronizzazione cloud</strong>.</li>
           <li>Porta dentro i clienti che hai già.</li>
         </ol>
-        <p class="small">Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi.</p>
+        <p class="small">Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati d'esempio restano tre giorni, poi i dati tornano come nuovi.</p>
         <div class="btn-row">
           <a class="btn btn--ghost" href="/come-funziona">Leggi "Come funziona" <Icon name="freccia" /></a>
         </div>
@@ -216,7 +216,7 @@ const quantiPassi = passi.length === 4 ? 'Quattro' : 'Tre';
         </details>
       </div>
 
-      <p class="note app-note">Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi o vuoi una copia sempre aggiornata dei tuoi dati.</p>
+      <p class="note app-note">Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi, se vuoi una copia sempre aggiornata dei tuoi dati o se fai preventivi in PDF, perché il numero lo dà il cloud.</p>
 
       <div class="btn-row">
         <a class="btn btn--ghost" href="/domande-frequenti#piu-apparecchi">Leggi le domande sul cloud <Icon name="freccia" /></a>

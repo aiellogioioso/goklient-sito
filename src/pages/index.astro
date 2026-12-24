@@ -65,7 +65,7 @@ const cinque = [
     titolo: 'I tuoi clienti in una lista sola',
     breve: 'Cerca per nome, azienda, città o note. Un pallino colorato ti dice chi richiamare prima.',
     completo:
-      'Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto a ogni cliente un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana.',
+      "Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto ai clienti con eventi c'è un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana, grigio se non c'è una scadenza.",
     img: {
       src: '/img/schermate/h1-contatti-demo.webp',
       alt: 'La lista dei contatti sul telefono: in alto la casella Cerca e i filtri per tipo (Tutti, Grossista, Ristorante), sotto i clienti, alcuni con un pallino verde o grigio con il numero degli eventi.',
@@ -76,7 +76,7 @@ const cinque = [
     titolo: 'Le scadenze, prima che scadano',
     breve: 'Metti una data al richiamo o alla consegna: la Home ti avvisa per tempo, e con un tocco la copi nel calendario del telefono.',
     completo:
-      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se lo attivi, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
+      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se attivi l'avviso, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
     img: {
       src: '/img/schermate/h1-home-demo.webp',
       alt: 'La Home di goKlient sul telefono: i contatori di contatti, eventi e prodotti e, sotto, la striscia rossa che dice quante scadenze sono passate e quante stanno arrivando.',
@@ -121,7 +121,7 @@ const cinque = [
 // 1.6 I dati dei tuoi clienti restano tuoi: punti del Completo, parola per parola.
 // ATTENZIONE (brief, riga 456): sul cloud si dice solo cio' che sta nell'ultimo punto, niente "cifrati con la tua chiave".
 const puntiDati = [
-  'Il tuo archivio vive sul tuo apparecchio. Se attivi il cloud, è separato da quello di ogni altro utente: nessuno vede i tuoi clienti.',
+  'Il tuo archivio vive sul tuo apparecchio. Se attivi il cloud, è separato da quello di ogni altro utente: gli altri utenti non vedono i tuoi clienti.',
   'La copia di sicurezza su file è cifrata: non si legge aprendola con un altro programma, ma va custodita come un documento con i dati dei tuoi clienti.',
   'La password della tua casella di posta non viaggia mai nel cloud.',
   'Chi ti chiede per email di essere cancellato lo registri con "Elabora email ricevute": da quel momento gli invii di gruppo non lo raggiungono più.',
@@ -185,7 +185,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
       {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la lettera si vede gia' nella prima schermata. */}
       <div class="hero__extra">
         <ul class="hero__trust">
-          <li><Icon name="lucchetto" size={20} /> Dati su server in Italia</li>
+          <li><Icon name="lucchetto" size={20} /> Cloud su server in Italia</li>
           <li><Icon name="senzarete" size={20} /> Funziona anche senza rete</li>
           <li><Icon name="mestiere" size={20} /> 28 mestieri già pronti</li>
         </ul>
@@ -354,7 +354,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <div>
             <p>
               Con il tuo accesso goKlient colleghi {apparecchi} allo stesso archivio: registri un cliente in fiera e la
-              sera lo ritrovi {w ? 'sugli altri apparecchi' : 'sul tablet'}, senza fare nulla. In cantina o in galleria il
+              sera lo ritrovi {w ? 'sugli altri apparecchi' : 'sul tablet'}. In cantina o in galleria il
               telefono non prende? Inserisci, modifichi, prepari le proposte d'ordine: tutto resta salvato e si allinea quando torna la
               rete, mentre goKlient è aperta sullo schermo.
             </p>
@@ -384,7 +384,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <li><Icon name="sync" size={22} /> Lo stesso archivio su tutti i tuoi apparecchi.</li>
           <li><Icon name="senzarete" size={22} /> Senza rete lavori lo stesso.</li>
         </ul>
-        <p class="note devices__note">Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi o vuoi una copia sempre aggiornata dei tuoi dati.</p>
+        <p class="note devices__note">Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi, se vuoi una copia sempre aggiornata dei tuoi dati o se fai preventivi in PDF, perché il numero lo dà il cloud.</p>
       </div>
     </div>
   </section>
@@ -430,7 +430,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </p>
         <p class="demo-tile">
           <span class="icon-dot"><Icon name="demo" /></span>
-          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi.</span>
+          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati d'esempio restano tre giorni, poi i dati tornano come nuovi.</span>
         </p>
         <details class="more">
           <summary>Leggi di più</summary>
@@ -443,7 +443,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             </p>
             <p>
               Se configuri la tua casella di posta, puoi mandare a te stesso le lettere e i documenti della
-              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
+              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche ai dati d'esempio restano tre giorni, poi i dati tornano come nuovi. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
               da lì parte la prova di {config.prezzi.giorniProva} giorni.
             </p>
           </div>
