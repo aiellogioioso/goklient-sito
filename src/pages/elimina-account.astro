@@ -43,11 +43,14 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
     <section aria-labelledby="account-title">
       <h2 id="account-title">Che cosa è l'account goKlient</h2>
       <p>
-        È l'accesso (email e password) che crei in Altro, Sincronizzazione cloud, per collegare i tuoi apparecchi
-        allo stesso archivio.
+        È l'accesso (email e password) che crei alla prima apertura di goKlient, con <strong>«Crea l'account o
+        accedi»</strong>, oppure dalla Home con <strong>«Crea l'account»</strong> se stai provando i dati di esempio.
+        È gratuito e serve per usare goKlient con i tuoi clienti: per la prova, l'abbonamento e gli apparecchi
+        collegati. Il cloud resta facoltativo.
       </p>
       <p class="note">
-        Se non hai mai attivato il cloud, non hai un account goKlient e i tuoi dati stanno solo sul tuo apparecchio.
+        Se hai usato solo la dimostrazione, senza creare l'account, non c'è nessun account da eliminare: i dati
+        d'esempio stanno solo sul tuo apparecchio.
       </p>
     </section>
 
@@ -94,8 +97,8 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
       <h2 id="app-title">Dall'app</h2>
       <ol class="ea-steps">
         <li>Apri <strong>Altro</strong>, poi <strong>Sincronizzazione cloud</strong>.</li>
-        <li>Tocca <strong>"Elimina account goKlient"</strong>.</li>
-        <li>Si fa in due tempi: prima la richiesta, poi la conferma, tra 4 e 48 ore dopo. Così nessuno lo fa per sbaglio.</li>
+        <li>In fondo alla pagina, nel riquadro <strong>"Eliminare l'account goKlient"</strong>, tocca <strong>"Elimina account goKlient"</strong>.</li>
+        <li>Si fa in due tempi: prima la richiesta, poi la conferma, dopo almeno 4 ore, con la password dell'account. Così nessuno lo fa per sbaglio.</li>
       </ol>
       <figure class="card ea-shot">
         <img
@@ -104,7 +107,7 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
           height={scheda.height}
           loading="lazy"
           decoding="async"
-          alt="La scheda dell'app intitolata «Eliminare l'account goKlient»: spiega che si eliminano l'account e i dati nel cloud, che si fa in due tempi e che serve la password dell'account; sotto, il pulsante rosso «Elimina account goKlient»."
+          alt="La scheda dell'app intitolata «Eliminare l'account goKlient»: spiega che si eliminano l'account e i dati nel cloud, che i dati sull'apparecchio restano, che si fa in due tempi con la conferma dopo 4 ore e che serve la password dell'account; sotto, il pulsante rosso «Elimina account goKlient»."
         />
       </figure>
     </section>
@@ -123,6 +126,20 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
         </div>
       </div>
       <p>Ti mandiamo una conferma a quello stesso indirizzo e ti rispondiamo entro 5 giorni lavorativi.</p>
+    </section>
+
+    <section aria-labelledby="abb-title">
+      <h2 id="abb-title">Se hai un abbonamento</h2>
+      <p>
+        Alla conferma dell'eliminazione lo disdiciamo noi: non ci saranno altri addebiti. Il periodo già pagato non si
+        rimborsa. Se annulli l'eliminazione entro i 30 giorni, l'abbonamento vale fino alla fine del periodo già pagato
+        e puoi riattivare il rinnovo.
+      </p>
+      <p class="note">
+        Se ti sei abbonato da privato e sei ancora nei 14 giorni dall'abbonamento, prima di eliminare l'account puoi
+        recedere e avere il rimborso integrale, dalla tua area cliente sul sito: l'eliminazione dell'account, da sola,
+        non vale come recesso.
+      </p>
     </section>
 
     <section aria-labelledby="cosa-title">
@@ -156,11 +173,23 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
       <div class="grid ea-rest">
         <div class="card">
           <h3>I dati sui tuoi apparecchi</h3>
-          <p>Finché non li cancelli tu.</p>
+          <p>Finché non li cancelli tu. Per riaprirli in goKlient serve un nuovo account.</p>
         </div>
         <div class="card">
           <h3>Un registro tecnico</h3>
           <p>Con le sole date, senza dati personali leggibili, per 12 mesi.</p>
+        </div>
+        <div class="card">
+          <h3>Le fatture</h3>
+          <p>Per la durata prevista dalla legge, 10 anni: siamo obbligati a conservarle.</p>
+        </div>
+        <div class="card">
+          <h3>Le prove del contratto</h3>
+          <p>Senza nome né email, legate ai soli codici: l'approvazione delle clausole, i recessi, i pagamenti e il codice della licenza. Per 10 anni, come spiega l'<a href="/privacy">informativa</a>.</p>
+        </div>
+        <div class="card">
+          <h3>La prova gratuita</h3>
+          <p>L'identificativo dell'apparecchio e la data della prima prova, per 24 mesi, per non dare una seconda prova gratuita.</p>
         </div>
         <div class="card">
           <h3>Le copie automatiche del cloud</h3>
