@@ -26,6 +26,11 @@ const ogImage = new URL('/og.png', Astro.site);
     {/* Passaggio morbido fra le pagine, solo col mouse: sui telefoni Android andava a scatti (Eugenio, Honor, 26/12/2026). In linea: solo nel CSS esterno il browser a volte lo legge tardi e lo salta. */}
     <style is:inline>@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) { @view-transition { navigation: auto; } }</style>
     <script is:inline>
+      // Telefoni con poca memoria (4 GB o meno: lo dice Chrome su Android, iPhone e computer restano come sono):
+      // barra piena invece del vetro e salti immediati agli argomenti (Header.astro, global.css).
+      if (navigator.deviceMemory <= 4 && matchMedia('(pointer: coarse)').matches) document.documentElement.classList.add('leggero');
+    </script>
+    <script is:inline>
       // Lo stemma del mestiere vola dalla tessera alla pagina del mestiere, e al ritorno rientra nella tessera.
       // Il nome si da' solo alla tessera toccata e solo durante il passaggio: due nomi uguali annullerebbero tutto.
       (function () {

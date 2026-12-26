@@ -119,6 +119,9 @@ html {
   a:hover, .btn:hover { transform: none !important; }
 }
 
+/* Telefoni con poca memoria (classe messa in Base.astro): su pagine lunghe lo scorrimento morbido durava fino a 1,4 s */
+html.leggero { scroll-behavior: auto; }
+
 body {
   margin: 0;
   font-family: var(--font);
