@@ -515,7 +515,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero__btn { min-height: 56px; font-size: 1.1rem; }
   .hero__cta-note { margin: 0; }
-  .hero__btn2 { min-height: 48px; }
+  /* Stacca il secondo pulsante dalla nota della prova: senza la riga del prezzo restavano attaccati */
+  .hero__btn2 { min-height: 48px; margin-top: 8px; }
   /* Una sotto l'altra: affiancate restavano spaiate, due e una */
   .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .hero__trust li { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
