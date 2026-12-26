@@ -12,17 +12,30 @@ import { via, inAttesa, etichetta } from '../distribuzione';
 import { mestieri } from '../data/mestieri';
 import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
-const title = "goKlient - Clienti, proposte d'ordine e preventivi";
+const title = 'App per gestire clienti, scadenze e preventivi - goKlient';
+const description =
+  "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
 // Scheda della societa' e dell'app per Google (piano SEO del 04/12/2026, nota 74 punto 7).
 // Solo dati gia' scritti sul sito: societa' e prezzi da config. Niente valutazioni o recensioni.
 const sitoHome = Astro.site ?? new URL('https://www.goklient.app');
 const prezzoNum = (t: string) => t.replace(',', '.');
 // La sede si legge da config.societa.sede ("Via ..., 34070 Comune (GO)"): se cambia forma, l'indirizzo non compare.
 const sedeParti = config.societa?.sede.match(/^(.+), (\d{5}) (.+) \(([A-Z]{2})\)$/) ?? null;
+const idSocieta = new URL('/#societa', sitoHome).href;
 const schedaGoogle = JSON.stringify([
+  // Il nome del sito che Google mostra sopra il risultato.
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'goKlient',
+    url: new URL('/', sitoHome).href,
+    inLanguage: 'it-IT',
+    publisher: { '@id': idSocieta },
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': idSocieta,
     name: config.societa?.ragioneSociale ?? 'goKlient',
     url: new URL('/', sitoHome).href,
     logo: new URL('/apple-touch-icon.png', sitoHome).href,
@@ -36,17 +49,21 @@ const schedaGoogle = JSON.stringify([
     '@type': 'SoftwareApplication',
     name: 'goKlient',
     operatingSystem: 'Android',
+    softwareRequirements: 'Android 11 o successivo',
     applicationCategory: 'BusinessApplication',
+    description,
     inLanguage: 'it-IT',
     url: new URL('/', sitoHome).href,
+    image: new URL('/og.png', sitoHome).href,
+    screenshot: ['h1-home-demo', 'h1-contatti-demo', 'h1-lettera-vino-foto', 'p4-preventivo-numerato'].map((n) => new URL(`/img/schermate/${n}.webp`, sitoHome).href),
+    publisher: { '@id': idSocieta },
+    ...(via === 'play' ? { installUrl: config.googlePlayUrl } : {}),
     offers: [
       { '@type': 'Offer', name: 'Abbonamento mensile', price: prezzoNum(config.prezzi.mensile.ivato), priceCurrency: 'EUR' },
       { '@type': 'Offer', name: 'Abbonamento annuale', price: prezzoNum(config.prezzi.annuale.ivato), priceCurrency: 'EUR' },
     ],
   },
 ]).replace(/</g, '\\u003c');
-const description =
-  "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
 
 const w = config.windowsDisponibile;
 const apparecchi = w ? 'telefono, tablet e computer' : 'telefono e tablet';
@@ -110,7 +127,7 @@ const cinque = [
     breve:
       "Dalla proposta d'ordine del cliente nasce il preventivo: lo correggi, diventa un PDF numerato e lo mandi per email.",
     completo:
-      "Inserisci una volta i dati della tua azienda. Poi, dalla scheda di un evento con una proposta d'ordine, tocchi Preventivo: il foglio è già composto, con la tua intestazione, il cliente, i prodotti, l'imponibile, l'IVA e il totale. Lo correggi come vuoi, poi lo trasformi in un PDF con il suo numero, per esempio 2026/011, e lo mandi per email. Se il cliente chiede una modifica, fai una nuova revisione: tiene lo stesso numero con una lettera, per esempio 2026/011 a, e lo storico resta nella scheda dell'evento.",
+      "Inserisci una volta i dati della tua azienda. Poi, dalla scheda di un evento con una proposta d'ordine, tocchi Preventivo: il foglio è già composto, con la tua intestazione, il cliente, i prodotti, l'imponibile, l'IVA e il totale. Lo correggi come vuoi, poi lo trasformi in un PDF con il suo numero, per esempio 2026/011, e lo mandi per email. Se il cliente chiede una modifica, fai una nuova revisione: tiene lo stesso numero con una lettera, per esempio 2026/011a, e lo storico resta nella scheda dell'evento.",
     img: {
       src: '/img/schermate/p4-preventivo-numerato.webp',
       alt: "Un preventivo sul telefono con l'intestazione di un'acetaia inventata, il cliente Ristorante La Quercia e il titolo Preventivo n. 2026/021 del 02/11/2026; in basso i pulsanti Revisione e Invia.",
@@ -121,10 +138,10 @@ const cinque = [
 // 1.6 I dati dei tuoi clienti restano tuoi: punti del Completo, parola per parola.
 // ATTENZIONE (brief, riga 456): sul cloud si dice solo cio' che sta nell'ultimo punto, niente "cifrati con la tua chiave".
 const puntiDati = [
-  'Il tuo archivio vive sul tuo apparecchio. Se attivi il cloud, è separato da quello di ogni altro utente: gli altri utenti non vedono i tuoi clienti.',
+  `Il tuo archivio vive sui tuoi apparecchi (telefono e tablet Android${config.windowsDisponibile ? ' e computer Windows' : ''}). Se attivi il cloud, è separato da quello di ogni altro account goKlient: chi ha un altro account non vede i tuoi clienti. Chi usa goKlient con il tuo account, per esempio un collaboratore sul suo apparecchio, li vede tutti.`,
   'La copia di sicurezza su file è cifrata: non si legge aprendola con un altro programma, ma va custodita come un documento con i dati dei tuoi clienti.',
   'La password della tua casella di posta non viaggia mai nel cloud.',
-  'Chi non vuole più ricevere email viene escluso da solo dagli invii di gruppo.',
+  'Chi ti chiede per email di essere cancellato lo registri con "Elabora email ricevute": da quel momento gli invii di gruppo non lo raggiungono più.',
   'Prima di cancellare un archivio, goKlient fa da sola una copia di sicurezza.',
   'Le copie finiscono nella cartella Download/goKlient e goKlient ti ricorda di portarle anche fuori dal telefono: su una chiavetta, sul computer, in una email a te stesso.',
   'Nel cloud il tuo archivio sta su server Microsoft Azure in Italia, con il disco cifrato, e viaggia su una connessione protetta. Lo apriamo solo per la manutenzione del servizio: non consultiamo i tuoi dati e non li trasmettiamo a nessuno.',
@@ -176,7 +193,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </div>
       </div>
 
-      {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la lettera si vede gia' nella prima schermata. */}
+      {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la prima si vede gia' nella prima schermata. */}
       <div class="hero__extra">
         <ul class="hero__trust">
           <li><Icon name="lucchetto" size={20} /> Cloud su server in Italia</li>
@@ -186,16 +203,17 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <p class="small hero__req">{rigaRequisiti}</p>
       </div>
 
-      {/* Tre schermate: sul computer a ventaglio (lettera al centro, contatti a sinistra, Home a destra);
-          sul telefono scorrono col dito, una alla volta, prima la lettera. Catture H1 del 12/11/2026, solo dati demo. */}
+      {/* Tre schermate: sul computer a ventaglio (Home al centro, contatti a sinistra, lettera a destra); sul telefono
+          scorrono col dito, prima la Home. Dal 26/12/2026 la prima immagine e' la Home e non la lettera: deve dire
+          subito che cosa fa l'app. La lettera con la foto resta dietro (richiesta di Eugenio del 26/12). Solo dati demo. */}
       <div class="hero__fan" role="group" aria-label="Tre schermate dell'app">
         <figure class="hero__slide hero__slide--center">
           <PhoneFrame
-            src="/img/schermate/h1-lettera-vino-foto.webp"
-            alt="Una lettera della demo del vino scritta nell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
+            src="/img/schermate/h1-home-demo.webp"
+            alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
             eager
           />
-          <figcaption>Lettere ai tuoi clienti, con foto</figcaption>
+          <figcaption>Clienti e scadenze, appena apri l'app</figcaption>
         </figure>
         <figure class="hero__slide hero__slide--left">
           <PhoneFrame
@@ -207,11 +225,11 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </figure>
         <figure class="hero__slide hero__slide--right">
           <PhoneFrame
-            src="/img/schermate/h1-home-demo.webp"
-            alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
+            src="/img/schermate/h1-lettera-vino-foto.webp"
+            alt="Una lettera della demo del vino scritta nell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
             eager
           />
-          <figcaption>Le scadenze, prima che scadano</figcaption>
+          <figcaption>Lettere ai tuoi clienti, con foto</figcaption>
         </figure>
       </div>
     </div>
@@ -392,10 +410,10 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <div class="dati__intro">
           <span class="icon-dot dati__icon"><Icon name="lucchetto" /></span>
           <h2 id="dati-title">I dati dei tuoi clienti restano tuoi</h2>
-          <p class="lead">Sul tuo apparecchio, nel tuo archivio, con le copie di sicurezza.</p>
+          <p class="lead">Sui tuoi apparecchi, nel tuo archivio, con le copie di sicurezza.</p>
           <p>
-            L'archivio sta sul tuo apparecchio. Il cloud è una scelta e il tuo archivio è separato da quello di chiunque
-            altro. La copia di sicurezza su file è cifrata: custodiscila come un documento con i dati dei tuoi clienti.
+            L'archivio sta sui tuoi apparecchi. Il cloud è una scelta e il tuo archivio è separato da quello di ogni
+            altro account. La copia di sicurezza su file è cifrata: custodiscila come un documento con i dati dei tuoi clienti.
           </p>
           <p class="dati__link">
             <a href="/privacy">Leggi come trattiamo i dati <Icon name="freccia" size={20} /></a>
