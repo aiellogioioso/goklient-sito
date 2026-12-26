@@ -172,12 +172,6 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             ? <a class="btn btn--primary hero__btn" href={config.googlePlayUrl}>Scarica goKlient e provala gratis</a>
             : <a class="btn btn--primary hero__btn" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient e provala gratis')}</a>}
           <p class="small hero__cta-note">{inAttesa ? 'Quando arriva: subito la demo' : 'Subito la demo'}, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
-          {/* Prezzo in vista (revisione del 17/12/2026): stessi numeri di /prezzi, letti da config.prezzi */}
-          <p class="hero__price">
-            Dopo la prova: <strong>{config.prezzi.mensile.imponibile} euro + IVA al mese</strong> ({config.prezzi.mensile.ivato} euro
-            IVA inclusa), cloud compreso.{' '}
-            <a href="/prezzi">Vedi i prezzi</a>
-          </p>
           <a class="btn btn--ghost hero__btn2" href="/mestieri">Trova il tuo mestiere fra 28 pronti <Icon name="freccia" /></a>
         </div>
       </div>
@@ -521,10 +515,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero__btn { min-height: 56px; font-size: 1.1rem; }
   .hero__cta-note { margin: 0; }
-  .hero__price { margin: 0 0 6px; font-size: 1rem; color: var(--ink-2); }
-  .hero__price strong { color: var(--ink); }
-  .hero__price a { font-weight: 600; white-space: nowrap; }
-  .hero__btn2 { min-height: 48px; }
+  /* Stacca il secondo pulsante dalla nota della prova: senza la riga del prezzo restavano attaccati */
+  .hero__btn2 { min-height: 48px; margin-top: 8px; }
   /* Una sotto l'altra: affiancate restavano spaiate, due e una */
   .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .hero__trust li { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
@@ -571,6 +563,11 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .hero__slide--center { left: 50%; top: 0; transform: translateX(-50%); z-index: 2; }
     .hero__slide--left { left: 28px; top: 24px; transform: rotate(-7deg); transform-origin: bottom center; }
     .hero__slide--right { right: 28px; top: 24px; transform: rotate(7deg); transform-origin: bottom center; }
+  }
+  /* Sul computer apertura e "Ti riconosci?" hanno lo stesso fondo: i due margini si sommavano e lasciavano un vuoto */
+  @media (min-width: 900px) {
+    .hero { padding-bottom: 16px; }
+    .hero + .section { padding-top: clamp(40px, 6vw, 72px); }
   }
   /* Tablet in orizzontale: il ventaglio si stringe e resta nella colonna, senza toccare il bordo dello schermo */
   @media (min-width: 900px) and (max-width: 1279px) { .hero__slide--left { left: 58px; } .hero__slide--right { right: 58px; } }
