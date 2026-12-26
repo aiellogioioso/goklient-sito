@@ -26,9 +26,9 @@ for d in node_modules dist .astro; do mkdir -p $d && xattr -w 'com.apple.filepro
 | Interruttori (Windows, Google Play, manuale, dati società, prezzi, motto, email) | `src/config.ts` |
 | Colori, caratteri, classi comuni | `src/styles/global.css` |
 | Intestazione, piè di pagina, blocco "Hai una domanda?" | `src/components/`, `src/layouts/Base.astro` |
-| I 25 mestieri (testi, esempi dall'app, titoli per Google) | `src/data/mestieri.ts` |
+| I 28 mestieri (testi, esempi dall'app, titoli per Google) | `src/data/mestieri.ts` |
 | Le domande frequenti | `src/data/faq.ts` |
-| Pagine | `src/pages/` (una pagina modello `mestieri/[slug].astro` genera le 25 pagine di settore) |
+| Pagine | `src/pages/` (una pagina modello `mestieri/[slug].astro` genera le 28 pagine di settore) |
 | Immagini | `public/img/` |
 
 Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-account`, `/condizioni`.
@@ -58,7 +58,7 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
 ## Regole dei testi (dal brief)
 
 - I testi del brief si possono **accorciare**, ma non si aggiungono funzioni, numeri o promesse che non ci sono.
-- La parola **"errore"** non si usa mai. La parola **"CRM"** solo nel `title` e nella `description` delle pagine.
+- La parola **"errore"** non si usa mai. Mai la parola **"CRM"** nelle pagine, nemmeno nel `title` e nella `description`.
 - I concorrenti non si nominano. Nessun numero di utenti, nessuna recensione inventata.
 - Windows: sempre "Arriverà presto anche la versione per Windows", senza data. Usare `config.windowsDisponibile`
   e `testoWindows` / `rigaRequisiti` da `src/config.ts`, mai il testo scritto a mano.
@@ -117,7 +117,7 @@ Classi CSS comuni (in `global.css`): `container`, `container--narrow`, `section`
 ## Immagini disponibili (`public/img/`)
 
 Nel sito si mettono solo i WebP: dalle cartelle `schermate/` e `lettere/` la build ricava da sola le versioni AVIF, più leggere
-e in due larghezze (`src/leggere.ts`), e il browser sceglie. Il WebP resta la riserva per i browser vecchi.
+e in più larghezze (`src/leggere.ts`), e il browser sceglie. Il WebP resta la riserva per i browser vecchi.
 
 Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e pulsanti di Android già tolti; gli originali interi sono nella storia di git prima del 22/12/2026):
 
@@ -133,19 +133,17 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 | `f16-esportazione.webp` | 1330 | Gestione archivi > Esportazione | definitiva |
 | `f16b-avviso-copia.webp` | 1330 | Avviso "portala anche fuori" | definitiva |
 | `e1-elimina-account.webp` | 485 | Comando "Elimina account goKlient" (solo la scheda, senza cornice) | definitiva |
-| `h1-home-provvisoria.webp` | 1488 | Home chiara | PROVVISORIA (versione con R, numeri di prova) |
 | `h1-home-demo.webp` | 1330 | Home chiara, archivio della dimostrazione | definitiva (26/12/2026) |
+| `h1-lettera-vino-foto.webp` | 1330 | Lettera della cantina con il testo e la foto, davanti a tutte in apertura della Home | definitiva |
 | `h1-contatti-demo.webp` | 1330 | Lista contatti della dimostrazione, filtri interi | definitiva (beta 4.4.31) |
 | `h13-home-scura-provvisoria.webp` | 1488 | Home scura | PROVVISORIA |
 | `f1-scelta-tipologia.webp` | 1330 | "Scegli i tuoi tipi" | definitiva (beta 4.4.32) |
-| `f1-scelta-mestieri.webp` | 1488 | Scelta del mestiere | non usarla: elenco a metà scorrimento |
 | `f12-destinatari.webp` | 790 | Email, passo 1: i quattro modi di scegliere i destinatari | provvisoria pulita |
 | `f6-importazione.webp` | 1330 | Importazione (rubrica, Excel, biglietto) | definitiva (beta 4.4.31) |
 | `f20-aspetto.webp` | 1330 | Menu dell'aspetto (tre tinte) | definitiva (beta 4.4.31) |
 | `azzera-archivi.webp` | 1330 | Azzera archivi | definitiva (beta 4.4.31) |
 | `f4-citta-estera.webp` | 1336 | Città estera compilata da sola | provvisoria pulita |
 | `h8-demo-mestieri.webp` | 1330 | Dimostrazione: griglia dei mestieri, categoria "Negozi e laboratori" aperta | definitiva (beta 4.4.32, 28 mestieri) |
-| `h12-demo-due-mestieri.webp` | 1488 | Dimostrazione: due mestieri scelti | non usarla: prima fila di tessere tagliata |
 
 Nessuna schermata è più composta con pezzi di altre (26/12/2026). In `h1-home-demo` è coperta con lo sfondo solo la riga
 della versione, che nel sito non serve.
