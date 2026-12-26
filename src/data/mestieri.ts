@@ -22,6 +22,8 @@ export interface Mestiere {
   titolo: string;
   sottotitolo: string;
   breve: string;
+  /** Riquadro "In breve": una frase che si capisce anche da sola, solo con cose gia' scritte per questo mestiere. */
+  inBreve: string;
   completo: string;
   clienti: string[];
   scadenze: { nome: string; esempio?: string }[];
@@ -52,6 +54,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per cantine e produttori di vino",
     sottotitolo: "Clienti privati, ristoranti, enoteche: ognuno con le sue proposte d'ordine e le sue consegne.",
     breve: "Il listino della nuova annata, i campioni, l'invito in cantina, la consegna da fissare: tutto con la sua data.",
+    inBreve: "goKlient è un'app Android per cantine e produttori di vino. Tiene in ordine privati, ristoranti, grossisti e rivenditori, con i campioni da mandare, gli inviti alla degustazione, le consegne, il listino dell'annata e i preventivi in PDF.",
     completo: "In fiera raccogli decine di contatti; in cantina arrivano privati e ristoratori. Con goKlient registri il contatto al volo, anche fotografando il biglietto da visita, e lo ritrovi per tipo: utente finale, ristorante, grossista, rivenditore. Quando esce l'annata nuova, scrivi a tutti i ristoranti con una lettera già pronta, ognuno con il suo nome.",
     giornata: "Dalla fiera torni con una pila di biglietti da visita: li fotografi e goKlient compila automaticamente la scheda con nome, azienda, telefono ed email. In cantina arrivano privati e ristoratori, e ognuno ha la sua scheda con le proposte d'ordine e le consegne. Quando esce l'annata nuova, scegli i ristoranti e mandi a tutti la lettera pronta \"Listino delle nuove annate\", ognuno con il suo nome. In Home vedi chi aspetta i campioni e chi invitare alla degustazione.",
     domande: [
@@ -90,6 +93,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per caseifici e produttori di formaggi",
     sottotitolo: "Ristoranti, gastronomie, negozi: il fresco giusto, al giorno giusto.",
     breve: "Quanto fresco serve per il fine settimana? Segni quando chiederlo, e la consegna del lunedì: li ritrovi fra le scadenze.",
+    inBreve: "goKlient è un'app Android per caseifici e produttori di formaggi. Tiene in ordine ristoranti, gastronomie, grande distribuzione e privati, con le telefonate per il fresco, gli assaggi, le consegne, il listino e i preventivi in PDF.",
     completo: "Il fresco non aspetta. Con goKlient segni chi chiamare e quando: la gastronomia per il fine settimana, il ristorante per il tagliere, il negozio per il banco. Le proposte d'ordine si compongono dal listino e i totali si fanno da soli.",
     giornata: "Il fresco non aspetta: in Home vedi la gastronomia da sentire per il fine settimana e il ristorante che aspetta la burrata. Mentre sei al telefono componi la proposta d'ordine dal listino, e i totali si fanno da soli. La consegna del lunedì la segni sulla scheda del cliente, con la sua data. Quando il pecorino nuovo è pronto, segni a chi portare gli assaggi.",
     domande: [
@@ -127,6 +131,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per frantoi e produttori di olio",
     sottotitolo: "L'olio nuovo, le confezioni regalo, la molitura per conto terzi.",
     breve: "Quando arriva l'olio nuovo, lo sanno tutti i tuoi clienti con una sola lettera.",
+    inBreve: "goKlient è un'app Android per frantoi e produttori di olio. Tiene in ordine privati, rivenditori e negozi biologici, con chi risentire per l'olio nuovo, le latte da consegnare, il listino, i preventivi in PDF e una lettera pronta per la molitura per conto terzi.",
     completo: "Privati che tornano ogni anno, rivenditori, negozi biologici: goKlient li tiene divisi per tipo, e segni quando risentire chi torna ogni anno. All'arrivo della nuova frangitura mandi il listino a tutti; a Natale, l'offerta per le confezioni regalo.",
     giornata: "Quando arriva l'olio nuovo, i privati che tornano ogni anno aspettano di saperlo. Con goKlient scegli i clienti per tipo e mandi a tutti la lettera pronta \"È arrivato l'olio nuovo\", ognuno con il suo nome. Le latte da consegnare le segni con la loro data. Per Natale prepari l'offerta per le confezioni regalo dal listino e la mandi in PDF.",
     domande: [
@@ -163,6 +168,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per pesca e prodotti ittici",
     sottotitolo: "Il pescato di domani, la consegna del mattino, il listino del giorno.",
     breve: "Ristoranti e pescherie: segni chi sentire per il pescato di domani e lo ritrovi fra le scadenze.",
+    inBreve: "goKlient è un'app Android per chi vende pesce e prodotti ittici. Tiene in ordine ristoranti, pescherie e grande distribuzione, con chi sentire per il pescato di domani, le consegne del mattino, il listino e i preventivi in PDF.",
     completo: "Nel pesce i tempi sono stretti. Con goKlient hai i ristoranti, le pescherie e la grande distribuzione in una lista sola, divisi per tipo: quelli che ti servono li trovi in un attimo, e le consegne restano in ordine. Per le feste c'è una lettera pronta per raccogliere le prenotazioni: scegli i clienti e la mandi tu.",
     giornata: "Il pomeriggio si decide il pescato di domani. In Home vedi quali ristoranti e pescherie sentire, e mentre parlate componi la proposta d'ordine dal listino. L'orario della consegna del mattino lo segni sulla scheda del cliente. Per le feste mandi a tutti la lettera pronta per le prenotazioni, ognuno con il suo nome.",
     domande: [
@@ -199,6 +205,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per birrifici artigianali",
     sottotitolo: "Fusti, cotte nuove e vuoti da ritirare, locale per locale.",
     breve: "Quanti fusti servono per il fine settimana? E i vuoti da ritirare? Lo segni sulla scheda del locale e lo ritrovi fra le scadenze.",
+    inBreve: "goKlient è un'app Android per birrifici artigianali. Tiene in ordine bar, ristoranti, enoteche e privati, con i fusti da consegnare, i vuoti da ritirare, gli assaggi delle cotte nuove, il listino e i preventivi in PDF.",
     completo: "Bar, ristoranti, enoteche, privati: ognuno compra in modo diverso. Con goKlient segni quando sentirli prima del fine settimana, quando portare la birra nuova da provare e quando passare a ritirare i fusti vuoti. La lettera per la giornata di fine stagione è già scritta.",
     giornata: "Prima del fine settimana bisogna sapere quanti fusti servono. In Home vedi quali bar e ristoranti sentire, e su ogni scheda è segnato quando passare a ritirare i vuoti. Quando esce una cotta nuova, segni da chi portare gli assaggi e mandi a tutti i locali la lettera pronta \"Listino birre e fusti\". A fine stagione c'è già la lettera per la giornata al birrificio.",
     domande: [
@@ -235,6 +242,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per salumifici e norcinerie",
     sottotitolo: "Il banco della settimana, le stagionature pronte, le confezioni delle feste.",
     breve: "Gastronomie e ristoranti: segni chi sentire per il banco e quando consegnare, e li ritrovi in ordine di data.",
+    inBreve: "goKlient è un'app Android per salumifici e norcinerie. Tiene in ordine gastronomie, ristoranti, grande distribuzione e privati, con il banco della settimana, gli assaggi, le consegne, le confezioni delle feste, il listino e i preventivi in PDF.",
     completo: "Ogni gastronomia ha il suo giorno di consegna e il suo banco da riempire. Con goKlient segni il giovedì della consegna, gli assaggi del salame nuovo e le proposte d'ordine per le feste. Il listino divide stagionati, freschi e preparati.",
     giornata: "Ogni gastronomia ha il suo giorno di consegna e il suo banco da riempire. In goKlient la consegna del giovedì è segnata sulla scheda: qualche giorno prima la vedi in Home, insieme a chi chiamare per il banco della settimana. Quando il salame nuovo è pronto, segni a chi portare gli assaggi. Per le feste prepari le offerte delle confezioni dal listino e le mandi in PDF.",
     domande: [
@@ -271,6 +279,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per apicoltori",
     sottotitolo: "I mieli dell'annata, i vasetti da far assaggiare, le confezioni regalo.",
     breve: "Negozi bio, farmacie, ristoranti: segni quando sentirli per il riordino e lo ritrovi fra le scadenze.",
+    inBreve: "goKlient è un'app Android per apicoltori. Tiene in ordine negozi bio, farmacie, ristoranti e privati, con i vasetti da far assaggiare, i cartoni da consegnare, il listino dei mieli dell'annata e i preventivi in PDF.",
     completo: "Con goKlient tieni insieme negozi biologici, farmacie, ristoranti e privati. Segni quando mandare il listino dei mieli dell'annata, portare i vasetti da assaggiare, fissare la consegna dei cartoni. E c'è una lettera pronta per il servizio di impollinazione.",
     giornata: "Finita la smielatura, è il momento di far sapere quali mieli hai quest'anno. Con goKlient mandi a negozi bio, farmacie e ristoranti la lettera pronta \"Listino mieli dell'annata\", ognuno con il suo nome. Sulla scheda di ognuno segni quando portare i vasetti da assaggiare e quando consegnare i cartoni. Al mercato fotografi il biglietto da visita di chi ti cerca, e goKlient compila automaticamente la scheda con nome, azienda, telefono ed email.",
     domande: [
@@ -307,6 +316,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per torrefazioni",
     sottotitolo: "Bar, ristoranti, uffici: i chili di caffè e la macinatura giusta.",
     breve: "Quanti chili servono questa settimana? E la macinatura da regolare? Lo segni sulla scheda del bar.",
+    inBreve: "goKlient è un'app Android per torrefazioni. Tiene in ordine bar, ristoranti, uffici, negozi e privati, con i chili di caffè da chiedere, la macinatura da regolare, le consegne, il listino delle miscele e i preventivi in PDF.",
     completo: "Il bar finisce il caffè sempre di venerdì. Con goKlient segni quando chiamare prima, far provare la miscela nuova al banco e passare a regolare la macinatura. Le proposte d'ordine si compongono dal listino, con miscele, monorigine e accessori.",
     giornata: "Il bar finisce il caffè sempre di venerdì, e tu lo sai già da qualche giorno. In Home vedi chi chiamare per i chili della settimana e quale macchina passare a regolare. Al banco fai provare la miscela nuova e, se piace, componi la proposta d'ordine dal listino. Uffici e negozi restano divisi dai bar, ognuno con il suo tipo.",
     domande: [
@@ -343,6 +353,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per produttori di conserve e marmellate",
     sottotitolo: "Gusti che finiscono, produzione di stagione, cesti di Natale.",
     breve: "Segni quando sentire i negozi per i gusti da riordinare; a Natale c'è già la lettera per i cesti aziendali.",
+    inBreve: "goKlient è un'app Android per produttori di conserve e marmellate. Tiene in ordine gastronomie, grande distribuzione, ristoranti e privati, con i gusti da riordinare, gli assaggi, le consegne, i cesti di Natale, il listino e i preventivi in PDF.",
     completo: "Gastronomie, negozi, ristoranti e privati, ognuno con i suoi gusti preferiti. Con goKlient hai sotto mano la produzione di stagione: listino, assaggi, consegne dei cartoni. Per le aziende, una lettera pronta per i cesti natalizi.",
     giornata: "Ogni negozio ha i suoi gusti preferiti, e quando stanno finendo conviene sentirlo. Con goKlient segni quando chiedere quali gusti stanno finendo, e in Home vedi chi chiamare. A gastronomie e ristoranti mandi la lettera pronta \"Listino vasetti e conserve\", ognuno con il suo nome. Per Natale c'è già la lettera per i cesti aziendali.",
     domande: [
@@ -379,6 +390,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per distillerie",
     sottotitolo: "Riserve nuove, assaggi, carte dei distillati e regali aziendali.",
     breve: "Bar ed enoteche: segni chi sentire per le bottiglie del locale e lo ritrovi fra le scadenze.",
+    inBreve: "goKlient è un'app Android per distillerie. Tiene in ordine bar, enoteche, ristoranti e privati, con gli assaggi, le casse da consegnare, le offerte per la carta dei distillati, il listino e i preventivi in PDF.",
     completo: "Con goKlient hai bar, enoteche, ristoranti e privati in una lista sola. Segni quando far assaggiare il distillato nuovo, mandare il listino con le riserve, preparare l'offerta per la carta dei distillati. Per le feste, una lettera pronta per le confezioni regalo aziendali.",
     giornata: "Quando esce la riserva nuova, è il momento di farla assaggiare. Con goKlient segni da quali bar ed enoteche passare con gli assaggi, e mandi a tutti la lettera pronta \"Listino grappe e distillati\", ognuno con il suo nome. Al ristorante che vuole una carta dei distillati prepari l'offerta dal listino, in PDF. Per le feste c'è la lettera pronta per le confezioni regalo aziendali.",
     domande: [
@@ -415,6 +427,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per pasticcerie",
     sottotitolo: "Bar, catering, hotel: i dolci giusti, al mattino giusto.",
     breve: "Le proposte d'ordine per le feste, il buffet da preventivare, la consegna del mattino: goKlient li mette in fila.",
+    inBreve: "goKlient è un'app Android per pasticcerie. Tiene in ordine bar, catering, negozi regalo, hotel e privati, con le proposte d'ordine per le feste, le consegne del mattino, il listino dei dolci e i preventivi in PDF per i buffet.",
     completo: "Con goKlient hai in ordine i tuoi clienti: bar, catering, negozi regalo, hotel e privati. Segni quando chiedere cosa serve per il fine settimana, portare i dolci nuovi da provare e preparare per tempo le proposte d'ordine per le feste. I preventivi per i buffet restano sulla scheda del cliente.",
     giornata: "I bar ordinano i dolci per il fine settimana, e la consegna è al mattino presto. Con goKlient vedi in Home chi chiamare e segni la consegna con la sua data. Il catering che chiede un buffet riceve il preventivo in PDF fatto dal tuo listino, e lo ritrovi sulla sua scheda. Prima delle feste, il promemoria \"Ricordare la ricorrenza\" ti dice di raccogliere gli ordini per tempo.",
     domande: [
@@ -452,6 +465,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per acetaie e acetifici",
     sottotitolo: "Invecchiamenti, assaggi dalla botte e forniture per la ristorazione.",
     breve: "Gastronomie e ristoranti: segni quando sentirli per il riordino e lo ritrovi fra le scadenze.",
+    inBreve: "goKlient è un'app Android per acetaie e acetifici. Tiene in ordine gastronomie, ristoranti, grande distribuzione e privati, con chi sentire per il riordino, gli assaggi, le consegne, il listino degli invecchiamenti e i preventivi in PDF.",
     completo: "Con goKlient hai in ordine i tuoi clienti: gastronomie, ristoranti, grande distribuzione e privati. Mandi il listino degli invecchiamenti, fai assaggiare la botte nuova, fissi la consegna delle casse. Per i ristoranti c'è una lettera pronta con le condizioni di fornitura.",
     giornata: "Chi assaggia la botte nuova di solito compra. Con goKlient segni da quali gastronomie e ristoranti portare gli assaggi, e mandi a tutti la lettera pronta \"Listino aceti e riserve\". La consegna delle casse la segni sulla scheda del cliente, con la sua data. Ai ristoranti mandi le condizioni di fornitura con la lettera già pronta.",
     domande: [
@@ -488,6 +502,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per agenti di commercio alimentare",
     sottotitolo: "Il giro dei clienti, i campioni delle novità, le proposte d'ordine prese in visita.",
     breve: "Segni quando ripassare da ogni cliente: goKlient te lo mostra, cliente per cliente.",
+    inBreve: "goKlient è un'app Android per agenti di commercio alimentare. Tiene in ordine ristoranti, gastronomie, enoteche, bar e grande distribuzione, con il giro delle visite, i campioni da portare, le proposte d'ordine preparate dal cliente e i preventivi in PDF.",
     completo: "Ristoranti, gastronomie, enoteche, bar: il tuo lavoro è il giro. Segni quando ripassare, quando portare i campioni delle novità e quando mandare il listino aggiornato, e lo ritrovi fra le scadenze. Prepari la proposta d'ordine in visita sul telefono, anche dove non c'è rete, e la ritrovi la sera sul tablet.",
     giornata: "La mattina apri goKlient e vedi da chi ripassare oggi. In visita prepari la proposta d'ordine sul telefono, scegliendo dal listino, anche nel magazzino dove non c'è rete. Se il cliente vuole pensarci, prepari la bozza del preventivo; quando torna il collegamento la trasformi in PDF e gliela mandi. La sera ritrovi tutto sul tablet, e segni quando portare i campioni delle novità.",
     domande: [
@@ -525,6 +540,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per aziende agricole",
     sottotitolo: "Raccolta, carichi e prezzi di stagione per cooperative, mercati e distribuzione.",
     breve: "Quando comincia la raccolta, lo sanno tutti i tuoi clienti. E il giorno del carico è segnato.",
+    inBreve: "goKlient è un'app Android per aziende agricole. Tiene in ordine cooperative, grande distribuzione e mercati, con l'avviso della raccolta, il giorno del carico, il listino di stagione e i preventivi in PDF.",
     completo: "Con goKlient hai in ordine i tuoi clienti: cooperative, grande distribuzione e mercati. Avvisi quando comincia la raccolta, mandi i prezzi di stagione, fissi il giorno del carico. Per negozi e gastronomie c'è una lettera di presentazione pronta, e un invito alla raccolta diretta.",
     giornata: "Quando comincia la raccolta, devono saperlo tutti: cooperative, grande distribuzione, mercati. Con goKlient scegli i clienti per tipo e mandi a tutti la lettera pronta \"Listino frutta e verdura di stagione\", ognuno con il suo nome. Il giorno del carico lo segni sulla scheda del cliente, con la sua data, e in Home vedi chi chiamare per sapere quanto prodotto serve questa settimana. Ai negozi e alle gastronomie che non ti conoscono ancora mandi la lettera di presentazione.",
     domande: [
@@ -562,6 +578,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per fioristi",
     sottotitolo: "Matrimoni, hotel e ricorrenze: nessuna data persa.",
     breve: "La festa della mamma, Tutti i Santi, gli addobbi del matrimonio: li segni con la loro data e li ritrovi per tempo.",
+    inBreve: "goKlient è un'app Android per fioristi. Tiene in ordine hotel, wedding planner, comuni e privati, con le ricorrenze da ricordare, le consegne, il listino e i preventivi in PDF per addobbi e allestimenti.",
     completo: "Il tuo negozio di fiori gira intorno alle date. Con goKlient le segni sulla scheda di hotel, wedding planner, comuni e privati, e lo Scadenziario te le mostra in ordine. Mandi ai clienti le foto dei fiori di stagione e prepari i preventivi per composizioni e allestimenti.",
     giornata: "Il tuo negozio gira intorno alle date: la festa della mamma, Tutti i Santi, i matrimoni. In goKlient le segni sulla scheda di hotel, wedding planner, comuni e privati, e lo Scadenziario te le mostra in ordine. Al wedding planner prepari il preventivo per gli addobbi dal listino delle composizioni, in PDF. Quando arrivano i fiori di stagione, metti le foto nel testo dell'email e la mandi ai clienti.",
     domande: [
@@ -598,6 +615,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per vivai",
     sottotitolo: "Garden center, comuni, paesaggisti: forniture, consegne in cantiere e controlli.",
     breve: "Le piante messe a dimora hanno attecchito? Segni quando passare a vedere e quel giorno lo ritrovi fra le scadenze.",
+    inBreve: "goKlient è un'app Android per vivai. Tiene in ordine garden center, comuni, hotel, paesaggisti e privati, con le consegne in cantiere, le piante messe a dimora da ricontrollare, il listino e i preventivi in PDF per le forniture.",
     completo: "Con goKlient hai in ordine i tuoi clienti: garden center, comuni, hotel, paesaggisti e privati. Mandi le foto delle piante disponibili, prepari il preventivo per la fornitura del giardino, fissi la consegna in cantiere e torni a controllare. Per i rivenditori c'è una lettera pronta con le condizioni.",
     giornata: "Una fornitura non finisce con la consegna: le piante messe a dimora vanno ricontrollate. In goKlient segni la consegna in cantiere e, qualche settimana dopo, il controllo, con la sua data. In Home vedi quale paesaggista o quale comune sentire. Il preventivo per la fornitura del giardino lo prepari dal listino, in PDF, e ai garden center mandi la lettera pronta con le condizioni per i rivenditori.",
     domande: [
@@ -634,6 +652,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per idraulici e termoidraulici",
     sottotitolo: "Sopralluoghi, preventivi e manutenzioni delle caldaie, senza dimenticarne una.",
     breve: "Ogni caldaia ha la sua scadenza: la segni con la sua data e la ritrovi prima. La tocchi e hai il telefono del cliente.",
+    inBreve: "goKlient è un'app Android per idraulici e termoidraulici. Tiene in ordine privati, condomini, imprese edili, aziende e hotel, con le date della manutenzione della caldaia e del controllo dei fumi, i sopralluoghi, gli interventi e i preventivi in PDF.",
     completo: "Tra un intervento e l'altro, le manutenzioni annuali e i controlli dei fumi rischiano di sfuggire. Con goKlient ogni cliente ha la sua scheda: sopralluogo, preventivo, intervento e la prossima manutenzione con la sua data. In Home la ritrovi quando si avvicina. Per proporre un contratto di manutenzione a condomini e aziende c'è una lettera pronta da mandare.",
     giornata: "La mattina apri goKlient e in Home vedi le manutenzioni delle caldaie che si avvicinano. Dal sopralluogo esci con il preventivo già fatto: lo componi dal tuo listino, goKlient calcola i totali e ne fa un PDF da mandare al cliente per email. Il condominio che ti chiama per un guasto lo trovi in un attimo, con le note degli interventi passati. Se non c'è campo nel locale caldaia, l'app funziona lo stesso: prepari la bozza del preventivo, e il PDF lo fai quando torna il collegamento.",
     domande: [
@@ -670,6 +689,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per elettricisti e impianti elettrici",
     sottotitolo: "Verifiche della messa a terra, fotovoltaico, preventivi: tutto con la sua data.",
     breve: "La verifica periodica della messa a terra e il controllo del fotovoltaico: li segni con la loro data e non li dimentichi più.",
+    inBreve: "goKlient è un'app Android per elettricisti e impiantisti. Tiene in ordine privati, condomini, aziende, negozi e studi tecnici, con le date della verifica della messa a terra e del controllo del fotovoltaico, i sopralluoghi, gli interventi e i preventivi in PDF.",
     completo: "Condomini, negozi, aziende, studi tecnici: ogni cliente ha impianti diversi e scadenze diverse. goKlient tiene sulla scheda del cliente i sopralluoghi, i preventivi e le verifiche periodiche, e te le mostra in Home quando si avvicinano. Il listino separa il materiale, il fotovoltaico con la ricarica auto e gli interventi.",
     giornata: "Hai clienti con impianti diversi: il condominio con la verifica della messa a terra, il negozio con il fotovoltaico, lo studio tecnico che ti manda i lavori. In goKlient ognuno ha la sua scheda, con le note e le date. In Home vedi quali verifiche si avvicinano; dal sopralluogo prepari il preventivo in PDF scegliendo le voci dal listino, dal quadro elettrico alla wallbox. Quando arriva un cliente nuovo, fotografi il suo biglietto da visita e goKlient compila automaticamente la scheda con nome, azienda, telefono ed email.",
     domande: [
@@ -706,6 +726,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per falegnami e arredi su misura",
     sottotitolo: "Dalle misure al montaggio, ogni lavoro con i suoi passi.",
     breve: "Sopralluogo, preventivo, acconto, montaggio, controllo finale: goKlient tiene il filo di ogni lavoro su misura.",
+    inBreve: "goKlient è un'app Android per falegnami e chi fa arredi su misura. Tiene in ordine privati, architetti, imprese edili, hotel e negozi, con le misure da prendere, il materiale da ordinare, gli acconti, i montaggi e i preventivi in PDF.",
     completo: "Un mobile su misura passa per tante tappe e tante telefonate. Con goKlient ogni tappa è un evento sulla scheda del cliente, con la sua data: prendere le misure, mandare il preventivo, ricordare l'acconto, ordinare i pannelli, fissare il montaggio, passare a controllare. Privati, architetti, imprese edili, hotel e negozi, ognuno al suo posto.",
     giornata: "Un mobile su misura passa per tante tappe: le misure, il preventivo, l'acconto, i pannelli da ordinare, il montaggio, il controllo finale. In goKlient ogni tappa è un evento sulla scheda del cliente, con la sua data, e in Home vedi che cosa tocca oggi. Il preventivo lo prepari dal listino, con le tue voci (cucine, librerie, scuri, restauri), e lo mandi in PDF. L'architetto o l'impresa edile che ti passa lavori li ritrovi con tutte le loro note.",
     domande: [
@@ -743,6 +764,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per officine e autoriparazione",
     sottotitolo: "Revisioni, tagliandi e cambi gomme: avvisi il cliente prima che se ne dimentichi.",
     breve: "Ogni auto ha le sue scadenze. goKlient te le mette in fila, così chiami tu il cliente.",
+    inBreve: "goKlient è un'app Android per officine e autoriparazione. Tiene in ordine privati, aziende con parco auto, flotte e concessionarie, con le date di revisione, tagliando e cambio gomme, i ricambi da ordinare, gli appuntamenti e i preventivi in PDF.",
     completo: "La revisione che scade, il tagliando, il cambio gomme di stagione: sono lavoro sicuro, se ti ricordi di chiamare. goKlient tiene le scadenze sulla scheda di ogni cliente e te le mostra in ordine di data. Privati, aziende con parco auto, flotte a noleggio: ognuno con la sua scheda, e tre lettere già pronte.",
     giornata: "Revisioni, tagliandi e cambi gomme sono lavoro sicuro, se chiami il cliente prima che se ne dimentichi. In goKlient ogni cliente ha le scadenze delle sue auto e, nelle note della scheda, tutti i dati dei suoi pneumatici. La mattina vedi in Home chi chiamare. Il preventivo per una riparazione lo prepari dal listino, con le voci di ricambi e manodopera, e lo mandi in PDF. Per le aziende con un parco auto c'è una lettera già pronta.",
     domande: [
@@ -780,6 +802,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per giardinieri e manutenzione del verde",
     sottotitolo: "Tagli, potature e trattamenti, cliente per cliente, stagione per stagione.",
     breve: "Il taglio del mese, la potatura delle siepi, il trattamento contro la processionaria: lo Scadenziario ti mostra a chi tocca questa settimana.",
+    inBreve: "goKlient è un'app Android per giardinieri e manutenzione del verde. Tiene in ordine privati, condomini, aziende, comuni e hotel, con le date di tagli, potature, trattamenti e controlli dell'irrigazione, i sopralluoghi e i preventivi in PDF.",
     completo: "Privati, condomini, aziende, comuni, hotel: ogni giardino ha il suo calendario. Con goKlient segni ogni lavoro con la sua data e lo ritrovi nello Scadenziario, settimana per settimana. I contratti stagionali, i preventivi per i giardini nuovi e i controlli dell'irrigazione restano sulla scheda del cliente.",
     giornata: "Ogni giardino ha il suo calendario: il taglio del mese, le potature, il trattamento contro la processionaria, il controllo dell'irrigazione. In goKlient li segni sulla scheda del cliente e lo Scadenziario ti mostra a chi tocca questa settimana. I contratti stagionali e i preventivi per i giardini nuovi li prepari dal listino e li mandi in PDF. Privati, condomini, comuni e hotel restano divisi per tipo.",
     domande: [
@@ -817,6 +840,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per tipografie e serigrafie",
     sottotitolo: "Preventivi, bozze da approvare, ristampe: niente si perde per strada.",
     breve: "La bozza mandata, la risposta che non arriva, la ristampa dei biglietti da visita: segni quando risentire il cliente.",
+    inBreve: "goKlient è un'app Android per tipografie e serigrafie. Tiene in ordine aziende, negozi, associazioni, ristoranti e privati, con le bozze da far approvare, le consegne, le ristampe da ricordare, gli acconti e i preventivi in PDF.",
     completo: "Aziende, negozi, associazioni, ristoranti: ogni lavoro passa da preventivo, bozza, approvazione e consegna. Con goKlient ogni passaggio ha la sua data. E quando è ora di ristampare, una lettera pronta ricorda al cliente che hai già i suoi file.",
     giornata: "Ogni lavoro passa da preventivo, bozza, approvazione e consegna, e il rischio è perdere il filo. In goKlient ogni passaggio è un evento con la sua data: sai a chi hai mandato la bozza e chi devi risentire. Il preventivo lo prepari dal listino (biglietti da visita, volantini, insegne, gadget) e lo mandi in PDF. Quando è ora di ristampare, una lettera già pronta ricorda al cliente che hai i suoi file.",
     domande: [
@@ -854,6 +878,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per erboristerie",
     sottotitolo: "Scaffale, prodotti di stagione e offerte, cliente per cliente.",
     breve: "Segni quando controllare lo scaffale o i lotti vicini alla scadenza, e lo ritrovi fra le scadenze.",
+    inBreve: "goKlient è un'app Android per erboristerie. Tiene in ordine privati, farmacie ed erboristerie, con lo scaffale da riassortire, i lotti vicini alla scadenza da controllare, le consegne, il listino e i preventivi in PDF.",
     completo: "Con goKlient hai in ordine i tuoi clienti: privati, farmacie ed erboristerie. Segni quando controllare lo scaffale, verificare i lotti vicini alla scadenza e preparare l'offerta per la stagione fredda. C'è anche una lettera pronta per invitare al laboratorio di erbe spontanee.",
     giornata: "Farmacie ed erboristerie che rifornisci, clienti privati che tornano: ognuno ha la sua scheda. In goKlient segni quando riassortire lo scaffale e quando controllare i lotti vicini alla scadenza, e in Home li ritrovi il giorno giusto. Per la stagione fredda prepari l'offerta dal listino, con tisane e integratori. Ai privati mandi l'invito al laboratorio di erbe spontanee con una lettera pronta.",
     domande: [
@@ -891,6 +916,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per laboratori di ceramica",
     sottotitolo: "Pezzi su misura, gallerie, export: preventivi, acconti e ritiri al loro posto.",
     breve: "Il servizio su misura, l'acconto, il ritiro dei pezzi pronti: goKlient segue ogni lavoro.",
+    inBreve: "goKlient è un'app Android per laboratori di ceramica. Tiene in ordine privati, gallerie e clienti esteri, con le foto dei pezzi nuovi da mandare, gli acconti, i ritiri, il listino e i preventivi in PDF per i servizi su misura.",
     completo: "Privati, gallerie, clienti esteri: con goKlient ogni lavoro ha i suoi passi. Mandi le foto dei pezzi nuovi, prepari il preventivo per il servizio su misura, ricordi l'acconto e fissi il ritiro. Per le collezioni nuove, una lettera pronta per invitare in laboratorio. E per i clienti esteri scegli la città dall'elenco: provincia, regione e nazione si scrivono da sole, con le lettere accentate al posto giusto.",
     giornata: "Un servizio su misura passa per tante tappe: il preventivo, l'acconto, la cottura, il ritiro. In goKlient ogni tappa è un evento sulla scheda del cliente, con la sua data, e in Home vedi che cosa tocca oggi. Alle gallerie mandi le foto dei pezzi nuovi, messe nel testo dell'email. Per i clienti esteri scegli la città dall'elenco: provincia, regione e nazione si scrivono da sole.",
     domande: [
@@ -929,6 +955,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per negozi di articoli sportivi",
     sottotitolo: "Taglie da riassortire, divise delle squadre, collezioni nuove.",
     breve: "Le divise della squadra prima del campionato: segni la data della consegna e la ritrovi fra le scadenze.",
+    inBreve: "goKlient è un'app Android per negozi di articoli sportivi. Tiene in ordine privati, società sportive e rivenditori, con le taglie da riassortire, le consegne prima del campionato, il listino e i preventivi in PDF per le divise.",
     completo: "Privati, società sportive, rivenditori: con goKlient ognuno ha la sua scheda. Segni quando controllare le taglie da riassortire, mandare il listino della collezione nuova e preparare il preventivo per le divise prima dell'inizio del campionato. Per club e scuole, una lettera pronta con la convenzione.",
     giornata: "Prima del campionato le società sportive vogliono le divise. In goKlient segni sulla scheda della società quando preparare il preventivo e la data della consegna, e in Home le ritrovi per tempo. In negozio segni quando controllare le taglie da riassortire. Per proporre una convenzione c'è la lettera pronta: la mandi a tutte le società sportive insieme, ognuna con il suo nome.",
     domande: [
@@ -965,6 +992,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per centri estetici",
     sottotitolo: "Le tue clienti, i trattamenti e il listino, sempre a portata di mano.",
     breve: "Per ogni cliente la sua scheda, con le note e i promemoria che segni tu: il richiamo, la prova trucco della sposa, il prodotto arrivato.",
+    inBreve: "goKlient è un'app Android per centri estetici. Tiene la scheda di ogni cliente con le note, le date dei richiami, delle sedute, dei rinnovi e delle prove trucco, il listino dei trattamenti e i preventivi in PDF per spose e aziende.",
     completo: "Ogni cliente ha la sua scheda: l'abituale, chi ha un abbonamento, la sposa, l'azienda che regala buoni. Ci scrivi le tue note e segni i promemoria con la loro data, per esempio il richiamo di un trattamento o la prova trucco prima del matrimonio: quando arriva il giorno, li ritrovi fra le scadenze. Il listino dei trattamenti e dei prodotti lo tieni nell'app, con i prezzi, e lo mandi alle clienti con una lettera già pronta, a una o a tutte insieme. Per la sposa o per un'azienda prepari il preventivo in PDF.",
     giornata: "Ogni cliente ha la sua scheda: l'abituale, chi ha un abbonamento, la sposa. In Home vedi chi è ora di richiamare per il trattamento e chi va sentito dopo la seduta. La prova trucco prima del matrimonio la segni con la sua data. Quando arriva la crema ordinata, segni il promemoria per avvisare la cliente.",
     domande: [
@@ -1002,6 +1030,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per negozi di abbigliamento e calzature",
     sottotitolo: "Il capo tenuto da parte, la taglia in arrivo, la prevendita dei saldi.",
     breve: "Per ogni cliente la sua scheda, con le note e i promemoria che segni tu: il capo da parte, l'orlo pronto, la prova dell'abito.",
+    inBreve: "goKlient è un'app Android per negozi di abbigliamento e calzature. Tiene la scheda di ogni cliente con le note, i capi messi da parte, i ritiri in sartoria, le prove dell'abito, il listino e i preventivi in PDF per le divise aziendali.",
     completo: "Ogni cliente ha la sua scheda, con le tue note: le taglie, i colori che sceglie, il capo che ha messo da parte. Segni i promemoria con la loro data, per esempio l'orlo pronto in sartoria o la prova dell'abito per la cerimonia, e li ritrovi fra le scadenze quando arriva il giorno. Quando arriva la collezione nuova o parte la prevendita dei saldi, scrivi a tutte le clienti abituali insieme con una lettera già pronta, ognuna con il suo nome. Per le aziende prepari il preventivo delle divise in PDF.",
     giornata: "Una cliente ti ha chiesto una taglia che mancava, un'altra ha un capo tenuto da parte, l'orlo in sartoria è pronto. In goKlient ognuna ha la sua scheda, con i promemoria e la loro data, e in Home vedi chi avvisare oggi. Quando arriva la collezione nuova o parte la prevendita dei saldi, mandi la lettera pronta a tutte le clienti abituali, ognuna con il suo nome. Alle aziende prepari il preventivo delle divise in PDF.",
     domande: [
@@ -1039,6 +1068,7 @@ export const mestieri: Mestiere[] = [
     titolo: "goKlient per negozi di casa e regalo e liste nozze",
     sottotitolo: "Sposi, ristoranti e B&B, aziende: ognuno con la sua scheda e le sue date.",
     breve: "Gli sposi della lista nozze, i ristoranti e i B&B, le aziende: ognuno con la sua scheda e i promemoria che segni tu.",
+    inBreve: "goKlient è un'app Android per negozi di casa e regalo e liste nozze. Tiene in ordine sposi, ristoranti, hotel, B&B e aziende, con le consegne dei regali, le bomboniere da confermare, i riassortimenti, il listino e i preventivi in PDF.",
     completo: "Ogni cliente ha la sua scheda: gli sposi che hanno fatto da te la lista nozze, il ristorante o il bed and breakfast che torna per il ricambio, l'azienda dei regali di Natale. Ci scrivi le tue note e segni i promemoria con la loro data, per esempio la consegna dei regali o la conferma delle bomboniere, e li ritrovi fra le scadenze quando arriva il giorno. Il listino lo tieni nell'app con i prezzi; a ristoranti e B&B prepari il preventivo in PDF, e hai tre lettere già pronte: lista nozze, forniture e regali di Natale.",
     giornata: "Gli sposi della lista nozze vogliono sapere quali regali sono già stati scelti, il ristorante cerca i bicchieri di ricambio, l'azienda pensa ai regali di Natale. In goKlient ognuno ha la sua scheda, con i promemoria e la loro data. Ai ristoranti e ai B&B prepari il preventivo in PDF dal listino. Per la lista nozze, le forniture e i regali di Natale c'è una lettera già pronta.",
     domande: [
