@@ -69,12 +69,18 @@ const testimonianze = config.testimonianze.filter((t) =>
 <Base title={m.seoTitle} description={m.seoDescription}>
   <script is:inline slot="head" type="application/ld+json" set:html={percorso} />
   {faqMestiere && <script is:inline slot="head" type="application/ld+json" set:html={faqMestiere} />}
+  {/* Il browser disegna quando ha letto lo stemma: senza, il volo dalla tessera non partirebbe */}
+  <link slot="head" rel="expect" href="#stemma" blocking="render" />
   <!-- a. Apertura -->
   <section class="section section--brand s-hero">
     <div class="container">
       <div class="split">
         <div>
-          <span class="eyebrow">{m.nome}</span>
+          <span class="eyebrow s-eyebrow">
+            <img id="stemma" class="s-stemma" src={`/img/mestieri/${m.key}.svg`} alt="" width="56" height="56"
+              style={`view-transition-name: stemma-${m.key}`} />
+            {m.nome}
+          </span>
           <h1>{m.titolo}</h1>
           <p class="lead">{m.sottotitolo}</p>
           <p class="s-breve">{m.breve}</p>
@@ -261,6 +267,8 @@ const testimonianze = config.testimonianze.filter((t) =>
 
 <style>
   /* a. Apertura */
+  .s-eyebrow { display: flex; align-items: center; gap: 12px; }
+  .s-stemma { flex: none; width: 56px; height: 56px; }
   .s-hero h1 { font-size: clamp(min(2rem, 11.5vw), 4.4vw, 3.1rem); }
   .s-breve { font-size: 1.2rem; font-weight: 600; color: var(--ink); }
   .s-more { margin: 0 0 28px; }

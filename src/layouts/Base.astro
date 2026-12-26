@@ -23,6 +23,31 @@ const ogImage = new URL('/og.png', Astro.site);
 <html lang="it">
   <head>
     <meta charset="utf-8" />
+    {/* Passaggio morbido fra le pagine. In linea: solo nel CSS esterno il browser a volte lo legge tardi e lo salta. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    <script is:inline>
+      // Lo stemma del mestiere vola dalla tessera alla pagina del mestiere, e al ritorno rientra nella tessera.
+      // Il nome si da' solo alla tessera toccata e solo durante il passaggio: due nomi uguali annullerebbero tutto.
+      (function () {
+        function nomina(url, passaggio) {
+          var p = new URL(url).pathname.replace(/\.html$/, '');
+          var img = document.querySelector('.tile[href="' + p + '"] img, .tessera[href="' + p + '"] img');
+          if (!img) return;
+          var r = img.getBoundingClientRect();
+          if (r.bottom < 80 || r.top > innerHeight) return;
+          img.style.viewTransitionName = 'stemma-' + img.getAttribute('src').split('/').pop().replace('.svg', '');
+          var togli = function () { img.style.viewTransitionName = ''; };
+          passaggio.finished.then(togli, togli);
+        }
+        addEventListener('pageswap', function (e) {
+          if (e.viewTransition && e.activation && e.activation.entry) nomina(e.activation.entry.url, e.viewTransition);
+        });
+        addEventListener('pagereveal', function (e) {
+          var a = window.navigation && navigation.activation;
+          if (e.viewTransition && a && a.from && a.from.url) nomina(a.from.url, e.viewTransition);
+        });
+      })();
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="preload" href={manropeUrl} as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
@@ -60,6 +85,10 @@ const ogImage = new URL('/og.png', Astro.site);
         if (window.matchMedia && window.matchMedia('(min-width: 900px)').matches) {
           document.querySelectorAll('details.more[data-apri-computer]').forEach(function (d) { d.open = true; });
         }
+        // Le aperture morbide (global.css) valgono a pagina caricata: quello che si apre da solo prima non si muove.
+        addEventListener('load', function () { setTimeout(function () { document.documentElement.classList.add('mosso'); }, 300); });
+        // Safari su iPhone applica :active solo se la pagina ascolta il tocco
+        addEventListener('touchstart', function () {}, { passive: true });
       })();
     </script>
   </body>

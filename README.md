@@ -77,6 +77,8 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
   700×1330 (la build si ferma se il formato è un altro). Un ritaglio più corto si mostra senza telefono attorno
   (`cornice: false` nelle domande frequenti). Prima di mettere una schermata nel repo: via la barra dei pulsanti di Android,
   le righe a metà, le strisce chiare e i doppi contorni ai lati e sotto la barra verde; niente schermate mezze vuote.
+- `PhoneStack.astro` – telefono fermo con più schermate (Home, "Cinque cose", solo da computer). Stessa cornice di
+  `PhoneFrame.astro`: se cambia una, cambia l'altra.
 - `DownloadButtons.astro` – pulsante Scarica (APK oggi, Google Play domani) + riga dei requisiti. Prop `secondary={{href, label}}`.
   Un solo pulsante pieno nel contenuto di ogni pagina: dal secondo in poi `pieno={false}` (solo contorno).
 - `Icon.astro` – icone a linea: clienti, scadenze, ordini, preventivi, email, offline, sync, lucchetto, copia, telefono,
@@ -100,6 +102,15 @@ Classi CSS comuni (in `global.css`): `container`, `container--narrow`, `section`
 - Soglie delle griglie in `em`, non in px: coi caratteri ingranditi dal browser le colonne diminuiscono e i testi restano interi.
 - Astro toglie lo spazio fra un a capo e un tag (`testo` a capo `<a>`): si scrive `{' '}` a fine riga.
 - `backdrop-filter` solo nella barra in alto. Le schede stanno su una sfumatura: la sfocatura non si vedrebbe.
+
+## Movimento (26/12/2026)
+
+- Solo in risposta a un gesto, sotto i 0,45 secondi. Niente apertura animata, testi che compaiono scorrendo, parallasse o librerie.
+- Ogni movimento nuovo sta dentro `@media (prefers-reduced-motion: no-preference)`: la regola `reduce` di `global.css` non
+  ferma `::view-transition` né `::details-content`.
+- Il passaggio fra le pagine si accende in linea in `Base.astro`: solo nel CSS esterno a volte il browser lo salta.
+  `view-transition-name` va su `.site-header__bar`, mai su `.site-header`, che perderebbe la sfocatura.
+- Lo stemma vola da `.tile` e `.tessera` all'immagine `#stemma` della pagina del mestiere.
 
 ## Immagini disponibili (`public/img/`)
 
