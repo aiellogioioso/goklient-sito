@@ -125,16 +125,16 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 | --- | --- | --- | --- |
 | `p1-mia-azienda.webp` | 1407 | Altro > La mia azienda (parte bassa: IVA, frase, condizioni) | definitiva |
 | `p2-evento-preventivo.webp` | 1330 | Evento con 2 prodotti, pulsanti "Prodotto +" e "Preventivo" | definitiva |
-| `p3-foglio-bozza.webp` | 1330 | Preventivo in bozza con intestazione dell'azienda inventata | definitiva |
-| `p4-preventivo-numerato.webp` | 1330 | Preventivo numerato 2026/021 | definitiva |
-| `p4b-revisione.webp` | 1330 | Revisione con la lettera (2026/017a) | definitiva |
+| `p3-foglio-bozza.webp` | 1330 | Preventivo in bozza con intestazione dell'azienda inventata, cliente Corsi srl | definitiva (26/12/2026) |
+| `p4-preventivo-numerato.webp` | 1330 | Preventivo numerato 2026/001 | definitiva (26/12/2026) |
+| `p4b-revisione.webp` | 1330 | Revisione con la lettera (2026/001a) | definitiva (26/12/2026) |
 | `p5-elenco-preventivi.webp` | 1065 | Altro > Preventivi | definitiva |
-| `p6-contatti-badge.webp` | 1330 | Lista contatti con le "P" | definitiva |
+| `p6-contatti-badge.webp` | 1330 | Lista contatti con le "P" | definitiva (26/12/2026) |
 | `f16-esportazione.webp` | 1330 | Gestione archivi > Esportazione | definitiva |
 | `f16b-avviso-copia.webp` | 1330 | Avviso "portala anche fuori" | definitiva |
 | `e1-elimina-account.webp` | 485 | Comando "Elimina account goKlient" (solo la scheda, senza cornice) | definitiva |
 | `h1-home-provvisoria.webp` | 1488 | Home chiara | PROVVISORIA (versione con R, numeri di prova) |
-| `h1-home-demo.webp` | 1330 | Home chiara dai contatori in giù, archivio della dimostrazione | PROVVISORIA |
+| `h1-home-demo.webp` | 1330 | Home chiara, archivio della dimostrazione | definitiva (26/12/2026) |
 | `h1-contatti-demo.webp` | 1330 | Lista contatti della dimostrazione, filtri interi | definitiva (beta 4.4.31) |
 | `h13-home-scura-provvisoria.webp` | 1488 | Home scura | PROVVISORIA |
 | `f1-scelta-tipologia.webp` | 1330 | "Scegli i tuoi tipi" | definitiva (beta 4.4.32) |
@@ -147,13 +147,8 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 | `h8-demo-mestieri.webp` | 1330 | Dimostrazione: griglia dei mestieri, categoria "Negozi e laboratori" aperta | definitiva (beta 4.4.32, 28 mestieri) |
 | `h12-demo-due-mestieri.webp` | 1488 | Dimostrazione: due mestieri scelti | non usarla: prima fila di tessere tagliata |
 
-**Schermate composte** (22/12/2026, decisione di Giovanni): completate con parti vere di altre schermate dell'app, in attesa delle
-catture nuove a tutto schermo. Vanno sostituite appena arrivano. Restano composte, in attesa di
-una PR a parte con le catture nuove:
-
-- `p6-contatti-badge`: ultime due righe, comandi e barra in basso da `h1-contatti-demo`.
-- `p4b-revisione`: tolta la riga di testo a metà; tabella da `p2-evento-preventivo`, col totale della revisione.
-- `h1-home-demo`: scheda "Le tue email" e barra in basso da `h1-home-provvisoria`.
+Nessuna schermata è più composta con pezzi di altre (26/12/2026). In `h1-home-demo` è coperta con lo sfondo solo la riga
+della versione, che nel sito non serve.
 
 Mestieri: `mestieri/<chiave>.svg` (stemma del mestiere, 25, per le tessere) e, come immagine di apertura di ogni
 pagina di mestiere, la lettera vera della demo `lettere/<chiave>.webp` (1000×1395, 25, con la foto del mestiere
