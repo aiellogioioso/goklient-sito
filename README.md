@@ -124,8 +124,8 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 | `p1-mia-azienda.webp` | 1407 | Altro > La mia azienda (parte bassa: IVA, frase, condizioni) | definitiva |
 | `p2-evento-preventivo.webp` | 1330 | Evento con 2 prodotti, pulsanti "Prodotto +" e "Preventivo" | definitiva |
 | `p3-foglio-bozza.webp` | 1330 | Preventivo in bozza con intestazione dell'azienda inventata | definitiva |
-| `p4-preventivo-numerato.webp` | 1330 | Preventivo numerato 2026/001 | definitiva |
-| `p4b-revisione.webp` | 1330 | Revisione con la lettera (2026/001a) | definitiva |
+| `p4-preventivo-numerato.webp` | 1330 | Preventivo numerato 2026/021 | definitiva |
+| `p4b-revisione.webp` | 1330 | Revisione con la lettera (2026/017a) | definitiva |
 | `p5-elenco-preventivi.webp` | 1065 | Altro > Preventivi | definitiva |
 | `p6-contatti-badge.webp` | 1330 | Lista contatti con le "P" | definitiva |
 | `f16-esportazione.webp` | 1330 | Gestione archivi > Esportazione | definitiva |
@@ -135,20 +135,20 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 | `h1-home-demo.webp` | 1330 | Home chiara dai contatori in giù, archivio della dimostrazione | definitiva (beta 4.4.31, 22/12/2026) |
 | `h1-contatti-demo.webp` | 1330 | Lista contatti della dimostrazione, filtri interi | definitiva (beta 4.4.31) |
 | `h13-home-scura-provvisoria.webp` | 1488 | Home scura | PROVVISORIA |
-| `f1-scelta-tipologia.webp` | 1330 | "Scegli i tuoi tipi" | definitiva (beta 4.4.31) |
+| `f1-scelta-tipologia.webp` | 1330 | "Scegli i tuoi tipi" | definitiva (beta 4.4.32) |
 | `f1-scelta-mestieri.webp` | 1488 | Scelta del mestiere | non usarla: elenco a metà scorrimento |
 | `f12-destinatari.webp` | 790 | Email, passo 1: i quattro modi di scegliere i destinatari | provvisoria pulita |
 | `f6-importazione.webp` | 1330 | Importazione (rubrica, Excel, biglietto) | definitiva (beta 4.4.31) |
 | `f20-aspetto.webp` | 1330 | Menu dell'aspetto (tre tinte) | definitiva (beta 4.4.31) |
 | `azzera-archivi.webp` | 1330 | Azzera archivi | definitiva (beta 4.4.31) |
 | `f4-citta-estera.webp` | 1336 | Città estera compilata da sola | provvisoria pulita |
-| `h8-demo-mestieri.webp` | 1330 | Dimostrazione: griglia dei mestieri | definitiva (beta 4.4.31, 28 mestieri) |
+| `h8-demo-mestieri.webp` | 1330 | Dimostrazione: griglia dei mestieri, categoria "Negozi e laboratori" aperta | definitiva (beta 4.4.32, 28 mestieri) |
 | `h12-demo-due-mestieri.webp` | 1488 | Dimostrazione: due mestieri scelti | non usarla: prima fila di tessere tagliata |
 
 **Schermate composte** (22/12/2026, decisione di Giovanni): completate con parti vere di altre schermate dell'app, in attesa delle
 catture nuove a tutto schermo. Vanno sostituite appena arrivano. Il 24/12/2026 sono state sostituite con le catture della
-beta 4.4.31 tutte quelle composte.
-
+beta 4.4.31 e 4.4.32, tranne `p4b-revisione` (tolta la riga di testo a metà; tabella da `p2-evento-preventivo`, col totale
+della revisione): i tre preventivi arrivano con una PR a parte.
 
 Mestieri: `mestieri/<chiave>.svg` (stemma del mestiere, 25, per le tessere) e, come immagine di apertura di ogni
 pagina di mestiere, la lettera vera della demo `lettere/<chiave>.webp` (1000×1395, 25, con la foto del mestiere
