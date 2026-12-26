@@ -14,6 +14,7 @@ const pagine = [
   '/privacy',
   '/condizioni',
   '/elimina-account',
+  '/cookie',
   ...mestieri.map((m) => `/mestieri/${m.slug}`),
 ];
 
