@@ -55,7 +55,7 @@ const schedaGoogle = JSON.stringify([
     inLanguage: 'it-IT',
     url: new URL('/', sitoHome).href,
     image: new URL('/og.png', sitoHome).href,
-    screenshot: ['h1-home-demo', 'h1-contatti-demo', 'p4-preventivo-numerato'].map((n) => new URL(`/img/schermate/${n}.webp`, sitoHome).href),
+    screenshot: ['h1-home-demo', 'h1-contatti-demo', 'h1-lettera-vino-foto', 'p4-preventivo-numerato'].map((n) => new URL(`/img/schermate/${n}.webp`, sitoHome).href),
     publisher: { '@id': idSocieta },
     ...(via === 'play' ? { installUrl: config.googlePlayUrl } : {}),
     offers: [
@@ -209,9 +209,9 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <p class="small hero__req">{rigaRequisiti}</p>
       </div>
 
-      {/* Tre schermate: sul computer a ventaglio (Home al centro, contatti a sinistra, preventivo a destra); sul telefono
+      {/* Tre schermate: sul computer a ventaglio (Home al centro, contatti a sinistra, lettera a destra); sul telefono
           scorrono col dito, prima la Home. Dal 26/12/2026 la prima immagine e' la Home e non la lettera: deve dire
-          subito che cosa fa l'app. La lettera resta piu' sotto, in "Le email a tutti". Solo dati demo. */}
+          subito che cosa fa l'app. La lettera con la foto resta dietro (richiesta di Eugenio del 26/12). Solo dati demo. */}
       <div class="hero__fan" role="group" aria-label="Tre schermate dell'app">
         <figure class="hero__slide hero__slide--center">
           <PhoneFrame
@@ -231,11 +231,11 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </figure>
         <figure class="hero__slide hero__slide--right">
           <PhoneFrame
-            src="/img/schermate/p4-preventivo-numerato.webp"
-            alt="Un preventivo numerato della dimostrazione, con l'intestazione dell'azienda e i dati del cliente."
+            src="/img/schermate/h1-lettera-vino-foto.webp"
+            alt="Una lettera della demo del vino scritta nell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
             eager
           />
-          <figcaption>Il preventivo, pronto da mandare</figcaption>
+          <figcaption>Lettere ai tuoi clienti, con foto</figcaption>
         </figure>
       </div>
     </div>
