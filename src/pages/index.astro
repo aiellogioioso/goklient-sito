@@ -713,9 +713,9 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     -webkit-tap-highlight-color: transparent;
     transition: scale 0.35s var(--molla-viva), transform 0.15s ease, border-color 0.15s ease;
   }
-  @media (prefers-reduced-motion: no-preference) { .tile:active { scale: 0.97; transition-duration: 0.06s; } }
+  @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) { .tile:active { scale: 0.97; transition-duration: 0.06s; } }
   .tile:hover { transform: translateY(-2px); border-color: var(--brand-strong); color: var(--brand-ink); }
-  @media (hover: none) { .tile:hover { transform: none; } }
+  @media (hover: none), (pointer: coarse) { .tile { transition: none; } .tile:hover { transform: none; } }
   .tile img { width: 52px; height: 52px; }
   .tile__name {
     font-weight: 600; font-size: 0.95rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; max-width: 100%;

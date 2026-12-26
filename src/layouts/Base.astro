@@ -23,8 +23,8 @@ const ogImage = new URL('/og.png', Astro.site);
 <html lang="it">
   <head>
     <meta charset="utf-8" />
-    {/* Passaggio morbido fra le pagine. In linea: solo nel CSS esterno il browser a volte lo legge tardi e lo salta. */}
-    <style is:inline>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
+    {/* Passaggio morbido fra le pagine, solo col mouse: sui telefoni Android andava a scatti (Eugenio, Honor, 26/12/2026). In linea: solo nel CSS esterno il browser a volte lo legge tardi e lo salta. */}
+    <style is:inline>@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) { @view-transition { navigation: auto; } }</style>
     <script is:inline>
       // Lo stemma del mestiere vola dalla tessera alla pagina del mestiere, e al ritorno rientra nella tessera.
       // Il nome si da' solo alla tessera toccata e solo durante il passaggio: due nomi uguali annullerebbero tutto.

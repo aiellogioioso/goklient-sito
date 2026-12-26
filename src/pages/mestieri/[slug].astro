@@ -70,7 +70,7 @@ const testimonianze = config.testimonianze.filter((t) =>
   <script is:inline slot="head" type="application/ld+json" set:html={percorso} />
   {faqMestiere && <script is:inline slot="head" type="application/ld+json" set:html={faqMestiere} />}
   {/* Il browser disegna quando ha letto lo stemma: senza, il volo dalla tessera non partirebbe */}
-  <link slot="head" rel="expect" href="#stemma" blocking="render" />
+  <link slot="head" rel="expect" href="#stemma" blocking="render" media="(hover: hover) and (pointer: fine)" />
   <!-- a. Apertura -->
   <section class="section section--brand s-hero">
     <div class="container">
