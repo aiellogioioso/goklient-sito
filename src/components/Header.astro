@@ -99,11 +99,13 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     display: block; width: 20px; height: 2.5px; border-radius: 2px; background: var(--ink); position: relative;
   }
   .nav-mobile__bars::before, .nav-mobile__bars::after { content: ''; position: absolute; left: 0; }
-  .nav-mobile__bars::before { top: -6px; }
-  .nav-mobile__bars::after { top: 6px; }
+  .nav-mobile__bars { transition: background-color 0.1s linear; }
+  .nav-mobile__bars::before, .nav-mobile__bars::after { top: 0; transition: transform 0.32s var(--molla-viva); }
+  .nav-mobile__bars::before { transform: translateY(-6px) rotate(0deg); }
+  .nav-mobile__bars::after { transform: translateY(6px) rotate(0deg); }
   .nav-mobile[open] .nav-mobile__bars { background: transparent; }
-  .nav-mobile[open] .nav-mobile__bars::before { top: 0; transform: rotate(45deg); }
-  .nav-mobile[open] .nav-mobile__bars::after { top: 0; transform: rotate(-45deg); }
+  .nav-mobile[open] .nav-mobile__bars::before { transform: translateY(0) rotate(45deg); }
+  .nav-mobile[open] .nav-mobile__bars::after { transform: translateY(0) rotate(-45deg); }
   .nav-mobile nav {
     position: absolute; left: -1px; right: -1px; top: calc(100% + 8px); background: var(--surface-solid);
     border: 1px solid var(--line); border-radius: var(--radius); padding: 8px 20px 20px; box-shadow: var(--shadow-lg);
@@ -118,6 +120,19 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     color: var(--brand-strong); border-left: 4px solid var(--brand-strong); padding-left: 12px;
   }
   .nav-mobile .btn { width: 100%; }
+
+  /* Il menu nasce dal suo pulsante e ci rientra. Mentre si chiude non riceve tocchi: colpirebbero una voce. */
+  @media (prefers-reduced-motion: no-preference) {
+    .nav-mobile::details-content { transition: content-visibility 0.2s allow-discrete; }
+    .nav-mobile nav {
+      transform-origin: top right; opacity: 0; transform: translateY(-8px) scale(0.96); pointer-events: none;
+      transition: opacity 0.18s ease-in, transform 0.2s ease-in;
+    }
+    .nav-mobile[open] nav {
+      opacity: 1; transform: none; pointer-events: auto; transition: none; animation: foglio 0.38s var(--molla) backwards;
+    }
+  }
+  @keyframes foglio { from { opacity: 0; transform: translateY(-8px) scale(0.96); } }
 
   /* Telefono in orizzontale: le voci su due colonne, cosi' si vedono tutte */
   @media (max-height: 480px) and (min-width: 560px) {

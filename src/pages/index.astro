@@ -4,6 +4,7 @@
 // che resta chiuso, anche sul computer (classe e script comuni: global.css e Base.astro).
 import Base from '../layouts/Base.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
+import PhoneStack from '../components/PhoneStack.astro';
 import DownloadButtons from '../components/DownloadButtons.astro';
 import Icon from '../components/Icon.astro';
 import Testimonianze from '../components/Testimonianze.astro';
@@ -254,9 +255,10 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <p class="lead">Semplici, ogni giorno.</p>
       </div>
 
+      <div class="feats-wrap">
       <ol class="feats">
         {cinque.map((f, i) => (
-          <li class:list={['feat', { 'feat--rev': i % 2 === 1 }]}>
+          <li class:list={['feat', { 'feat--rev': i % 2 === 1 }]} data-i={i}>
             <div class="feat__head">
               <div class="feat__num">
                 <span class="icon-dot feat__icon"><Icon name={f.icon} /></span>
@@ -279,6 +281,37 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           </li>
         ))}
       </ol>
+      <div class="feats__stage"><div class="feat__panel"><PhoneStack srcs={cinque.map((f) => f.img.src)} /></div></div>
+      </div>
+      <script is:inline>
+        // Telefono fermo: la schermata e' quella del testo a meta' finestra. Senza JavaScript, su schermi stretti
+        // o bassi, resta un telefono per ogni testo.
+        (function () {
+          var wrap = document.querySelector('.feats-wrap');
+          if (!wrap || !('IntersectionObserver' in window)) return;
+          var mq = matchMedia('(min-width: 900px) and (min-height: 700px)');
+          var layers = wrap.querySelectorAll('.stack__layer');
+          var wanted = 0;
+          function paint() { layers.forEach(function (l, i) { l.classList.toggle('is-on', i <= wanted); }); }
+          function show(n) {
+            wanted = n;
+            var img = layers[n].querySelector('img');
+            (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () { if (wanted === n) paint(); });
+          }
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) show(+e.target.dataset.i); });
+          }, { rootMargin: '-50% 0px -50% 0px' });
+          var near = new IntersectionObserver(function (es) {
+            if (!es[0].isIntersecting || !mq.matches) return;
+            layers.forEach(function (l) { l.querySelector('img').loading = 'eager'; });
+            near.disconnect();
+          }, { rootMargin: '800px' });
+          wrap.querySelectorAll('.feat').forEach(function (li) { io.observe(li); });
+          near.observe(wrap);
+          function mode() { wrap.classList.toggle('is-stage', mq.matches); if (mq.matches) near.unobserve(wrap), near.observe(wrap); }
+          mq.addEventListener('change', mode); mode();
+        })();
+      </script>
 
       <p class="feats__link">
         <a class="btn btn--ghost" href="/come-funziona">Guarda come funziona <Icon name="freccia" /></a>
@@ -623,6 +656,24 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .feat__panel { padding-block: 40px; }
   }
 
+  /* Computer: un solo telefono fermo a destra, i testi scorrono a sinistra e la schermata cambia (script sotto l'elenco) */
+  .feats__stage { display: none; }
+  @media (min-width: 900px) and (min-height: 700px) {
+    .feats-wrap.is-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 80px); }
+    .is-stage .feats { display: block; }
+    .is-stage .feat {
+      grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'more'; grid-template-rows: auto auto;
+      align-content: center; min-height: 70vh; min-height: 70svh;
+    }
+    /* L'ultimo testo e' piu' alto, cosi' il telefono non sale sotto la barra prima che lo si sia letto */
+    .is-stage .feat:last-child { min-height: max(70vh, 640px); }
+    .is-stage .feat__head { align-self: auto; }
+    /* Le figure restano per chi usa un lettore di schermo, ma non si vedono */
+    .is-stage .feat__fig { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    /* 563px: telefono (481) e margini del riquadro; 36px: meta' della barra in alto */
+    .is-stage .feats__stage { display: block; position: sticky; align-self: start; top: max(88px, calc((100vh - 563px) / 2 + 36px)); }
+  }
+
   .feats__link { text-align: center; margin: clamp(48px, 6vw, 72px) 0 0; }
 
   /* ---------- 1.4 Mestieri ---------- */
@@ -644,9 +695,12 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; height: 100%;
     padding: 14px 6px 12px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line);
     box-shadow: var(--shadow); text-decoration: none; color: var(--ink); text-align: center;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale 0.35s var(--molla-viva), transform 0.15s ease, border-color 0.15s ease;
   }
+  @media (prefers-reduced-motion: no-preference) { .tile:active { scale: 0.97; transition-duration: 0.06s; } }
   .tile:hover { transform: translateY(-2px); border-color: var(--brand-strong); color: var(--brand-ink); }
+  @media (hover: none) { .tile:hover { transform: none; } }
   .tile img { width: 52px; height: 52px; }
   .tile__name {
     font-weight: 600; font-size: 0.95rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; max-width: 100%;
