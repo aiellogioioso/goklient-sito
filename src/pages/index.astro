@@ -12,17 +12,30 @@ import { via, inAttesa, etichetta } from '../distribuzione';
 import { mestieri } from '../data/mestieri';
 import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
-const title = "goKlient - Clienti, proposte d'ordine e preventivi";
+const title = 'App per gestire clienti, scadenze e preventivi - goKlient';
+const description =
+  "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
 // Scheda della societa' e dell'app per Google (piano SEO del 04/12/2026, nota 74 punto 7).
 // Solo dati gia' scritti sul sito: societa' e prezzi da config. Niente valutazioni o recensioni.
 const sitoHome = Astro.site ?? new URL('https://www.goklient.app');
 const prezzoNum = (t: string) => t.replace(',', '.');
 // La sede si legge da config.societa.sede ("Via ..., 34070 Comune (GO)"): se cambia forma, l'indirizzo non compare.
 const sedeParti = config.societa?.sede.match(/^(.+), (\d{5}) (.+) \(([A-Z]{2})\)$/) ?? null;
+const idSocieta = new URL('/#societa', sitoHome).href;
 const schedaGoogle = JSON.stringify([
+  // Il nome del sito che Google mostra sopra il risultato.
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'goKlient',
+    url: new URL('/', sitoHome).href,
+    inLanguage: 'it-IT',
+    publisher: { '@id': idSocieta },
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': idSocieta,
     name: config.societa?.ragioneSociale ?? 'goKlient',
     url: new URL('/', sitoHome).href,
     logo: new URL('/apple-touch-icon.png', sitoHome).href,
@@ -36,17 +49,21 @@ const schedaGoogle = JSON.stringify([
     '@type': 'SoftwareApplication',
     name: 'goKlient',
     operatingSystem: 'Android',
+    softwareRequirements: 'Android 11 o successivo',
     applicationCategory: 'BusinessApplication',
+    description,
     inLanguage: 'it-IT',
     url: new URL('/', sitoHome).href,
+    image: new URL('/og.png', sitoHome).href,
+    screenshot: ['h1-home-demo', 'h1-contatti-demo', 'p4-preventivo-numerato'].map((n) => new URL(`/img/schermate/${n}.webp`, sitoHome).href),
+    publisher: { '@id': idSocieta },
+    ...(via === 'play' ? { installUrl: config.googlePlayUrl } : {}),
     offers: [
       { '@type': 'Offer', name: 'Abbonamento mensile', price: prezzoNum(config.prezzi.mensile.ivato), priceCurrency: 'EUR' },
       { '@type': 'Offer', name: 'Abbonamento annuale', price: prezzoNum(config.prezzi.annuale.ivato), priceCurrency: 'EUR' },
     ],
   },
 ]).replace(/</g, '\\u003c');
-const description =
-  "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
 
 const w = config.windowsDisponibile;
 const apparecchi = w ? 'telefono, tablet e computer' : 'telefono e tablet';
@@ -182,7 +199,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </div>
       </div>
 
-      {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la lettera si vede gia' nella prima schermata. */}
+      {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la prima si vede gia' nella prima schermata. */}
       <div class="hero__extra">
         <ul class="hero__trust">
           <li><Icon name="lucchetto" size={20} /> Cloud su server in Italia</li>
@@ -192,16 +209,17 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <p class="small hero__req">{rigaRequisiti}</p>
       </div>
 
-      {/* Tre schermate: sul computer a ventaglio (lettera al centro, contatti a sinistra, Home a destra);
-          sul telefono scorrono col dito, una alla volta, prima la lettera. Catture H1 del 12/11/2026, solo dati demo. */}
+      {/* Tre schermate: sul computer a ventaglio (Home al centro, contatti a sinistra, preventivo a destra); sul telefono
+          scorrono col dito, prima la Home. Dal 26/12/2026 la prima immagine e' la Home e non la lettera: deve dire
+          subito che cosa fa l'app. La lettera resta piu' sotto, in "Le email a tutti". Solo dati demo. */}
       <div class="hero__fan" role="group" aria-label="Tre schermate dell'app">
         <figure class="hero__slide hero__slide--center">
           <PhoneFrame
-            src="/img/schermate/h1-lettera-vino-foto.webp"
-            alt="Una lettera della demo del vino scritta nell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
+            src="/img/schermate/h1-home-demo.webp"
+            alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
             eager
           />
-          <figcaption>Lettere ai tuoi clienti, con foto</figcaption>
+          <figcaption>Clienti e scadenze, appena apri l'app</figcaption>
         </figure>
         <figure class="hero__slide hero__slide--left">
           <PhoneFrame
@@ -213,11 +231,11 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </figure>
         <figure class="hero__slide hero__slide--right">
           <PhoneFrame
-            src="/img/schermate/h1-home-demo.webp"
-            alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
+            src="/img/schermate/p4-preventivo-numerato.webp"
+            alt="Un preventivo numerato della dimostrazione, con l'intestazione dell'azienda e i dati del cliente."
             eager
           />
-          <figcaption>Le scadenze, prima che scadano</figcaption>
+          <figcaption>Il preventivo, pronto da mandare</figcaption>
         </figure>
       </div>
     </div>

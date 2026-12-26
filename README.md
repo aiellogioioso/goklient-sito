@@ -42,8 +42,12 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
   (vedi `astro.config.mjs`). Sulle anteprime delle PR Netlify aggiunge anche un suo `noindex`.
 - **Al lancio su goklient.app** basta mettere `anteprima: false` in `src/config.ts`: spariscono il `noindex` e il file
   `_headers`, e `robots.txt` indica la mappa del sito `sitemap.xml` (generata da `src/pages/sitemap.xml.ts`).
-  Poi controllare con `curl -I https://goklient.app/` che non ci sia `X-Robots-Tag` e inviare la sitemap a Google
-  Search Console.
+  Poi, lo stesso giorno:
+  1. `curl -I https://www.goklient.app/` non deve mostrare `X-Robots-Tag`, e `/robots.txt` deve dire `Allow: /`
+     (vale anche per i motori con l'intelligenza artificiale, come ChatGPT: non serve altro, nemmeno `llms.txt`);
+  2. Google Search Console: aggiungere la proprietà "Dominio" `goklient.app` (si conferma con un record TXT nei DNS),
+     inviare `https://www.goklient.app/sitemap.xml` e chiedere l'indicizzazione della Home e di `/mestieri`;
+  3. Bing Webmaster Tools: importare il sito da Search Console.
 - La pagina Scarica, i pulsanti e la domanda "Come installo goKlient" cambiano da soli (`src/distribuzione.ts`):
   con `config.googlePlay: true` **e** `config.googlePlayUrl` compilato mandano a Google Play; altrimenti, se il file di
   `config.apk.url` esiste in `public/`, propongono il file; altrimenti dicono che l'app arriverà su Google Play.
