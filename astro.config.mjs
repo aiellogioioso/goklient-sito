@@ -23,6 +23,8 @@ const intestazioniAnteprima = {
 export default defineConfig({
   site: 'https://www.goklient.app',
   trailingSlash: 'never',
-  build: { format: 'file' },
+  // CSS dentro la pagina: su una rete lenta il primo disegno non aspetta un secondo file (circa 0,2 s in meno).
+  // In cambio ogni pagina pesa circa 5 KB in piu', perche' il CSS non resta in memoria fra una pagina e l'altra.
+  build: { format: 'file', inlineStylesheets: 'always' },
   integrations: [intestazioniAnteprima],
 });
