@@ -46,6 +46,8 @@ Rispondi e scrivi in italiano. Chi lavora qui: Giovanni (proprietario del sito) 
 - "**Proposta d'ordine**" quando si descrive la funzione (prima la proposta d'ordine, poi il preventivo). "Ordini"
   resta solo per gli ordini veri dei clienti. I tipi d'esempio dell'app si chiamano "Proposta ..." ("Proposta in cantina").
 - Il cloud è compreso nell'abbonamento. Su Google Play non si vende.
+- In apertura della Home la schermata **davanti a tutte** è la lettera con il testo e la foto (Eugenio, 26/12/2026): mostra
+  che cosa sa fare l'editor delle lettere. Non spostarla dietro né sostituirla.
 - Pagine legali e banner dei cookie: li prepara lo studio legale. Non costruire un banner, lasciargli il posto.
 
 ## Immagini e dati

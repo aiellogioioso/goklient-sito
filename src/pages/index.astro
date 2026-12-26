@@ -194,7 +194,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </div>
       </div>
 
-      {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la prima si vede gia' nella prima schermata. */}
+      {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la lettera si vede gia' nella prima schermata. */}
       <div class="hero__extra">
         <ul class="hero__trust">
           <li><Icon name="lucchetto" size={20} /> Cloud su server in Italia</li>
@@ -204,17 +204,17 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <p class="small hero__req">{rigaRequisiti}</p>
       </div>
 
-      {/* Tre schermate: sul computer a ventaglio (Home al centro, contatti a sinistra, lettera a destra); sul telefono
-          scorrono col dito, prima la Home. Dal 26/12/2026 la prima immagine e' la Home e non la lettera: deve dire
-          subito che cosa fa l'app. La lettera con la foto resta dietro (richiesta di Eugenio del 26/12). Solo dati demo. */}
+      {/* Tre schermate: sul computer a ventaglio (lettera al centro, contatti a sinistra, Home a destra); sul telefono
+          scorrono col dito, prima la lettera. La lettera con il testo e la foto resta davanti: mostra che cosa sa fare
+          l'editor delle lettere (decisione di Eugenio del 26/12/2026). Solo dati demo. */}
       <div class="hero__fan" role="group" aria-label="Tre schermate dell'app">
         <figure class="hero__slide hero__slide--center">
           <PhoneFrame
-            src="/img/schermate/h1-home-demo.webp"
-            alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
+            src="/img/schermate/h1-lettera-vino-foto.webp"
+            alt="Una lettera della demo del vino scritta nell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
             eager
           />
-          <figcaption>Clienti e scadenze, appena apri l'app</figcaption>
+          <figcaption>Lettere ai tuoi clienti, con foto</figcaption>
         </figure>
         <figure class="hero__slide hero__slide--left">
           <PhoneFrame
@@ -226,11 +226,11 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </figure>
         <figure class="hero__slide hero__slide--right">
           <PhoneFrame
-            src="/img/schermate/h1-lettera-vino-foto.webp"
-            alt="Una lettera della demo del vino scritta nell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
+            src="/img/schermate/h1-home-demo.webp"
+            alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
             eager
           />
-          <figcaption>Lettere ai tuoi clienti, con foto</figcaption>
+          <figcaption>Clienti e scadenze, appena apri l'app</figcaption>
         </figure>
       </div>
     </div>
