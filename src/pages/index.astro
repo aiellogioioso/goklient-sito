@@ -4,6 +4,7 @@
 // che resta chiuso, anche sul computer (classe e script comuni: global.css e Base.astro).
 import Base from '../layouts/Base.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
+import PhoneStack from '../components/PhoneStack.astro';
 import DownloadButtons from '../components/DownloadButtons.astro';
 import Icon from '../components/Icon.astro';
 import Testimonianze from '../components/Testimonianze.astro';
@@ -12,17 +13,30 @@ import { via, inAttesa, etichetta } from '../distribuzione';
 import { mestieri } from '../data/mestieri';
 import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
-const title = "goKlient - Clienti, proposte d'ordine e preventivi";
+const title = 'App per gestire clienti, scadenze e preventivi - goKlient';
+const description =
+  "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
 // Scheda della societa' e dell'app per Google (piano SEO del 04/12/2026, nota 74 punto 7).
 // Solo dati gia' scritti sul sito: societa' e prezzi da config. Niente valutazioni o recensioni.
 const sitoHome = Astro.site ?? new URL('https://www.goklient.app');
 const prezzoNum = (t: string) => t.replace(',', '.');
 // La sede si legge da config.societa.sede ("Via ..., 34070 Comune (GO)"): se cambia forma, l'indirizzo non compare.
 const sedeParti = config.societa?.sede.match(/^(.+), (\d{5}) (.+) \(([A-Z]{2})\)$/) ?? null;
+const idSocieta = new URL('/#societa', sitoHome).href;
 const schedaGoogle = JSON.stringify([
+  // Il nome del sito che Google mostra sopra il risultato.
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: 'goKlient',
+    url: new URL('/', sitoHome).href,
+    inLanguage: 'it-IT',
+    publisher: { '@id': idSocieta },
+  },
   {
     '@context': 'https://schema.org',
     '@type': 'Organization',
+    '@id': idSocieta,
     name: config.societa?.ragioneSociale ?? 'goKlient',
     url: new URL('/', sitoHome).href,
     logo: new URL('/apple-touch-icon.png', sitoHome).href,
@@ -36,17 +50,21 @@ const schedaGoogle = JSON.stringify([
     '@type': 'SoftwareApplication',
     name: 'goKlient',
     operatingSystem: 'Android',
+    softwareRequirements: 'Android 11 o successivo',
     applicationCategory: 'BusinessApplication',
+    description,
     inLanguage: 'it-IT',
     url: new URL('/', sitoHome).href,
+    image: new URL('/og.png', sitoHome).href,
+    screenshot: ['h1-home-demo', 'h1-contatti-demo', 'h1-lettera-vino-foto', 'p4-preventivo-numerato'].map((n) => new URL(`/img/schermate/${n}.webp`, sitoHome).href),
+    publisher: { '@id': idSocieta },
+    ...(via === 'play' ? { installUrl: config.googlePlayUrl } : {}),
     offers: [
       { '@type': 'Offer', name: 'Abbonamento mensile', price: prezzoNum(config.prezzi.mensile.ivato), priceCurrency: 'EUR' },
       { '@type': 'Offer', name: 'Abbonamento annuale', price: prezzoNum(config.prezzi.annuale.ivato), priceCurrency: 'EUR' },
     ],
   },
 ]).replace(/</g, '\\u003c');
-const description =
-  "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
 
 const w = config.windowsDisponibile;
 const apparecchi = w ? 'telefono, tablet e computer' : 'telefono e tablet';
@@ -65,7 +83,7 @@ const cinque = [
     titolo: 'I tuoi clienti in una lista sola',
     breve: 'Cerca per nome, azienda, città o note. Un pallino colorato ti dice chi richiamare prima.',
     completo:
-      'Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto a ogni cliente un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana.',
+      "Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto ai clienti con eventi c'è un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana, grigio se non c'è una scadenza.",
     img: {
       src: '/img/schermate/h1-contatti-demo.webp',
       alt: 'La lista dei contatti sul telefono: in alto la casella Cerca e i filtri per tipo (Tutti, Bio-shop, Privato, Rivenditore), sotto i clienti, alcuni con l\'etichetta del preventivo e un pallino grigio, verde o rosso con il numero degli eventi.',
@@ -76,7 +94,7 @@ const cinque = [
     titolo: 'Le scadenze, prima che scadano',
     breve: 'Metti una data al richiamo o alla consegna: la Home ti avvisa per tempo, e con un tocco la copi nel calendario del telefono.',
     completo:
-      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se lo attivi, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
+      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se attivi l'avviso, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
     img: {
       src: '/img/schermate/h1-home-demo.webp',
       alt: 'La Home di goKlient sul telefono: i contatori di contatti, eventi e prodotti e, sotto, la striscia rossa che dice quante scadenze sono passate e quante stanno arrivando.',
@@ -110,7 +128,7 @@ const cinque = [
     breve:
       "Dalla proposta d'ordine del cliente nasce il preventivo: lo correggi, diventa un PDF numerato e lo mandi per email.",
     completo:
-      "Inserisci una volta i dati della tua azienda. Poi, dalla scheda di un evento con una proposta d'ordine, tocchi Preventivo: il foglio è già composto, con la tua intestazione, il cliente, i prodotti, l'imponibile, l'IVA e il totale. Lo correggi come vuoi, poi lo trasformi in un PDF con il suo numero, per esempio 2026/011, e lo mandi per email. Se il cliente chiede una modifica, fai una nuova revisione: tiene lo stesso numero con una lettera, per esempio 2026/011 a, e lo storico resta nella scheda dell'evento.",
+      "Inserisci una volta i dati della tua azienda. Poi, dalla scheda di un evento con una proposta d'ordine, tocchi Preventivo: il foglio è già composto, con la tua intestazione, il cliente, i prodotti, l'imponibile, l'IVA e il totale. Lo correggi come vuoi, poi lo trasformi in un PDF con il suo numero, per esempio 2026/011, e lo mandi per email. Se il cliente chiede una modifica, fai una nuova revisione: tiene lo stesso numero con una lettera, per esempio 2026/011a, e lo storico resta nella scheda dell'evento.",
     img: {
       src: '/img/schermate/p4-preventivo-numerato.webp',
       alt: "Un preventivo sul telefono con l'intestazione di un frantoio inventato, il cliente e il titolo Preventivo n. 2026/001; in basso i pulsanti Revisione e Invia.",
@@ -121,10 +139,10 @@ const cinque = [
 // 1.6 I dati dei tuoi clienti restano tuoi: punti del Completo, parola per parola.
 // ATTENZIONE (brief, riga 456): sul cloud si dice solo cio' che sta nell'ultimo punto, niente "cifrati con la tua chiave".
 const puntiDati = [
-  'Il tuo archivio vive sul tuo apparecchio. Se attivi il cloud, è separato da quello di ogni altro utente: nessuno vede i tuoi clienti.',
+  `Il tuo archivio vive sui tuoi apparecchi (telefono e tablet Android${config.windowsDisponibile ? ' e computer Windows' : ''}). Se attivi il cloud, è separato da quello di ogni altro account goKlient: chi ha un altro account non vede i tuoi clienti. Chi usa goKlient con il tuo account, per esempio un collaboratore sul suo apparecchio, li vede tutti.`,
   'La copia di sicurezza su file è cifrata: non si legge aprendola con un altro programma, ma va custodita come un documento con i dati dei tuoi clienti.',
   'La password della tua casella di posta non viaggia mai nel cloud.',
-  'Chi non vuole più ricevere email viene escluso da solo dagli invii di gruppo.',
+  'Chi ti chiede per email di essere cancellato lo registri con "Elabora email ricevute": da quel momento gli invii di gruppo non lo raggiungono più.',
   'Prima di cancellare un archivio, goKlient fa da sola una copia di sicurezza.',
   'Le copie finiscono nella cartella Download/goKlient e goKlient ti ricorda di portarle anche fuori dal telefono: su una chiavetta, sul computer, in una email a te stesso.',
   'Nel cloud il tuo archivio sta su server Microsoft Azure in Italia, con il disco cifrato, e viaggia su una connessione protetta. Lo apriamo solo per la manutenzione del servizio: non consultiamo i tuoi dati e non li trasmettiamo a nessuno.',
@@ -172,50 +190,47 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             ? <a class="btn btn--primary hero__btn" href={config.googlePlayUrl}>Scarica goKlient e provala gratis</a>
             : <a class="btn btn--primary hero__btn" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient e provala gratis')}</a>}
           <p class="small hero__cta-note">{inAttesa ? 'Quando arriva: subito la demo' : 'Subito la demo'}, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
-          {/* Prezzo in vista (revisione del 17/12/2026): stessi numeri di /prezzi, letti da config.prezzi */}
-          <p class="hero__price">
-            Dopo la prova: <strong>{config.prezzi.mensile.imponibile} euro + IVA al mese</strong> ({config.prezzi.mensile.ivato} euro
-            IVA inclusa), cloud compreso.{' '}
-            <a href="/prezzi">Vedi i prezzi</a>
-          </p>
           <a class="btn btn--ghost hero__btn2" href="/mestieri">Trova il tuo mestiere fra 28 pronti <Icon name="freccia" /></a>
         </div>
       </div>
 
-      {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la lettera si vede gia' nella prima schermata. */}
+      {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la prima si vede gia' nella prima schermata. */}
       <div class="hero__extra">
         <ul class="hero__trust">
-          <li><Icon name="lucchetto" size={20} /> Dati su server in Italia</li>
+          <li><Icon name="lucchetto" size={20} /> Cloud su server in Italia</li>
           <li><Icon name="senzarete" size={20} /> Funziona anche senza rete</li>
           <li><Icon name="mestiere" size={20} /> 28 mestieri già pronti</li>
         </ul>
         <p class="small hero__req">{rigaRequisiti}</p>
       </div>
 
-      {/* Tre schermate: sul computer a ventaglio (lettera al centro, contatti a sinistra, Home a destra);
-          sul telefono scorrono col dito, una alla volta, prima la lettera. Catture H1 del 12/11/2026, solo dati demo. */}
+      {/* Tre schermate: sul computer a ventaglio (Home al centro, contatti a sinistra, lettera a destra); sul telefono
+          scorrono col dito, prima la Home. Dal 26/12/2026 la prima immagine e' la Home e non la lettera: deve dire
+          subito che cosa fa l'app. La lettera con la foto resta dietro (richiesta di Eugenio del 26/12). Solo dati demo. */}
       <div class="hero__fan" role="group" aria-label="Tre schermate dell'app">
         <figure class="hero__slide hero__slide--center">
+          <PhoneFrame
+            src="/img/schermate/h1-home-demo.webp"
+            alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
+            eager
+          />
+          <figcaption>Clienti e scadenze, appena apri l'app</figcaption>
+        </figure>
+        <figure class="hero__slide hero__slide--left">
+          <PhoneFrame
+            src="/img/schermate/h1-contatti-demo.webp"
+            alt="La lista dei contatti della dimostrazione, con la ricerca e i filtri per tipo di cliente."
+            eager
+          />
+          <figcaption>I tuoi clienti</figcaption>
+        </figure>
+        <figure class="hero__slide hero__slide--right">
           <PhoneFrame
             src="/img/schermate/h1-lettera-vino-foto.webp"
             alt="Una lettera della demo del vino scritta nell'app: testo con una frase in grassetto colorato e la foto di un vigneto in autunno."
             eager
           />
           <figcaption>Lettere ai tuoi clienti, con foto</figcaption>
-        </figure>
-        <figure class="hero__slide hero__slide--left">
-          <PhoneFrame
-            src="/img/schermate/h1-contatti-demo.webp"
-            alt="La lista dei contatti della dimostrazione, con la ricerca e i filtri per tipo di cliente."
-          />
-          <figcaption>I tuoi clienti</figcaption>
-        </figure>
-        <figure class="hero__slide hero__slide--right">
-          <PhoneFrame
-            src="/img/schermate/h1-home-demo.webp"
-            alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
-          />
-          <figcaption>Le scadenze, prima che scadano</figcaption>
         </figure>
       </div>
     </div>
@@ -252,9 +267,10 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <p class="lead">Semplici, ogni giorno.</p>
       </div>
 
+      <div class="feats-wrap">
       <ol class="feats">
         {cinque.map((f, i) => (
-          <li class:list={['feat', { 'feat--rev': i % 2 === 1 }]}>
+          <li class:list={['feat', { 'feat--rev': i % 2 === 1 }]} data-i={i}>
             <div class="feat__head">
               <div class="feat__num">
                 <span class="icon-dot feat__icon"><Icon name={f.icon} /></span>
@@ -277,6 +293,37 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           </li>
         ))}
       </ol>
+      <div class="feats__stage"><div class="feat__panel"><PhoneStack srcs={cinque.map((f) => f.img.src)} /></div></div>
+      </div>
+      <script is:inline>
+        // Telefono fermo: la schermata e' quella del testo a meta' finestra. Senza JavaScript, su schermi stretti
+        // o bassi, resta un telefono per ogni testo.
+        (function () {
+          var wrap = document.querySelector('.feats-wrap');
+          if (!wrap || !('IntersectionObserver' in window)) return;
+          var mq = matchMedia('(min-width: 900px) and (min-height: 700px)');
+          var layers = wrap.querySelectorAll('.stack__layer');
+          var wanted = 0;
+          function paint() { layers.forEach(function (l, i) { l.classList.toggle('is-on', i <= wanted); }); }
+          function show(n) {
+            wanted = n;
+            var img = layers[n].querySelector('img');
+            (img.decode ? img.decode() : Promise.resolve()).catch(function () {}).then(function () { if (wanted === n) paint(); });
+          }
+          var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { if (e.isIntersecting) show(+e.target.dataset.i); });
+          }, { rootMargin: '-50% 0px -50% 0px' });
+          var near = new IntersectionObserver(function (es) {
+            if (!es[0].isIntersecting || !mq.matches) return;
+            layers.forEach(function (l) { l.querySelector('img').loading = 'eager'; });
+            near.disconnect();
+          }, { rootMargin: '800px' });
+          wrap.querySelectorAll('.feat').forEach(function (li) { io.observe(li); });
+          near.observe(wrap);
+          function mode() { wrap.classList.toggle('is-stage', mq.matches); if (mq.matches) near.unobserve(wrap), near.observe(wrap); }
+          mq.addEventListener('change', mode); mode();
+        })();
+      </script>
 
       <p class="feats__link">
         <a class="btn btn--ghost" href="/come-funziona">Guarda come funziona <Icon name="freccia" /></a>
@@ -354,7 +401,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <div>
             <p>
               Con il tuo accesso goKlient colleghi {apparecchi} allo stesso archivio: registri un cliente in fiera e la
-              sera lo ritrovi {w ? 'sugli altri apparecchi' : 'sul tablet'}, senza fare nulla. In cantina o in galleria il
+              sera lo ritrovi {w ? 'sugli altri apparecchi' : 'sul tablet'}. In cantina o in galleria il
               telefono non prende? Inserisci, modifichi, prepari le proposte d'ordine: tutto resta salvato e si allinea quando torna la
               rete, mentre goKlient è aperta sullo schermo.
             </p>
@@ -384,7 +431,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <li><Icon name="sync" size={22} /> Lo stesso archivio su tutti i tuoi apparecchi.</li>
           <li><Icon name="senzarete" size={22} /> Senza rete lavori lo stesso.</li>
         </ul>
-        <p class="note devices__note">Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi o vuoi una copia sempre aggiornata dei tuoi dati.</p>
+        <p class="note devices__note">Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi, se vuoi una copia sempre aggiornata dei tuoi dati o se fai preventivi in PDF, perché il numero lo dà il cloud.</p>
       </div>
     </div>
   </section>
@@ -396,10 +443,10 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <div class="dati__intro">
           <span class="icon-dot dati__icon"><Icon name="lucchetto" /></span>
           <h2 id="dati-title">I dati dei tuoi clienti restano tuoi</h2>
-          <p class="lead">Sul tuo apparecchio, nel tuo archivio, con le copie di sicurezza.</p>
+          <p class="lead">Sui tuoi apparecchi, nel tuo archivio, con le copie di sicurezza.</p>
           <p>
-            L'archivio sta sul tuo apparecchio. Il cloud è una scelta e il tuo archivio è separato da quello di chiunque
-            altro. La copia di sicurezza su file è cifrata: custodiscila come un documento con i dati dei tuoi clienti.
+            L'archivio sta sui tuoi apparecchi. Il cloud è una scelta e il tuo archivio è separato da quello di ogni
+            altro account. La copia di sicurezza su file è cifrata: custodiscila come un documento con i dati dei tuoi clienti.
           </p>
           <p class="dati__link">
             <a href="/privacy">Leggi come trattiamo i dati <Icon name="freccia" size={20} /></a>
@@ -430,7 +477,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </p>
         <p class="demo-tile">
           <span class="icon-dot"><Icon name="demo" /></span>
-          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi.</span>
+          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati d'esempio restano tre giorni, poi i dati tornano come nuovi.</span>
         </p>
         <details class="more">
           <summary>Leggi di più</summary>
@@ -443,7 +490,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             </p>
             <p>
               Se configuri la tua casella di posta, puoi mandare a te stesso le lettere e i documenti della
-              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
+              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche ai dati d'esempio restano tre giorni, poi i dati tornano come nuovi. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
               da lì parte la prova di {config.prezzi.giorniProva} giorni.
             </p>
           </div>
@@ -457,7 +504,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           </p>
         </div>
         <div class="btn-row demo-btn">
-          <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica e prova la demo')}</a>
+          <a class="btn btn--ghost" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica e prova la demo')}</a>
         </div>
       </div>
       <div class="demo-fig">
@@ -498,7 +545,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <h2 id="close-title">Vicino ai tuoi clienti.</h2>
         <p class="lead close__sub">{inAttesa ? 'goKlient arriva presto su Google Play, con la dimostrazione del tuo mestiere.' : 'Scarica goKlient e prova la dimostrazione del tuo mestiere.'}</p>
         <div class="close__row">
-          <DownloadButtons showNote={false} />
+          <DownloadButtons showNote={false} pieno={false} />
         </div>
       </div>
     </div>
@@ -519,11 +566,10 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero__btn { min-height: 56px; font-size: 1.1rem; }
   .hero__cta-note { margin: 0; }
-  .hero__price { margin: 0 0 6px; font-size: 1rem; color: var(--ink-2); }
-  .hero__price strong { color: var(--ink); }
-  .hero__price a { font-weight: 600; white-space: nowrap; }
-  .hero__btn2 { min-height: 48px; }
-  .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  /* Stacca il secondo pulsante dalla nota della prova: senza la riga del prezzo restavano attaccati */
+  .hero__btn2 { min-height: 48px; margin-top: 8px; }
+  /* Una sotto l'altra: affiancate restavano spaiate, due e una */
+  .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .hero__trust li { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
   .hero__req { margin: 12px 0 0; }
   @media (max-width: 520px) {
@@ -542,6 +588,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     padding: 4px var(--gutter) 28px; margin: 0 calc(-1 * var(--gutter)) -16px; scrollbar-width: none; align-items: flex-start;
   }
   .hero__fan::-webkit-scrollbar { display: none; }
+  /* Qui due telefoni riempivano giusto lo schermo e il terzo non si intuiva: piu' distanti, il secondo resta a meta' */
+  @media (min-width: 510px) and (max-width: 576px) { .hero__fan { gap: 56px; } }
   .hero__slide { flex: 0 0 var(--telefono); margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; }
   .hero__slide figcaption { text-align: center; font-weight: 600; }
   /* Scritta sopra il telefono, su due righe al massimo: i telefoni partono tutti alla stessa altezza */
@@ -567,15 +615,24 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .hero__slide--left { left: 28px; top: 24px; transform: rotate(-7deg); transform-origin: bottom center; }
     .hero__slide--right { right: 28px; top: 24px; transform: rotate(7deg); transform-origin: bottom center; }
   }
+  /* Sul computer apertura e "Ti riconosci?" hanno lo stesso fondo: i due margini si sommavano e lasciavano un vuoto */
+  @media (min-width: 900px) {
+    .hero { padding-bottom: 16px; }
+    .hero + .section { padding-top: clamp(40px, 6vw, 72px); }
+  }
+  /* Tablet in orizzontale: il ventaglio si stringe e resta nella colonna, senza toccare il bordo dello schermo */
+  @media (min-width: 900px) and (max-width: 1279px) { .hero__slide--left { left: 58px; } .hero__slide--right { right: 58px; } }
 
   /* ---------- 1.2 Ti riconosci? ---------- */
   .tr-list { list-style: none; padding: 0; margin: 0; }
   .tr-list li { margin: 0; }
   .tr-card { position: relative; }
-  @media (max-width: 899px) {
+  /* Sotto 53.75em le schede sono in colonna (.grid-3): icona accanto al testo */
+  @media (max-width: 53.7em) {
     .tr-card { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; }
     .tr-card .icon-dot { margin: 0; flex: none; width: 44px; height: 44px; border-radius: 14px; }
-    .tr-card__text { margin: 0; }
+    /* Una riga sola sta a meta' dell'icona; da due righe in su si parte dall'alto */
+    .tr-card__text { margin: 0; display: grid; align-content: center; min-height: 44px; }
   }
   .tr-card__text { font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
   .tr-after {
@@ -614,6 +671,24 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .feat__panel { padding-block: 40px; }
   }
 
+  /* Computer: un solo telefono fermo a destra, i testi scorrono a sinistra e la schermata cambia (script sotto l'elenco) */
+  .feats__stage { display: none; }
+  @media (min-width: 900px) and (min-height: 700px) {
+    .feats-wrap.is-stage { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); column-gap: clamp(40px, 6vw, 80px); }
+    .is-stage .feats { display: block; }
+    .is-stage .feat {
+      grid-template-columns: minmax(0, 1fr); grid-template-areas: 'head' 'more'; grid-template-rows: auto auto;
+      align-content: center; min-height: 70vh; min-height: 70svh;
+    }
+    /* L'ultimo testo e' piu' alto, cosi' il telefono non sale sotto la barra prima che lo si sia letto */
+    .is-stage .feat:last-child { min-height: max(70vh, 640px); }
+    .is-stage .feat__head { align-self: auto; }
+    /* Le figure restano per chi usa un lettore di schermo, ma non si vedono */
+    .is-stage .feat__fig { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    /* 563px: telefono (481) e margini del riquadro; 36px: meta' della barra in alto */
+    .is-stage .feats__stage { display: block; position: sticky; align-self: start; top: max(88px, calc((100vh - 563px) / 2 + 36px)); }
+  }
+
   .feats__link { text-align: center; margin: clamp(48px, 6vw, 72px) 0 0; }
 
   /* ---------- 1.4 Mestieri ---------- */
@@ -628,23 +703,26 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   @media (hover: hover) and (pointer: fine) { .solo-mouse { display: inline; } .solo-touch { display: none; } }
   .tiles {
     list-style: none; padding: 0; margin: 0;
-    display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+    display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); /* otto tessere: due o quattro per riga */
   }
   .tiles li { margin: 0; }
   .tile {
     display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 8px; height: 100%;
     padding: 14px 6px 12px; border-radius: var(--radius-sm); background: var(--surface); border: 1px solid var(--line);
     box-shadow: var(--shadow); text-decoration: none; color: var(--ink); text-align: center;
-    transition: transform 0.15s ease, border-color 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    transition: scale 0.35s var(--molla-viva), transform 0.15s ease, border-color 0.15s ease;
   }
+  @media (prefers-reduced-motion: no-preference) { .tile:active { scale: 0.97; transition-duration: 0.06s; } }
   .tile:hover { transform: translateY(-2px); border-color: var(--brand-strong); color: var(--brand-ink); }
+  @media (hover: none) { .tile:hover { transform: none; } }
   .tile img { width: 52px; height: 52px; }
   .tile__name {
     font-weight: 600; font-size: 0.95rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; max-width: 100%;
   }
-  @media (min-width: 560px) { .tiles { gap: 14px; } }
+  @media (min-width: 560px) { .tiles { gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (min-width: 900px) {
-    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 920px; margin-inline: auto; }
+    .tiles { max-width: 920px; margin-inline: auto; }
     .tile { padding: 20px 10px 16px; }
     .tile img { width: 64px; height: 64px; }
     .tile__name { font-size: 1rem; }
@@ -671,7 +749,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .devices__note { margin: 0; }
 
   /* ---------- 1.6 Dati ---------- */
-  .dati { display: grid; gap: 16px; }
+  .dati { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
   .dati__icon { width: 60px; height: 60px; }
   .dati__link { margin: 0; }
   .dati__link a { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--w-strong); min-height: 44px; }

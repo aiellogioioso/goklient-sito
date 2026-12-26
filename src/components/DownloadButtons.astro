@@ -3,14 +3,16 @@
 import Icon from './Icon.astro';
 import { config, rigaRequisiti } from '../config';
 import { via, inAttesa, etichetta } from '../distribuzione';
-interface Props { secondary?: { href: string; label: string } | null; showNote?: boolean }
-const { secondary = null, showNote = true } = Astro.props;
+// pieno={false}: solo contorno, dove la pagina ha gia' il suo pulsante pieno (uno solo per pagina).
+interface Props { secondary?: { href: string; label: string } | null; showNote?: boolean; pieno?: boolean }
+const { secondary = null, showNote = true, pieno = true } = Astro.props;
+const stile = `btn ${pieno ? 'btn--primary' : 'btn--ghost'}`;
 ---
 <div class="dl">
   <div class="btn-row">
     {via === 'play'
-      ? <a class="btn btn--primary" href={config.googlePlayUrl}>Scarica da Google Play</a>
-      : <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient')}</a>}
+      ? <a class={stile} href={config.googlePlayUrl}>Scarica da Google Play</a>
+      : <a class={stile} href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient')}</a>}
     {secondary && <a class="btn btn--ghost" href={secondary.href}>{secondary.label}</a>}
   </div>
   {showNote && <p class="small dl__note">{rigaRequisiti}</p>}

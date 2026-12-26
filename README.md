@@ -42,8 +42,12 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
   (vedi `astro.config.mjs`). Sulle anteprime delle PR Netlify aggiunge anche un suo `noindex`.
 - **Al lancio su goklient.app** basta mettere `anteprima: false` in `src/config.ts`: spariscono il `noindex` e il file
   `_headers`, e `robots.txt` indica la mappa del sito `sitemap.xml` (generata da `src/pages/sitemap.xml.ts`).
-  Poi controllare con `curl -I https://goklient.app/` che non ci sia `X-Robots-Tag` e inviare la sitemap a Google
-  Search Console.
+  Poi, lo stesso giorno:
+  1. `curl -I https://www.goklient.app/` non deve mostrare `X-Robots-Tag`, e `/robots.txt` deve dire `Allow: /`
+     (vale anche per i motori con l'intelligenza artificiale, come ChatGPT: non serve altro, nemmeno `llms.txt`);
+  2. Google Search Console: aggiungere la proprietà "Dominio" `goklient.app` (si conferma con un record TXT nei DNS),
+     inviare `https://www.goklient.app/sitemap.xml` e chiedere l'indicizzazione della Home e di `/mestieri`;
+  3. Bing Webmaster Tools: importare il sito da Search Console.
 - La pagina Scarica, i pulsanti e la domanda "Come installo goKlient" cambiano da soli (`src/distribuzione.ts`):
   con `config.googlePlay: true` **e** `config.googlePlayUrl` compilato mandano a Google Play; altrimenti, se il file di
   `config.apk.url` esiste in `public/`, propongono il file; altrimenti dicono che l'app arriverà su Google Play.
@@ -73,7 +77,10 @@ Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-
   700×1330 (la build si ferma se il formato è un altro). Un ritaglio più corto si mostra senza telefono attorno
   (`cornice: false` nelle domande frequenti). Prima di mettere una schermata nel repo: via la barra dei pulsanti di Android,
   le righe a metà, le strisce chiare e i doppi contorni ai lati e sotto la barra verde; niente schermate mezze vuote.
+- `PhoneStack.astro` – telefono fermo con più schermate (Home, "Cinque cose", solo da computer). Stessa cornice di
+  `PhoneFrame.astro`: se cambia una, cambia l'altra.
 - `DownloadButtons.astro` – pulsante Scarica (APK oggi, Google Play domani) + riga dei requisiti. Prop `secondary={{href, label}}`.
+  Un solo pulsante pieno nel contenuto di ogni pagina: dal secondo in poi `pieno={false}` (solo contorno).
 - `Icon.astro` – icone a linea: clienti, scadenze, ordini, preventivi, email, offline, sync, lucchetto, copia, telefono,
   tablet, computer, scarica, aiuto, testo, mestiere, demo, freccia, spunta, libro, video, persona, cestino.
 - `Logo.astro` – logo orizzontale provvisorio (icona + scritta).
@@ -92,10 +99,23 @@ Classi CSS comuni (in `global.css`): `container`, `container--narrow`, `section`
 - `--glow` ha già dentro una grana leggerissima (`img/grana-*.png`): senza, le sfumature mostrano anelli concentrici.
   Se un riquadro con `--glow` ha un bordo traslucido, aggiungi `background-origin: border-box`.
 - Lo spazio sotto l'intestazione per ancore e tasto Tab è `scroll-padding-top` su `html`: niente `scroll-margin-top`.
+- Soglie delle griglie in `em`, non in px: coi caratteri ingranditi dal browser le colonne diminuiscono e i testi restano interi.
 - Astro toglie lo spazio fra un a capo e un tag (`testo` a capo `<a>`): si scrive `{' '}` a fine riga.
 - `backdrop-filter` solo nella barra in alto. Le schede stanno su una sfumatura: la sfocatura non si vedrebbe.
 
+## Movimento (26/12/2026)
+
+- Solo in risposta a un gesto, sotto i 0,45 secondi. Niente apertura animata, testi che compaiono scorrendo, parallasse o librerie.
+- Ogni movimento nuovo sta dentro `@media (prefers-reduced-motion: no-preference)`: la regola `reduce` di `global.css` non
+  ferma `::view-transition` né `::details-content`.
+- Il passaggio fra le pagine si accende in linea in `Base.astro`: solo nel CSS esterno a volte il browser lo salta.
+  `view-transition-name` va su `.site-header__bar`, mai su `.site-header`, che perderebbe la sfocatura.
+- Lo stemma vola da `.tile` e `.tessera` all'immagine `#stemma` della pagina del mestiere.
+
 ## Immagini disponibili (`public/img/`)
+
+Nel sito si mettono solo i WebP: dalle cartelle `schermate/` e `lettere/` la build ricava da sola le versioni AVIF, più leggere
+e in due larghezze (`src/leggere.ts`), e il browser sceglie. Il WebP resta la riserva per i browser vecchi.
 
 Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e pulsanti di Android già tolti; gli originali interi sono nella storia di git prima del 22/12/2026):
 

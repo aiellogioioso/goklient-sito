@@ -8,8 +8,8 @@ import { config } from '../config';
 import { inAttesa, etichetta } from '../distribuzione';
 
 const p = config.prezzi;
-const title = `Prezzi di goKlient: ${p.mensile.imponibile} euro + IVA al mese, prova gratis`;
-const description = `goKlient Professional: ${p.mensile.imponibile} euro + IVA al mese o ${p.annuale.imponibile} euro + IVA all'anno, due mesi gratis. Tutte le funzioni, fino a ${p.apparecchi} apparecchi. Prova ${p.giorniProva} giorni.`;
+const title = `Prezzi di goKlient: ${p.mensile.ivato} euro al mese IVA inclusa, prova gratis`;
+const description = `goKlient Professional: ${p.mensile.ivato} euro al mese o ${p.annuale.ivato} euro all'anno IVA inclusa, due mesi gratis. Tutte le funzioni, fino a ${p.apparecchi} apparecchi. Prova ${p.giorniProva} giorni.`;
 
 const fraseWindows = config.windowsDisponibile
   ? 'La versione per Windows è compresa nell\'abbonamento.'
@@ -27,7 +27,7 @@ const fraseWindows = config.windowsDisponibile
       <div class="card plan">
         <p class="plan__intro">
           Clienti, scadenze, listino, proposte d'ordine, preventivi in PDF ed email ai clienti. Prova gratis per {p.giorniProva} giorni,
-          poi {p.mensile.imponibile} euro + IVA al mese, oppure {p.annuale.imponibile} euro + IVA all'anno con due mesi gratis.
+          poi {p.mensile.ivato} euro al mese, oppure {p.annuale.ivato} euro all'anno con due mesi gratis. IVA inclusa.
         </p>
 
         <!-- Mensile / Annuale: due colonne su computer, una sotto l'altra sul telefono (senza JavaScript) -->
@@ -35,30 +35,29 @@ const fraseWindows = config.windowsDisponibile
           <div class="option" role="listitem">
             <p class="option__tab">Mensile</p>
             <p class="option__price">
-              <span class="option__num">{p.mensile.imponibile} euro</span>
-              <span class="option__unit">+ IVA al mese</span>
+              <span class="option__num">{p.mensile.ivato} euro</span>
+              <span class="option__unit">al mese</span>
             </p>
-            <p class="option__vat">{p.mensile.ivato} euro IVA inclusa al mese</p>
+            <p class="option__vat">IVA inclusa</p>
           </div>
 
           <div class="option option--year" role="listitem">
             <p class="option__tab">Annuale <span class="badge option__badge">Due mesi gratis</span></p>
             <p class="option__price">
-              <span class="option__num">{p.annuale.imponibile} euro</span>
-              <span class="option__unit">+ IVA all'anno</span>
+              <span class="option__num">{p.annuale.ivato} euro</span>
+              <span class="option__unit">all'anno</span>
             </p>
-            <p class="option__vat">{p.annuale.ivato} euro IVA inclusa all'anno</p>
+            <p class="option__vat">IVA inclusa</p>
           </div>
         </div>
 
         <p class="small plan__note">
-          Tutti i prezzi sono indicati IVA esclusa, con il totale IVA inclusa accanto. Quando confronti più offerte,
-          controlla che i prezzi siano sullo stesso piano.
+          Tutti i prezzi sono IVA inclusa.
         </p>
 
         <div class="plan__cta">
           <a class="btn btn--primary plan__btn" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta(`Prova gratis per ${p.giorniProva} giorni`)}</a>
-          <p class="small">Dal sito la prova non chiede la carta.</p>
+          <p class="small">La prova non chiede la carta.</p>
         </div>
 
         <hr class="plan__rule" />
@@ -66,7 +65,7 @@ const fraseWindows = config.windowsDisponibile
         <h2 class="plan__h">Che cosa comprende</h2>
         <ul class="checks plan__list">
           <li>
-            <strong>{p.giorniProva} giorni di prova gratuita</strong>, con tutte le funzioni. Dal sito la prova non chiede la carta:
+            <strong>{p.giorniProva} giorni di prova gratuita</strong>, con tutte le funzioni. La prova non chiede la carta:
             prima della fine ti avvisiamo, e se non ti abboni la prova finisce senza addebiti.
           </li>
           <li>
@@ -104,7 +103,7 @@ const fraseWindows = config.windowsDisponibile
         <p class="muted">Per sapere subito se fa per te.</p>
         <ul class="crosses">
           <li>Non fa le fatture e non incassa i pagamenti dei clienti.</li>
-          <li>Non è per squadre: una persona, più apparecchi.</li>
+          <li>Non è per squadre: l'account è uno solo, senza utenti e permessi diversi.</li>
           <li>Non è un negozio online.</li>
           <li>Non c'è per iPhone, iPad e Mac.</li>
           <li>Non si usa dal browser.</li>

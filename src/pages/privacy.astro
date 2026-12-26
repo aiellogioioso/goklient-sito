@@ -8,7 +8,7 @@ import { config } from '../config';
 ---
 <Base
   title="Informativa sulla privacy - goKlient"
-  description="Come goKlient tratta i dati: archivio sul tuo apparecchio, cloud su server in Italia, email dalla tua casella, nessuna pubblicità."
+  description="Come goKlient tratta i dati: archivio sui tuoi apparecchi, cloud su server in Italia, email dalla tua casella, nessuna pubblicità."
 >
   <section class="section section--brand lg-hero">
     <div class="container container--narrow">
@@ -27,8 +27,8 @@ import { config } from '../config';
         <li class="card">
           <span class="icon-dot"><Icon name="telefono" /></span>
           <div>
-            <h3>L'archivio sta sul tuo apparecchio</h3>
-            <p>I dati dei tuoi clienti stanno sul tuo apparecchio, nell'archivio di goKlient.</p>
+            <h3>L'archivio sta sui tuoi apparecchi</h3>
+            <p>I dati dei tuoi clienti stanno sui tuoi apparecchi, nell'archivio di goKlient.</p>
           </div>
         </li>
         <li class="card">
@@ -37,7 +37,8 @@ import { config } from '../config';
             <h3>Il cloud è facoltativo</h3>
             <p>
               Se lo attivi, il tuo archivio sta su server Microsoft Azure in Italia, con il disco cifrato, e viaggia su
-              una connessione protetta. È separato da quello di ogni altro utente: nessuno vede i tuoi clienti.
+              una connessione protetta. È separato da quello di ogni altro account goKlient: chi ha un altro account non vede i tuoi clienti.
+              Chi usa goKlient con il tuo account, per esempio un collaboratore sul suo apparecchio, li vede tutti.
               Lo apriamo solo per la manutenzione del servizio: non consultiamo i tuoi dati e non li trasmettiamo a nessuno.
             </p>
           </div>
@@ -99,15 +100,15 @@ import { config } from '../config';
 </Base>
 
 <style>
-  .lg-hero h1 { margin-bottom: 0.3em; }
   .lg-hero .lead { margin: 0; }
 
   .lg-points { list-style: none; padding: 0; margin: 28px 0 0; display: grid; gap: 16px; }
-  .lg-points li { margin: 0; display: grid; gap: 4px 20px; }
+  .lg-points li { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px 20px; }
   .lg-points .icon-dot { margin-bottom: 6px; }
   .lg-points h3 { font-size: 1.2rem; }
   .lg-points p { margin-bottom: 0.5em; }
   .lg-points p:last-child { margin-bottom: 0; }
-  @media (min-width: 640px) { .lg-points li { grid-template-columns: auto 1fr; } }
+  .lg-points a { display: inline-flex; align-items: center; min-height: 44px; margin-block: -8px; }
+  @media (min-width: 640px) { .lg-points li { grid-template-columns: auto minmax(0, 1fr); } }
 
 </style>

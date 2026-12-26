@@ -1,0 +1,32 @@
+---
+// Un solo telefono con piu' schermate una sopra l'altra, per il telefono fermo della Home ("Cinque cose", solo computer).
+// Cornice, misure e colori sono quelli di PhoneFrame: se cambia uno, cambia l'altro. Le schermate qui sono nascoste ai
+// lettori di schermo: il testo alternativo sta nelle figure originali.
+import { schermata } from '../schermate';
+import { srcsetAvif, misure } from '../leggere';
+interface Props { srcs: string[] }
+const strati = await Promise.all(Astro.props.srcs.map(async (src) => ({ s: await schermata(src), leggera: await srcsetAvif(src) })));
+---
+<div class="stack" aria-hidden="true">
+  <div class="stack__screen">
+    {strati.map(({ s, leggera }, i) => (
+      <div class:list={['stack__layer', { 'is-on': i === 0 }]} style={`--fascia: ${s.fascia}`}>
+        <picture>
+          {leggera && <source type="image/avif" srcset={leggera} sizes={misure.schermate} />}
+          <img src={s.src} alt="" width={s.width} height={s.height} loading="lazy" decoding="async" />
+        </picture>
+      </div>
+    ))}
+  </div>
+</div>
+<style>
+  .stack { width: var(--telefono); margin-inline: auto; padding: 10px; border-radius: 36px; background: var(--device); box-shadow: var(--shadow-device); position: relative; }
+  @media (prefers-color-scheme: dark) { .stack { border: 1px solid var(--line); } }
+  .stack::before { content: ''; position: absolute; top: 16px; left: 50%; transform: translateX(-50%); width: 10px; height: 10px; border-radius: 50%; background: var(--device); z-index: 9; }
+  .stack__screen { display: grid; border-radius: 26px; overflow: hidden; background: var(--device); isolation: isolate; }
+  /* Ogni schermata entra da destra sopra la precedente, piena: niente scritte sovrapposte e mai il vetro nero */
+  .stack__layer { grid-area: 1 / 1; position: relative; padding-top: 24px; translate: 101% 0; transition: translate 0.45s cubic-bezier(0.32, 0.72, 0, 1); }
+  .stack__layer.is-on { translate: 0 0; }
+  .stack__layer::before { content: ''; position: absolute; inset: 0 0 auto; height: 25px; background: var(--fascia); z-index: 1; }
+  .stack__layer img { display: block; width: 100%; height: auto; background: var(--fascia) center top / calc(100% - 4px) calc(100% - 2px) no-repeat; }
+</style>

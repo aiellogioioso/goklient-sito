@@ -57,7 +57,7 @@ const email = config.emailAssistenza;
               </div>
             </>
           ) : (
-            <p>Il manuale d'uso completo, con le schermate, si apre dall'app con il pulsante con il libro.</p>
+            <p>Il manuale d'uso completo, con le schermate, si apre dall'app: tocca il pulsante con il libro.</p>
           )}
         </article>
       </div>
@@ -155,11 +155,10 @@ const email = config.emailAssistenza;
 </Base>
 
 <style>
-  .as-hero h1 { margin-bottom: 0.25em; }
   .as-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
   .as-jump a {
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
-    background: var(--surface); border: 1px solid var(--line); font-weight: 600; text-decoration: none; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); font-weight: 600; font-size: 1rem; text-decoration: none; color: var(--ink); box-shadow: var(--shadow);
   }
   .as-jump a:hover { border-color: var(--brand-strong); color: var(--brand-ink); }
 
@@ -170,7 +169,7 @@ const email = config.emailAssistenza;
   .as-steps { list-style: none; padding: 0; margin: 0; }
   .as-steps li { margin: 0; }
   .as-num {
-    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    display: grid; place-items: center; width: max(48px, 2.2em); height: max(48px, 2.2em); border-radius: 50%;
     background: var(--brand-strong); color: var(--on-brand); font-weight: var(--w-strong); font-size: 1.35rem; margin-bottom: 16px;
   }
   .as-code { font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
@@ -187,7 +186,7 @@ const email = config.emailAssistenza;
     display: inline-flex; align-items: center; justify-content: center; gap: 14px; max-width: 100%;
     padding: 18px 28px; margin: 8px 0 20px; border-radius: 999px; font-family: var(--font-title); background: var(--surface);
     border: 1.5px solid var(--brand-strong); text-decoration: none;
-    font-weight: var(--w-strong); font-size: clamp(1.3rem, 4.5vw, 2rem); color: var(--brand-strong);
+    font-weight: var(--w-strong); font-size: clamp(min(1.3rem, 6.5vw), 4.5vw, 2rem); color: var(--brand-strong);
   }
   .as-mail span { overflow-wrap: anywhere; }
   .as-mail :global(svg) { flex: none; }
@@ -197,6 +196,7 @@ const email = config.emailAssistenza;
   .as-company { margin: 0; display: grid; gap: 12px; }
   .as-company div { display: grid; gap: 2px; }
   .as-company dt { font-size: 0.9rem; font-weight: 600; color: var(--ink-3); }
-  .as-company dd { margin: 0; }
-  @media (min-width: 640px) { .as-company div { grid-template-columns: 180px 1fr; gap: 16px; } }
+  .as-company dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  /* In em: coi caratteri ingranditi il dato va sotto la sua etichetta invece di uscire dalla scheda */
+  @media (min-width: 40em) { .as-company div { grid-template-columns: 15em minmax(0, 1fr); gap: 16px; align-items: baseline; } }
 </style>

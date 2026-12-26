@@ -9,7 +9,7 @@ const perFamiglia = famiglie.map((f) => ({ ...f, elenco: mestieri.filter((m) => 
 const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
 ---
 <Base
-  title="goKlient per il tuo mestiere: 28 attività già pronte"
+  title="App per artigiani, produttori e negozi - goKlient"
   description="Vino, formaggi, olio, idraulici, officine e altri: tipi di cliente, scadenze e listino già pronti con le parole del tuo lavoro. Scegli il tuo."
 >
   <!-- 3.1 Apertura -->
@@ -89,7 +89,7 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
             </span>
           </li>
           <li>
-            Poi da <strong>Altro, Parametri della App</strong>, aggiungi, rinomini o togli i tipi di cliente, i tipi di
+            Poi, da <strong>Altro, Parametri della App</strong>, aggiungi, rinomini o togli i tipi di cliente, i tipi di
             evento e le categorie del listino.
           </li>
           <li>
@@ -97,7 +97,7 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
             nuovo.
           </li>
         </ol>
-        <DownloadButtons />
+        <DownloadButtons pieno={false} />
       </div>
       <div class="manca__img">
         <PhoneFrame
@@ -110,7 +110,7 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
 </Base>
 
 <style>
-  .idx-hero h1 { font-size: clamp(1.7rem, 4.6vw, 3.2rem); }
+  .idx-hero h1 { font-size: clamp(min(1.7rem, 12vw), 4.6vw, 3.2rem); }
   .idx-hero .lead { margin-bottom: 28px; }
 
   .famiglie { display: grid; gap: clamp(36px, 5vw, 56px); }
@@ -119,12 +119,13 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
 
   /* .tessere / .tessera: global.css */
 
+  /* I cerchi numerati crescono col carattere (em) e stanno a meta' della prima riga */
   .passi { list-style: none; padding: 0; margin: 0 0 32px; counter-reset: passo; }
   .passi li {
-    counter-increment: passo; position: relative; padding: 0 0 0 52px; margin-bottom: 1.1em; color: var(--ink-2);
+    counter-increment: passo; position: relative; padding: 0 0 0 calc(max(36px, 2em) + 16px); margin-bottom: 1.1em; color: var(--ink-2);
   }
   .passi li::before {
-    content: counter(passo); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%;
+    content: counter(passo); position: absolute; left: 0; top: calc(0.8em - max(18px, 1em)); width: max(36px, 2em); height: max(36px, 2em); border-radius: 50%;
     display: grid; place-items: center; background: var(--brand-strong); color: var(--on-brand); font-weight: var(--w-strong);
   }
   .passi strong { color: var(--ink); }

@@ -42,7 +42,7 @@ const anno = 2026;
     </div>
     <div class="site-footer__legal small">
       {s ? (
-        <p>{s.ragioneSociale} · {s.sede} · {s.codiceFiscale === s.partitaIva ? `C.F. e P.IVA ${s.partitaIva}` : `P.IVA ${s.partitaIva} · C.F. ${s.codiceFiscale}`} · REA {s.rea} · Capitale sociale {s.capitale} · PEC <a href={`mailto:${s.pec}`}>{s.pec}</a> · Tel. <a href={`tel:${s.telefono.replace(/ /g, '')}`}>{s.telefono.replace(/ /g, '\u00a0')}</a></p>
+        <p>{s.ragioneSociale}&nbsp;· {s.sede}&nbsp;· {s.codiceFiscale === s.partitaIva ? `C.F. e P.IVA ${s.partitaIva}` : `P.IVA ${s.partitaIva} · C.F. ${s.codiceFiscale}`}&nbsp;· REA {s.rea}&nbsp;· Capitale sociale {s.capitale}&nbsp;· PEC <a href={`mailto:${s.pec}`}>{s.pec}</a>&nbsp;· Tel. <a href={`tel:${s.telefono.replace(/ /g, '')}`}>{s.telefono.replace(/ /g, '\u00a0')}</a></p>
       ) : (
         <p class="placeholder">[goKlient s.r.l. in costituzione: ragione sociale, sede, partita IVA, codice fiscale, REA, capitale, PEC da inserire appena disponibili]</p>
       )}
@@ -52,9 +52,10 @@ const anno = 2026;
 </footer>
 
 <style>
-  .site-footer { background: var(--surface-2); border-top: 1px solid var(--line); padding-block: 56px 32px; margin-top: 24px; }
+  /* Fondo pieno: sulle pagine corte la luce in cima non passa sotto il pie' di pagina */
+  .site-footer { background: linear-gradient(var(--surface-2), var(--surface-2)) var(--bg); border-top: 1px solid var(--line); padding-block: 56px 32px; margin-top: 24px; }
   .site-footer__top { display: grid; gap: 40px; }
-  .site-footer__brand .small { margin-top: 16px; max-width: 320px; }
+  .site-footer__brand .small { margin-top: 16px; max-width: max(320px, 21em); }
   .site-footer__cols { display: grid; gap: 28px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 11em), 1fr)); }
   .site-footer__h { font-size: 0.85rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-3); margin-bottom: 12px; }
   .site-footer ul { list-style: none; padding: 0; margin: 0; }
@@ -62,5 +63,9 @@ const anno = 2026;
   .site-footer li a { display: inline-block; text-wrap: balance; padding: 8px 0; color: var(--ink); text-decoration: none; font-weight: 600; overflow-wrap: anywhere; }
   .site-footer li a:hover { color: var(--brand-strong); text-decoration: underline; }
   .site-footer__legal { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 24px; }
-  @media (min-width: 900px) { .site-footer__top { grid-template-columns: 1fr 2fr; } }
+  /* Telefoni in orizzontale e tablet piccoli: goKlient a sinistra, gli altri due gruppi uno sotto l'altro a destra */
+  @media (min-width: 30em) and (max-width: 46.2em) { .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); } .site-footer__cols > :first-child { grid-row: span 2; } }
+  /* Tre colonne larghe quanto le voci: nessuna voce spezzata, nessuna colonna da sola sotto (in em: segue i caratteri grandi) */
+  @media (min-width: 46.25em) { .site-footer__cols { grid-template-columns: repeat(3, auto); justify-content: space-between; } }
+  @media (min-width: 62em) { .site-footer__top { grid-template-columns: minmax(0, 1fr) auto; } .site-footer__cols { column-gap: clamp(28px, 4vw, 56px); } }
 </style>
