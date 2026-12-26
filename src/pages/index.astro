@@ -564,6 +564,11 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .hero__slide--left { left: 28px; top: 24px; transform: rotate(-7deg); transform-origin: bottom center; }
     .hero__slide--right { right: 28px; top: 24px; transform: rotate(7deg); transform-origin: bottom center; }
   }
+  /* Sul computer apertura e "Ti riconosci?" hanno lo stesso fondo: i due margini si sommavano e lasciavano un vuoto */
+  @media (min-width: 900px) {
+    .hero { padding-bottom: 16px; }
+    .hero + .section { padding-top: clamp(40px, 6vw, 72px); }
+  }
   /* Tablet in orizzontale: il ventaglio si stringe e resta nella colonna, senza toccare il bordo dello schermo */
   @media (min-width: 900px) and (max-width: 1279px) { .hero__slide--left { left: 58px; } .hero__slide--right { right: 58px; } }
 
