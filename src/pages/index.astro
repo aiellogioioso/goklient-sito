@@ -65,7 +65,7 @@ const cinque = [
     titolo: 'I tuoi clienti in una lista sola',
     breve: 'Cerca per nome, azienda, città o note. Un pallino colorato ti dice chi richiamare prima.',
     completo:
-      'Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto a ogni cliente un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana.',
+      "Ogni cliente ha la sua scheda: nome, telefono, indirizzo, tipo di cliente, note. La lista si cerca con poche lettere e si raggruppa per tipo o per zona. Accanto ai clienti con eventi c'è un pallino: rosso se una scadenza è già passata, arancione se è vicina, verde se è lontana, grigio se non c'è una scadenza.",
     img: {
       src: '/img/schermate/h1-contatti-demo.webp',
       alt: 'La lista dei contatti sul telefono: in alto la casella Cerca e i filtri per tipo (Tutti, Grossista, Ristorante), sotto i clienti, alcuni con un pallino verde o grigio con il numero degli eventi.',
@@ -76,7 +76,7 @@ const cinque = [
     titolo: 'Le scadenze, prima che scadano',
     breve: 'Metti una data al richiamo o alla consegna: la Home ti avvisa per tempo, e con un tocco la copi nel calendario del telefono.',
     completo:
-      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se lo attivi, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
+      "Ogni cosa da fare per un cliente diventa un evento. Se le dai una scadenza, entra nello Scadenziario. Decidi tu con quanti giorni di anticipo essere avvisato, da 1 a 30. In Home una striscia ti dice quante scadenze sono passate e quante stanno arrivando. Sul telefono Android, se attivi l'avviso, il giorno della scadenza ti arriva di mattina una notifica, anche con l'app chiusa. Con un tocco copi la scadenza nel calendario del telefono: lì scegli la ripetizione e i promemoria.",
     img: {
       src: '/img/schermate/h1-home-demo.webp',
       alt: 'La Home di goKlient sul telefono: i contatori di contatti, eventi e prodotti e, sotto, la striscia rossa che dice quante scadenze sono passate e quante stanno arrivando.',
@@ -121,7 +121,7 @@ const cinque = [
 // 1.6 I dati dei tuoi clienti restano tuoi: punti del Completo, parola per parola.
 // ATTENZIONE (brief, riga 456): sul cloud si dice solo cio' che sta nell'ultimo punto, niente "cifrati con la tua chiave".
 const puntiDati = [
-  'Il tuo archivio vive sul tuo apparecchio. Se attivi il cloud, è separato da quello di ogni altro utente: nessuno vede i tuoi clienti.',
+  'Il tuo archivio vive sul tuo apparecchio. Se attivi il cloud, è separato da quello di ogni altro utente: gli altri utenti non vedono i tuoi clienti.',
   'La copia di sicurezza su file è cifrata: non si legge aprendola con un altro programma, ma va custodita come un documento con i dati dei tuoi clienti.',
   'La password della tua casella di posta non viaggia mai nel cloud.',
   'Chi non vuole più ricevere email viene escluso da solo dagli invii di gruppo.',
@@ -172,12 +172,6 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             ? <a class="btn btn--primary hero__btn" href={config.googlePlayUrl}>Scarica goKlient e provala gratis</a>
             : <a class="btn btn--primary hero__btn" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient e provala gratis')}</a>}
           <p class="small hero__cta-note">{inAttesa ? 'Quando arriva: subito la demo' : 'Subito la demo'}, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
-          {/* Prezzo in vista (revisione del 17/12/2026): stessi numeri di /prezzi, letti da config.prezzi */}
-          <p class="hero__price">
-            Dopo la prova: <strong>{config.prezzi.mensile.imponibile} euro + IVA al mese</strong> ({config.prezzi.mensile.ivato} euro
-            IVA inclusa), cloud compreso.{' '}
-            <a href="/prezzi">Vedi i prezzi</a>
-          </p>
           <a class="btn btn--ghost hero__btn2" href="/mestieri">Trova il tuo mestiere fra 28 pronti <Icon name="freccia" /></a>
         </div>
       </div>
@@ -185,7 +179,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
       {/* Sul telefono le tre frasi stanno sotto le schermate, cosi' la lettera si vede gia' nella prima schermata. */}
       <div class="hero__extra">
         <ul class="hero__trust">
-          <li><Icon name="lucchetto" size={20} /> Dati su server in Italia</li>
+          <li><Icon name="lucchetto" size={20} /> Cloud su server in Italia</li>
           <li><Icon name="senzarete" size={20} /> Funziona anche senza rete</li>
           <li><Icon name="mestiere" size={20} /> 28 mestieri già pronti</li>
         </ul>
@@ -207,6 +201,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <PhoneFrame
             src="/img/schermate/h1-contatti-demo.webp"
             alt="La lista dei contatti della dimostrazione, con la ricerca e i filtri per tipo di cliente."
+            eager
           />
           <figcaption>I tuoi clienti</figcaption>
         </figure>
@@ -214,6 +209,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <PhoneFrame
             src="/img/schermate/h1-home-demo.webp"
             alt="La Home dell'app con i contatori di contatti, eventi e prodotti e la striscia delle scadenze."
+            eager
           />
           <figcaption>Le scadenze, prima che scadano</figcaption>
         </figure>
@@ -354,7 +350,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <div>
             <p>
               Con il tuo accesso goKlient colleghi {apparecchi} allo stesso archivio: registri un cliente in fiera e la
-              sera lo ritrovi {w ? 'sugli altri apparecchi' : 'sul tablet'}, senza fare nulla. In cantina o in galleria il
+              sera lo ritrovi {w ? 'sugli altri apparecchi' : 'sul tablet'}. In cantina o in galleria il
               telefono non prende? Inserisci, modifichi, prepari le proposte d'ordine: tutto resta salvato e si allinea quando torna la
               rete, mentre goKlient è aperta sullo schermo.
             </p>
@@ -384,7 +380,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           <li><Icon name="sync" size={22} /> Lo stesso archivio su tutti i tuoi apparecchi.</li>
           <li><Icon name="senzarete" size={22} /> Senza rete lavori lo stesso.</li>
         </ul>
-        <p class="note devices__note">Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi o vuoi una copia sempre aggiornata dei tuoi dati.</p>
+        <p class="note devices__note">Il cloud è compreso nell'abbonamento: attivalo se usi più apparecchi, se vuoi una copia sempre aggiornata dei tuoi dati o se fai preventivi in PDF, perché il numero lo dà il cloud.</p>
       </div>
     </div>
   </section>
@@ -430,7 +426,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         </p>
         <p class="demo-tile">
           <span class="icon-dot"><Icon name="demo" /></span>
-          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi.</span>
+          <span>Dati di prova: nomi inventati, indirizzi @demo.it. Le modifiche ai dati d'esempio restano tre giorni, poi i dati tornano come nuovi.</span>
         </p>
         <details class="more">
           <summary>Leggi di più</summary>
@@ -443,7 +439,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             </p>
             <p>
               Se configuri la tua casella di posta, puoi mandare a te stesso le lettere e i documenti della
-              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche ai dati di esempio restano tre giorni, poi tornano come nuovi. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
+              dimostrazione, con le foto e la grafica, e vedere come arrivano a un cliente. Le modifiche ai dati d'esempio restano tre giorni, poi i dati tornano come nuovi. Quando sei pronto per i tuoi clienti veri, crei gratuitamente il tuo account:
               da lì parte la prova di {config.prezzi.giorniProva} giorni.
             </p>
           </div>
@@ -457,7 +453,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
           </p>
         </div>
         <div class="btn-row demo-btn">
-          <a class="btn btn--primary" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica e prova la demo')}</a>
+          <a class="btn btn--ghost" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica e prova la demo')}</a>
         </div>
       </div>
       <div class="demo-fig">
@@ -498,7 +494,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <h2 id="close-title">Vicino ai tuoi clienti.</h2>
         <p class="lead close__sub">{inAttesa ? 'goKlient arriva presto su Google Play, con la dimostrazione del tuo mestiere.' : 'Scarica goKlient e prova la dimostrazione del tuo mestiere.'}</p>
         <div class="close__row">
-          <DownloadButtons showNote={false} />
+          <DownloadButtons showNote={false} pieno={false} />
         </div>
       </div>
     </div>
@@ -519,11 +515,10 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .hero__cta { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
   .hero__btn { min-height: 56px; font-size: 1.1rem; }
   .hero__cta-note { margin: 0; }
-  .hero__price { margin: 0 0 6px; font-size: 1rem; color: var(--ink-2); }
-  .hero__price strong { color: var(--ink); }
-  .hero__price a { font-weight: 600; white-space: nowrap; }
-  .hero__btn2 { min-height: 48px; }
-  .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 10px 20px; }
+  /* Stacca il secondo pulsante dalla nota della prova: senza la riga del prezzo restavano attaccati */
+  .hero__btn2 { min-height: 48px; margin-top: 8px; }
+  /* Una sotto l'altra: affiancate restavano spaiate, due e una */
+  .hero__trust { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 10px; }
   .hero__trust li { display: flex; align-items: center; gap: 8px; margin: 0; font-weight: 600; }
   .hero__req { margin: 12px 0 0; }
   @media (max-width: 520px) {
@@ -542,6 +537,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     padding: 4px var(--gutter) 28px; margin: 0 calc(-1 * var(--gutter)) -16px; scrollbar-width: none; align-items: flex-start;
   }
   .hero__fan::-webkit-scrollbar { display: none; }
+  /* Qui due telefoni riempivano giusto lo schermo e il terzo non si intuiva: piu' distanti, il secondo resta a meta' */
+  @media (min-width: 510px) and (max-width: 576px) { .hero__fan { gap: 56px; } }
   .hero__slide { flex: 0 0 var(--telefono); margin: 0; scroll-snap-align: center; display: flex; flex-direction: column; gap: 10px; }
   .hero__slide figcaption { text-align: center; font-weight: 600; }
   /* Scritta sopra il telefono, su due righe al massimo: i telefoni partono tutti alla stessa altezza */
@@ -567,15 +564,24 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
     .hero__slide--left { left: 28px; top: 24px; transform: rotate(-7deg); transform-origin: bottom center; }
     .hero__slide--right { right: 28px; top: 24px; transform: rotate(7deg); transform-origin: bottom center; }
   }
+  /* Sul computer apertura e "Ti riconosci?" hanno lo stesso fondo: i due margini si sommavano e lasciavano un vuoto */
+  @media (min-width: 900px) {
+    .hero { padding-bottom: 16px; }
+    .hero + .section { padding-top: clamp(40px, 6vw, 72px); }
+  }
+  /* Tablet in orizzontale: il ventaglio si stringe e resta nella colonna, senza toccare il bordo dello schermo */
+  @media (min-width: 900px) and (max-width: 1279px) { .hero__slide--left { left: 58px; } .hero__slide--right { right: 58px; } }
 
   /* ---------- 1.2 Ti riconosci? ---------- */
   .tr-list { list-style: none; padding: 0; margin: 0; }
   .tr-list li { margin: 0; }
   .tr-card { position: relative; }
-  @media (max-width: 899px) {
+  /* Sotto 53.75em le schede sono in colonna (.grid-3): icona accanto al testo */
+  @media (max-width: 53.7em) {
     .tr-card { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; }
     .tr-card .icon-dot { margin: 0; flex: none; width: 44px; height: 44px; border-radius: 14px; }
-    .tr-card__text { margin: 0; }
+    /* Una riga sola sta a meta' dell'icona; da due righe in su si parte dall'alto */
+    .tr-card__text { margin: 0; display: grid; align-content: center; min-height: 44px; }
   }
   .tr-card__text { font-size: 1.15rem; font-weight: 600; line-height: 1.5; }
   .tr-after {
@@ -628,7 +634,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   @media (hover: hover) and (pointer: fine) { .solo-mouse { display: inline; } .solo-touch { display: none; } }
   .tiles {
     list-style: none; padding: 0; margin: 0;
-    display: grid; gap: 10px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 8.5rem), 1fr));
+    display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); /* otto tessere: due o quattro per riga */
   }
   .tiles li { margin: 0; }
   .tile {
@@ -642,9 +648,9 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .tile__name {
     font-weight: 600; font-size: 0.95rem; line-height: 1.25; overflow-wrap: break-word; hyphens: auto; max-width: 100%;
   }
-  @media (min-width: 560px) { .tiles { gap: 14px; } }
+  @media (min-width: 560px) { .tiles { gap: 14px; grid-template-columns: repeat(4, minmax(0, 1fr)); } }
   @media (min-width: 900px) {
-    .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); max-width: 920px; margin-inline: auto; }
+    .tiles { max-width: 920px; margin-inline: auto; }
     .tile { padding: 20px 10px 16px; }
     .tile img { width: 64px; height: 64px; }
     .tile__name { font-size: 1rem; }
@@ -671,7 +677,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .devices__note { margin: 0; }
 
   /* ---------- 1.6 Dati ---------- */
-  .dati { display: grid; gap: 16px; }
+  .dati { display: grid; gap: 16px; grid-template-columns: minmax(0, 1fr); }
   .dati__icon { width: 60px; height: 60px; }
   .dati__link { margin: 0; }
   .dati__link a { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--w-strong); min-height: 44px; }

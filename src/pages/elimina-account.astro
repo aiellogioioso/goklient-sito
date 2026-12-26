@@ -27,12 +27,12 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
       <div class="grid grid-2 ea-ways">
         <a class="card ea-way" href="#dall-app">
           <span class="icon-dot"><Icon name="telefono" /></span>
-          <strong>Dall'app</strong>
+          <strong>Dall'app <Icon name="freccia" size={20} /></strong>
           <span class="muted">Altro, Sincronizzazione cloud, "Elimina account goKlient"</span>
         </a>
         <a class="card ea-way" href="#senza-app">
           <span class="icon-dot"><Icon name="email" /></span>
-          <strong>Senza l'app</strong>
+          <strong>Senza l'app <Icon name="freccia" size={20} /></strong>
           <span class="muted">Con un'email a {email}</span>
         </a>
       </div>
@@ -43,11 +43,14 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
     <section aria-labelledby="account-title">
       <h2 id="account-title">Che cosa è l'account goKlient</h2>
       <p>
-        È l'accesso (email e password) che crei in Altro, Sincronizzazione cloud, per collegare i tuoi apparecchi
-        allo stesso archivio.
+        È l'accesso (email e password) che crei alla prima apertura di goKlient, con <strong>«Crea l'account o
+        accedi»</strong>, oppure dalla Home con <strong>«Crea l'account»</strong> se stai provando i dati di esempio.
+        È gratuito e serve per usare goKlient con i tuoi clienti: per la prova, l'abbonamento e gli apparecchi
+        collegati. Il cloud resta facoltativo.
       </p>
       <p class="note">
-        Se non hai mai attivato il cloud, non hai un account goKlient e i tuoi dati stanno solo sul tuo apparecchio.
+        Se hai usato solo la dimostrazione, senza creare l'account, non c'è nessun account da eliminare: i dati
+        d'esempio stanno solo sul tuo apparecchio.
       </p>
     </section>
 
@@ -94,8 +97,8 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
       <h2 id="app-title">Dall'app</h2>
       <ol class="ea-steps">
         <li>Apri <strong>Altro</strong>, poi <strong>Sincronizzazione cloud</strong>.</li>
-        <li>Tocca <strong>"Elimina account goKlient"</strong>.</li>
-        <li>Si fa in due tempi: prima la richiesta, poi la conferma, tra 4 e 48 ore dopo. Così nessuno lo fa per sbaglio.</li>
+        <li>In fondo alla pagina, nel riquadro <strong>"Eliminare l'account goKlient"</strong>, tocca <strong>"Elimina account goKlient"</strong>.</li>
+        <li>Si fa in due tempi: prima la richiesta, poi la conferma, tra 4 e 48 ore dopo la richiesta, con la password dell'account. Passate le 48 ore la richiesta decade e va rifatta. Così nessuno lo fa per sbaglio.</li>
       </ol>
       <figure class="card ea-shot">
         <img
@@ -104,7 +107,7 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
           height={scheda.height}
           loading="lazy"
           decoding="async"
-          alt="La scheda dell'app intitolata «Eliminare l'account goKlient»: spiega che si eliminano l'account e i dati nel cloud, che si fa in due tempi e che serve la password dell'account; sotto, il pulsante rosso «Elimina account goKlient»."
+          alt="La scheda dell'app intitolata «Eliminare l'account goKlient»: spiega che si eliminano l'account e i dati nel cloud, che i dati sull'apparecchio restano, che si fa in due tempi con la conferma dopo 4 ore e che serve la password dell'account; sotto, il pulsante rosso «Elimina account goKlient»."
         />
       </figure>
     </section>
@@ -123,6 +126,20 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
         </div>
       </div>
       <p>Ti mandiamo una conferma a quello stesso indirizzo e ti rispondiamo entro 5 giorni lavorativi.</p>
+    </section>
+
+    <section aria-labelledby="abb-title">
+      <h2 id="abb-title">Se hai un abbonamento</h2>
+      <p>
+        Alla conferma dell'eliminazione lo disdiciamo noi: non ci saranno altri addebiti. Il periodo già pagato non si
+        rimborsa. Se annulli l'eliminazione entro i 30 giorni, l'abbonamento vale fino alla fine del periodo già pagato
+        e puoi riattivare il rinnovo.
+      </p>
+      <p class="note">
+        Se ti sei abbonato da privato e sei ancora nei 14 giorni dall'abbonamento, prima di eliminare l'account puoi
+        recedere e avere il rimborso integrale, dalla tua area cliente sul sito: l'eliminazione dell'account, da sola,
+        non vale come recesso.
+      </p>
     </section>
 
     <section aria-labelledby="cosa-title">
@@ -156,11 +173,23 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
       <div class="grid ea-rest">
         <div class="card">
           <h3>I dati sui tuoi apparecchi</h3>
-          <p>Finché non li cancelli tu.</p>
+          <p>Finché non li cancelli tu. Per riaprirli in goKlient serve un nuovo account.</p>
         </div>
         <div class="card">
           <h3>Un registro tecnico</h3>
           <p>Con le sole date, senza dati personali leggibili, per 12 mesi.</p>
+        </div>
+        <div class="card">
+          <h3>Le fatture</h3>
+          <p>Per la durata prevista dalla legge, 10 anni: siamo obbligati a conservarle.</p>
+        </div>
+        <div class="card">
+          <h3>Le prove del contratto</h3>
+          <p>Senza nome né email, legate ai soli codici: l'approvazione delle clausole, i recessi, i pagamenti e il codice della licenza. Per 10 anni, come spiega l'<a href="/privacy">informativa</a>.</p>
+        </div>
+        <div class="card">
+          <h3>La prova gratuita</h3>
+          <p>L'identificativo dell'apparecchio e la data della prima prova, per 24 mesi, per non dare una seconda prova gratuita.</p>
         </div>
         <div class="card">
           <h3>Le copie automatiche del cloud</h3>
@@ -177,12 +206,15 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
   .ea-hero h1 { font-size: clamp(1.9rem, 5vw, 3rem); }
 
   .ea-ways { margin-top: 28px; }
+  /* In em: coi caratteri ingranditi una scheda sotto l'altra, e l'indirizzo resta dentro */
+  .ea-ways { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15em), 1fr)); }
   .ea-way {
-    display: grid; gap: 4px; text-decoration: none; color: var(--ink);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; text-decoration: none; color: var(--ink);
     transition: transform 0.15s ease, border-color 0.15s ease;
   }
   .ea-way .icon-dot { margin-bottom: 10px; }
-  .ea-way strong { font-size: 1.25rem; font-family: var(--font-title); letter-spacing: -0.01em; }
+  .ea-way strong { display: flex; align-items: center; gap: 8px; font-size: 1.25rem; font-family: var(--font-title); letter-spacing: -0.01em; }
+  .ea-way strong :global(svg) { color: var(--brand-strong); flex: none; }
   .ea-way:hover { transform: translateY(-2px); border-color: var(--brand-strong); color: var(--ink); }
 
   .ea-body { padding-block: clamp(40px, 6vw, 72px); }
@@ -196,9 +228,9 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
   .ea-h-card { font-size: clamp(1.3rem, 2.6vw, 1.6rem) !important; }
 
   .ea-steps { padding: 0; list-style: none; counter-reset: passo; margin-bottom: 24px; }
-  .ea-steps li { counter-increment: passo; position: relative; padding-left: 52px; margin-bottom: 16px; min-height: 36px; }
+  .ea-steps li { counter-increment: passo; position: relative; padding-left: calc(max(36px, 2em) + 16px); margin-bottom: 16px; min-height: max(36px, 2em); }
   .ea-steps li::before {
-    content: counter(passo); position: absolute; left: 0; top: -2px; width: 36px; height: 36px; border-radius: 50%;
+    content: counter(passo); position: absolute; left: 0; top: calc(0.8em - max(18px, 1em)); width: max(36px, 2em); height: max(36px, 2em); border-radius: 50%;
     display: grid; place-items: center; background: var(--brand-strong); color: var(--on-brand); font-weight: var(--w-strong);
   }
 
@@ -213,8 +245,10 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
 
   .ea-list li { margin-bottom: 0.5em; }
 
-  .ea-rest { grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  /* Righe a tutta larghezza, titolo a sinistra: in tre colonne le schede erano di 218 px, coi titoli su tre righe */
+  .ea-rest { gap: 16px; }
   .ea-rest h3 { font-size: 1.15rem; }
+  @media (min-width: 44em) { .ea-rest .card { display: grid; grid-template-columns: 13em 1fr; gap: 24px; align-items: baseline; } .ea-rest h3 { margin: 0; } }
 
   .ea-device .split { align-items: start; }
 </style>

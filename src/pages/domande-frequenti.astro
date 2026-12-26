@@ -41,7 +41,7 @@ const schermate: Record<string, { src: string; alt: string; cornice?: boolean }>
   },
   '25': {
     src: '/img/schermate/f12-destinatari.webp', cornice: false,
-    alt: "Il primo passo dell'invio di email: i quattro modi di scegliere i clienti a cui scrivere",
+    alt: "Il primo passo dell'invio di email: tre modi di scegliere i destinatari e la voce per mandarla a te stesso come prova",
   },
   '27': {
     src: '/img/schermate/p4-preventivo-numerato.webp',
@@ -187,20 +187,21 @@ const jsonLd = JSON.stringify({
   .faq-group__head .icon-dot :global(svg) { width: 24px; height: 24px; }
   .faq-group__head h2 { margin: 0; font-size: clamp(1.4rem, 3vw, 1.8rem); }
   .faq-group__top { margin: 14px 0 0; text-align: right; }
+  /* Il margine negativo compensa lo spazio per il dito: la scritta finisce a filo delle schede */
   .faq-group__top a {
-    display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600;
+    margin-right: -12px; display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 999px; font-weight: 600;
   }
 
   .faq-answer :global(.faq-text p) { margin: 0 0 0.75em; }
   .faq-answer :global(.faq-text p:last-child) { margin-bottom: 0; }
-  .faq-answer--img { display: grid; gap: 20px; }
+  .faq-answer--img { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
   .faq-answer :global(.faq-shot) { width: 100%; margin: 0 auto; }
   .faq-shot--flat {
     width: 100%; max-width: 320px; margin: 0 auto; border-radius: var(--radius-sm); border: 1px solid var(--line); box-shadow: var(--shadow);
   }
   @media (min-width: 720px) {
-    .faq-answer--img { grid-template-columns: 1fr var(--telefono); align-items: start; }
+    .faq-answer--img { grid-template-columns: minmax(0, 1fr) var(--telefono); align-items: start; }
     .faq-answer--img :global(.faq-shot) { margin: 0; }
-    .faq-answer--img .faq-shot--flat { grid-column: 1 / -1; margin: 0; }
+    .faq-answer--img .faq-shot--flat { margin: 0; }
   }
 </style>
