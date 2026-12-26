@@ -399,7 +399,8 @@ tr:last-child td { border-bottom: 0; }
 /* ---------- Movimento ----------
    Pochi gesti, tutti in risposta a un tocco o a un clic; mai nell'apertura delle pagine, mai testo che compare scorrendo.
    Tutto il movimento nuovo sta dentro "no-preference": la regola "reduce" in alto non ferma ::view-transition ne'
-   ::details-content. Curve: molle calcolate (0,38 s), la seconda con un rimbalzo appena percepibile. */
+   ::details-content. Passaggio fra le pagine, altezze animate e rimpicciolimenti valgono solo col mouse: su un Android
+   vero andavano a scatti (26/12/2026). Al tocco restano solo dissolvenze corte. Curve: molle calcolate (0,38 s), la seconda con un rimbalzo appena percepibile. */
 :root { --molla: cubic-bezier(0.32, 0.72, 0, 1); --molla-viva: cubic-bezier(0.32, 0.72, 0, 1); }
 @supports (animation-timing-function: linear(0, 1)) {
   :root {
@@ -414,16 +415,22 @@ tr:last-child td { border-bottom: 0; }
 .tessera { transition: scale 0.35s var(--molla-viva), transform 0.15s ease, border-color 0.15s ease; }
 .faq summary:active { background-color: var(--brand-soft); }
 .more summary:active { color: var(--brand-ink); }
-@media (prefers-reduced-motion: no-preference) {
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .btn:active, .tessera:active { scale: 0.97; transition-duration: 0.06s; }
 }
-@media (hover: none) { .btn:hover, .tessera:hover { transform: none; } }
+@media (hover: none), (pointer: coarse) {
+  .btn, .tessera, .tile { transition: none; }
+  .btn:hover, .tessera:hover { transform: none; }
+  .btn:active, .tessera:active, .tile:active { opacity: 0.8; }
+}
 
 /* "Leggi di piu'" e domande si aprono morbide. L'altezza si anima dove il browser sa farlo (interpolate-size),
    altrove il testo compare sfumando. .mosso arriva a pagina caricata (Base.astro). */
 @media (prefers-reduced-motion: no-preference) {
   .mosso .faq details::details-content, .mosso .more::details-content { opacity: 0; transition: opacity 0.15s ease; }
   .mosso .faq details[open]::details-content, .mosso .more[open]::details-content { opacity: 1; transition-duration: 0.28s; }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   @supports (interpolate-size: allow-keywords) {
     .mosso .faq details, .mosso .more { interpolate-size: allow-keywords; }
     .mosso .faq details::details-content, .mosso .more::details-content {

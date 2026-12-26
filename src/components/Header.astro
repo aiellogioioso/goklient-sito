@@ -134,6 +134,13 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
       opacity: 1; transform: none; pointer-events: auto; transition: none; animation: foglio 0.38s var(--molla) backwards;
     }
   }
+  /* Al tocco solo una dissolvenza corta: su un Android vero il movimento andava a scatti */
+  @media (prefers-reduced-motion: no-preference) and (pointer: coarse) {
+    .nav-mobile nav { transform: none; transition: opacity 0.12s linear; }
+    .nav-mobile[open] nav { animation: sfuma 0.15s linear backwards; }
+    .nav-mobile__bars::before, .nav-mobile__bars::after { transition: none; }
+  }
+  @keyframes sfuma { from { opacity: 0; } }
   @keyframes foglio { from { opacity: 0; transform: translateY(-8px) scale(0.96); } }
 
   /* Telefono in orizzontale: le voci su due colonne, cosi' si vedono tutte */

@@ -108,6 +108,8 @@ Classi CSS comuni (in `global.css`): `container`, `container--narrow`, `section`
 - Solo in risposta a un gesto, sotto i 0,45 secondi. Niente apertura animata, testi che compaiono scorrendo, parallasse o librerie.
 - Ogni movimento nuovo sta dentro `@media (prefers-reduced-motion: no-preference)`: la regola `reduce` di `global.css` non
   ferma `::view-transition` né `::details-content`.
+- Passaggio fra le pagine, altezze animate e rimpicciolimenti solo con `(hover: hover) and (pointer: fine)`: su un Android vero
+  (Honor di Eugenio) andavano a scatti. Al tocco restano solo dissolvenze corte.
 - Il passaggio fra le pagine si accende in linea in `Base.astro`: solo nel CSS esterno a volte il browser lo salta.
   `view-transition-name` va su `.site-header__bar`, mai su `.site-header`, che perderebbe la sfocatura.
 - Lo stemma vola da `.tile` e `.tessera` all'immagine `#stemma` della pagina del mestiere.
