@@ -127,7 +127,7 @@ const cinque = [
     breve:
       "Dalla proposta d'ordine del cliente nasce il preventivo: lo correggi, diventa un PDF numerato e lo mandi per email.",
     completo:
-      "Inserisci una volta i dati della tua azienda. Poi, dalla scheda di un evento con una proposta d'ordine, tocchi Preventivo: il foglio è già composto, con la tua intestazione, il cliente, i prodotti, l'imponibile, l'IVA e il totale. Lo correggi come vuoi, poi lo trasformi in un PDF con il suo numero, per esempio 2026/011, e lo mandi per email. Se il cliente chiede una modifica, fai una nuova revisione: tiene lo stesso numero con una lettera, per esempio 2026/011 a, e lo storico resta nella scheda dell'evento.",
+      "Inserisci una volta i dati della tua azienda. Poi, dalla scheda di un evento con una proposta d'ordine, tocchi Preventivo: il foglio è già composto, con la tua intestazione, il cliente, i prodotti, l'imponibile, l'IVA e il totale. Lo correggi come vuoi, poi lo trasformi in un PDF con il suo numero, per esempio 2026/011, e lo mandi per email. Se il cliente chiede una modifica, fai una nuova revisione: tiene lo stesso numero con una lettera, per esempio 2026/011a, e lo storico resta nella scheda dell'evento.",
     img: {
       src: '/img/schermate/p4-preventivo-numerato.webp',
       alt: "Un preventivo sul telefono con l'intestazione di un'acetaia inventata, il cliente Ristorante La Quercia e il titolo Preventivo n. 2026/021 del 02/11/2026; in basso i pulsanti Revisione e Invia.",
@@ -138,10 +138,10 @@ const cinque = [
 // 1.6 I dati dei tuoi clienti restano tuoi: punti del Completo, parola per parola.
 // ATTENZIONE (brief, riga 456): sul cloud si dice solo cio' che sta nell'ultimo punto, niente "cifrati con la tua chiave".
 const puntiDati = [
-  'Il tuo archivio vive sul tuo apparecchio. Se attivi il cloud, è separato da quello di ogni altro utente: gli altri utenti non vedono i tuoi clienti.',
+  `Il tuo archivio vive sui tuoi apparecchi (telefono e tablet Android${config.windowsDisponibile ? ' e computer Windows' : ''}). Se attivi il cloud, è separato da quello di ogni altro account goKlient: chi ha un altro account non vede i tuoi clienti. Chi usa goKlient con il tuo account, per esempio un collaboratore sul suo apparecchio, li vede tutti.`,
   'La copia di sicurezza su file è cifrata: non si legge aprendola con un altro programma, ma va custodita come un documento con i dati dei tuoi clienti.',
   'La password della tua casella di posta non viaggia mai nel cloud.',
-  'Chi non vuole più ricevere email viene escluso da solo dagli invii di gruppo.',
+  'Chi ti chiede per email di essere cancellato lo registri con "Elabora email ricevute": da quel momento gli invii di gruppo non lo raggiungono più.',
   'Prima di cancellare un archivio, goKlient fa da sola una copia di sicurezza.',
   'Le copie finiscono nella cartella Download/goKlient e goKlient ti ricorda di portarle anche fuori dal telefono: su una chiavetta, sul computer, in una email a te stesso.',
   'Nel cloud il tuo archivio sta su server Microsoft Azure in Italia, con il disco cifrato, e viaggia su una connessione protetta. Lo apriamo solo per la manutenzione del servizio: non consultiamo i tuoi dati e non li trasmettiamo a nessuno.',
@@ -410,10 +410,10 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <div class="dati__intro">
           <span class="icon-dot dati__icon"><Icon name="lucchetto" /></span>
           <h2 id="dati-title">I dati dei tuoi clienti restano tuoi</h2>
-          <p class="lead">Sul tuo apparecchio, nel tuo archivio, con le copie di sicurezza.</p>
+          <p class="lead">Sui tuoi apparecchi, nel tuo archivio, con le copie di sicurezza.</p>
           <p>
-            L'archivio sta sul tuo apparecchio. Il cloud è una scelta e il tuo archivio è separato da quello di chiunque
-            altro. La copia di sicurezza su file è cifrata: custodiscila come un documento con i dati dei tuoi clienti.
+            L'archivio sta sui tuoi apparecchi. Il cloud è una scelta e il tuo archivio è separato da quello di ogni
+            altro account. La copia di sicurezza su file è cifrata: custodiscila come un documento con i dati dei tuoi clienti.
           </p>
           <p class="dati__link">
             <a href="/privacy">Leggi come trattiamo i dati <Icon name="freccia" size={20} /></a>

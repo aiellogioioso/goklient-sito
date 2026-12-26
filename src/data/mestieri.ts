@@ -15,6 +15,8 @@ export interface Mestiere {
   slug: string;
   tessera: string;
   nome: string;
+  /** Nome del mestiere nella demo dell'app, se è diverso dalla tessera del sito. */
+  nomeApp?: string;
   famiglia: Famiglia;
   codice: string;
   titolo: string;
@@ -552,8 +554,9 @@ export const mestieri: Mestiere[] = [
   {
     key: "fiori",
     slug: "floricoltori",
-    tessera: "Floricoltori",
-    nome: "Floricoltori",
+    tessera: "Fioristi",
+    nome: "Fioristi",
+    nomeApp: "Floricoltori",
     famiglia: "terra",
     codice: "C21",
     titolo: "goKlient per fioristi",
@@ -630,11 +633,11 @@ export const mestieri: Mestiere[] = [
     codice: "C1",
     titolo: "goKlient per idraulici e termoidraulici",
     sottotitolo: "Sopralluoghi, preventivi e manutenzioni delle caldaie, senza dimenticarne una.",
-    breve: "Ogni caldaia ha la sua scadenza: la segni con la sua data e la ritrovi prima, con il nome del cliente e il telefono a portata di mano.",
+    breve: "Ogni caldaia ha la sua scadenza: la segni con la sua data e la ritrovi prima. La tocchi e hai il telefono del cliente.",
     completo: "Tra un intervento e l'altro, le manutenzioni annuali e i controlli dei fumi rischiano di sfuggire. Con goKlient ogni cliente ha la sua scheda: sopralluogo, preventivo, intervento e la prossima manutenzione con la sua data. In Home la ritrovi quando si avvicina. Per proporre un contratto di manutenzione a condomini e aziende c'è una lettera pronta da mandare.",
     giornata: "La mattina apri goKlient e in Home vedi le manutenzioni delle caldaie che si avvicinano. Dal sopralluogo esci con il preventivo già fatto: lo componi dal tuo listino, goKlient calcola i totali e ne fa un PDF da mandare al cliente per email. Il condominio che ti chiama per un guasto lo trovi in un attimo, con le note degli interventi passati. Se non c'è campo nel locale caldaia, l'app funziona lo stesso: prepari la bozza del preventivo, e il PDF lo fai quando torna il collegamento.",
     domande: [
-      { domanda: "Posso segnare la manutenzione della caldaia di ogni cliente?", risposta: "Sì. Sulla scheda del cliente segni l'evento \"Manutenzione caldaia\" o \"Controllo dei fumi\" con la sua data. Con quanti giorni di anticipo vederlo lo scegli una volta per tutte le scadenze, da 1 a 30. Quando si avvicina lo ritrovi in Home e nello Scadenziario, con il nome del cliente e il suo telefono. Per la manutenzione che torna ogni anno, con un tocco la copi nel calendario del telefono e lì scegli la ripetizione; se poi cambi la data in goKlient, nel calendario la correggi a mano." },
+      { domanda: "Posso segnare la manutenzione della caldaia di ogni cliente?", risposta: "Sì. Sulla scheda del cliente segni l'evento \"Manutenzione caldaia\" o \"Controllo dei fumi\" con la sua data. Con quanti giorni di anticipo vederlo lo scegli una volta per tutte le scadenze, da 1 a 30. Quando si avvicina lo ritrovi in Home e nello Scadenziario: tocchi la scadenza e hai il telefono del cliente, per chiamarlo subito. Per la manutenzione che torna ogni anno, con un tocco la copi nel calendario del telefono e lì scegli la ripetizione; se poi cambi la data in goKlient, nel calendario la correggi a mano." },
       { domanda: "Posso fare il preventivo direttamente sul posto?", risposta: "Sì. Scegli le voci dal tuo listino (caldaie, climatizzatori, ore di lavoro), goKlient calcola i totali e prepara il preventivo in PDF, che resta salvato sul telefono. Il numero del preventivo lo dà il cloud: se non c'è campo, lasci la bozza e fai il PDF quando torna il collegamento." },
       { domanda: "goKlient fa anche le fatture?", risposta: "No. goKlient tiene i clienti, le scadenze, il listino e i preventivi. Per le fatture continui a usare il programma che usi oggi." },
     ],
@@ -670,7 +673,7 @@ export const mestieri: Mestiere[] = [
     completo: "Condomini, negozi, aziende, studi tecnici: ogni cliente ha impianti diversi e scadenze diverse. goKlient tiene sulla scheda del cliente i sopralluoghi, i preventivi e le verifiche periodiche, e te le mostra in Home quando si avvicinano. Il listino separa il materiale, il fotovoltaico con la ricarica auto e gli interventi.",
     giornata: "Hai clienti con impianti diversi: il condominio con la verifica della messa a terra, il negozio con il fotovoltaico, lo studio tecnico che ti manda i lavori. In goKlient ognuno ha la sua scheda, con le note e le date. In Home vedi quali verifiche si avvicinano; dal sopralluogo prepari il preventivo in PDF scegliendo le voci dal listino, dal quadro elettrico alla wallbox. Quando arriva un cliente nuovo, fotografi il suo biglietto da visita e goKlient compila automaticamente la scheda con nome, azienda, telefono ed email.",
     domande: [
-      { domanda: "Posso ricordarmi le verifiche periodiche della messa a terra?", risposta: "Sì. Le segni sulla scheda del cliente con la loro data. Con quanti giorni di anticipo vederle lo scegli una volta per tutte le scadenze, da 1 a 30. Le ritrovi in Home e nello Scadenziario, in ordine di data, con il nome del cliente e il suo telefono. Per quelle che si ripetono, con un tocco le copi nel calendario del telefono e lì scegli la ripetizione; se poi cambi la data in goKlient, nel calendario la correggi a mano." },
+      { domanda: "Posso ricordarmi le verifiche periodiche della messa a terra?", risposta: "Sì. Le segni sulla scheda del cliente con la loro data. Con quanti giorni di anticipo vederle lo scegli una volta per tutte le scadenze, da 1 a 30. Le ritrovi in Home e nello Scadenziario, in ordine di data: tocchi la scadenza e hai il telefono del cliente, per chiamarlo subito. Per quelle che si ripetono, con un tocco le copi nel calendario del telefono e lì scegli la ripetizione; se poi cambi la data in goKlient, nel calendario la correggi a mano." },
       { domanda: "Posso mandare il preventivo per l'adeguamento dell'impianto?", risposta: "Sì. Lo componi dal listino, goKlient fa i conti e prepara il PDF. Lo mandi per email dalla tua casella. C'è anche una lettera già pronta per il preventivo di adeguamento: la cambi come vuoi." },
       { domanda: "Posso scrivere a tutti i miei condomini insieme?", risposta: "Sì. Scegli i clienti e mandi la stessa lettera a tutti: ognuno la riceve con il suo nome. Per esempio la lettera già pronta \"Assistenza elettrica per condomini e aziende\"." },
     ],
@@ -743,7 +746,7 @@ export const mestieri: Mestiere[] = [
     completo: "La revisione che scade, il tagliando, il cambio gomme di stagione: sono lavoro sicuro, se ti ricordi di chiamare. goKlient tiene le scadenze sulla scheda di ogni cliente e te le mostra in ordine di data. Privati, aziende con parco auto, flotte a noleggio: ognuno con la sua scheda, e tre lettere già pronte.",
     giornata: "Revisioni, tagliandi e cambi gomme sono lavoro sicuro, se chiami il cliente prima che se ne dimentichi. In goKlient ogni cliente ha le scadenze delle sue auto e, nelle note della scheda, tutti i dati dei suoi pneumatici. La mattina vedi in Home chi chiamare. Il preventivo per una riparazione lo prepari dal listino, con le voci di ricambi e manodopera, e lo mandi in PDF. Per le aziende con un parco auto c'è una lettera già pronta.",
     domande: [
-      { domanda: "Posso ricordarmi le revisioni e i tagliandi di ogni cliente?", risposta: "Sì. Sulla scheda del cliente segni \"Revisione\", \"Tagliando\" o \"Cambio gomme\" con la loro data. Con quanti giorni di anticipo vederli lo scegli una volta per tutte le scadenze, da 1 a 30. Li ritrovi in Home e nello Scadenziario, con il nome e il telefono del cliente: goKlient te li mostra da sola quando si avvicinano, senza che tu debba cercarli." },
+      { domanda: "Posso ricordarmi le revisioni e i tagliandi di ogni cliente?", risposta: "Sì. Sulla scheda del cliente segni \"Revisione\", \"Tagliando\" o \"Cambio gomme\" con la loro data. Con quanti giorni di anticipo vederli lo scegli una volta per tutte le scadenze, da 1 a 30. Quando si avvicinano li ritrovi in Home e nello Scadenziario, senza doverli cercare: tocchi la scadenza e hai il telefono del cliente, per chiamarlo subito." },
       { domanda: "goKlient manda gli SMS o i messaggi WhatsApp ai clienti?", risposta: "No. goKlient ti mostra chi è ora di sentire, e manda le email dalla tua casella con le lettere pronte. Le telefonate e i messaggi li fai tu. Gli invii di SMS e WhatsApp a tanti clienti insieme passano da servizi a pagamento, e costano a ogni messaggio." },
       { domanda: "Posso mandare il promemoria della revisione a tanti clienti insieme?", risposta: "Sì. Con la lettera già pronta \"Promemoria revisione e tagliando\" scegli i clienti e la mandi a tutti: ognuno la riceve con il suo nome. Se i clienti sono raggruppati per tipo, per esempio le aziende con un parco auto, li scegli tutti con pochi tocchi. Se metti la revisione nel calendario del telefono e la fai ripetere, il telefono te la ricorda: apri goKlient e mandi la lettera pronta. Se poi cambi la data in goKlient, nel calendario la correggi a mano." },
     ],
