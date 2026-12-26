@@ -95,8 +95,12 @@ const jsonLd = JSON.stringify({
       <span class="eyebrow">Domande frequenti</span>
       <h1 id="faq-title">Le risposte alle domande più comuni</h1>
       <p class="lead">Apri una domanda per leggere la risposta.</p>
+    </div>
+  </section>
 
-      <nav class="faq-index" id="indice" aria-label="Argomenti delle domande">
+  <section class="section section--tight">
+    <div class="container container--narrow faq-body" id="indice">
+      <nav class="faq-index" aria-label="Argomenti delle domande">
         <ul>
           {sezioniFaq.map((s) => (
             <li>
@@ -108,11 +112,6 @@ const jsonLd = JSON.stringify({
           ))}
         </ul>
       </nav>
-    </div>
-  </section>
-
-  <section class="section section--tight">
-    <div class="container container--narrow">
       {sezioniFaq.map((s) => (
         <section class="faq-group" id={s.id} aria-labelledby={`${s.id}-titolo`}>
           <div class="faq-group__head">
@@ -138,7 +137,6 @@ const jsonLd = JSON.stringify({
           <p class="faq-group__top small"><a href="#indice">Torna all'inizio</a></p>
         </section>
       ))}
-
     </div>
   </section>
   <SceltaMestiere />
@@ -162,6 +160,28 @@ const jsonLd = JSON.stringify({
     const a = (e.target as Element).closest?.('a[href*="#domanda-"]') as HTMLAnchorElement | null;
     if (a && a.hash === location.hash && a.pathname === location.pathname) apriDaIndirizzo();
   });
+</script>
+
+<script>
+  // Indice: si colora l'argomento che si sta leggendo, cioe' l'ultimo passato sotto la barra; in cima nessuno.
+  // Chi tocca una voce vede accesa quella, anche se la pagina finisce prima di portarla in alto.
+  const voci = [...document.querySelectorAll('.faq-index a')];
+  const gruppi = [...document.querySelectorAll('.faq-group')];
+  let scelta = '';
+  let inCorso = false;
+  function aggiorna() {
+    inCorso = false;
+    const letti = gruppi.filter((g) => g.getBoundingClientRect().top < 140);
+    const id = scelta || letti.at(-1)?.id;
+    voci.forEach((a) => {
+      if (id && a.getAttribute('href') === `#${id}`) a.setAttribute('aria-current', 'true');
+      else a.removeAttribute('aria-current');
+    });
+  }
+  voci.forEach((a) => a.addEventListener('click', () => { scelta = a.getAttribute('href')!.slice(1); aggiorna(); }));
+  ['wheel', 'touchmove', 'keydown', 'pointerdown'].forEach((t) => addEventListener(t, () => { scelta = ''; }, { passive: true }));
+  addEventListener('scroll', () => { if (!inCorso) { inCorso = true; requestAnimationFrame(aggiorna); } }, { passive: true });
+  aggiorna();
 </script>
 
 <style>
@@ -204,4 +224,18 @@ const jsonLd = JSON.stringify({
     .faq-answer--img :global(.faq-shot) { margin: 0; }
     .faq-answer--img .faq-shot--flat { margin: 0; }
   }
+  /* 68em: sotto, le risposte con schermata restavano con 270 px di testo */
+  @media (min-width: 68em) {
+    .faq-hero .container, .faq-body { max-width: var(--maxw); }
+    .faq-body { display: grid; grid-template-columns: 15em minmax(0, 780px); column-gap: 40px; align-items: start; }
+    .faq-body > .faq-group { grid-column: 2; }
+    .faq-index { grid-column: 1; grid-row: 1 / span 20; position: sticky; top: 88px; max-height: calc(100vh - 104px); overflow-y: auto; }
+    .faq-index ul { flex-direction: column; flex-wrap: nowrap; gap: 4px; }
+    .faq-index a { display: flex; background: none; border-color: transparent; box-shadow: none; }
+  }
+  @media (max-width: 67.95em) { .faq-index { margin-bottom: clamp(48px, 6vw, 72px); } }
+  .faq-index a[aria-current] { background: var(--brand-soft); color: var(--brand-ink); }
+  /* L'indice sta nella seconda sezione: senza questo fra il testo e le pillole resterebbero due margini */
+  .faq-hero { padding-bottom: 0; }
+  .faq-hero + .section { padding-top: 0; }
 </style>

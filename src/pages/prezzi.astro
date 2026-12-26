@@ -163,10 +163,20 @@ const fraseWindows = config.windowsDisponibile
   .plan__h { font-size: clamp(1.4rem, 2.6vw, 1.8rem); }
   .plan__list { margin: 0; }
   @media (min-width: 900px) { .plan__list { columns: 2; column-gap: 40px; } .plan__list li { break-inside: avoid; } }
+  /* In colonna sette voci lunghe facevano un muro di testo: un filo le separa */
+  @media (max-width: 899px) {
+    .plan__list li { border-top: 1px solid var(--line); padding-block: 14px; margin: 0; }
+    .plan__list li:last-child { padding-bottom: 0; }
+    .plan__list li::before { top: calc(14px + 0.8em - 11px); }
+  }
 
   .nonfa .crosses { margin: 0; }
   .nonfa .crosses li { font-size: 1.1rem; }
 
   .costi { display: grid; gap: 4px 20px; align-items: start; }
   @media (min-width: 640px) { .costi { grid-template-columns: auto 1fr; } }
+
+  /* Sotto il piano una colonna sola, larga come la scheda, e meno vuoto */
+  .price-hero { padding-bottom: clamp(24px, 4vw, 48px); }
+  .price-hero ~ :global(section .container--narrow) { max-width: calc(920px + 2 * var(--gutter)); }
 </style>

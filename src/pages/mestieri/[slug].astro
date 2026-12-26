@@ -181,7 +181,7 @@ const testimonianze = config.testimonianze.filter((t) =>
       <ul class="fogli">
         {m.lettere.map((l) => (
           <li class="foglio">
-            <span class="foglio__testata"><Icon name="email" size={18} /> Lettera pronta&nbsp;· {m.tessera}</span>
+            <span class="foglio__testata"><img src={`/img/mestieri/${m.key}.svg`} alt="" width="44" height="44" loading="lazy" decoding="async" /> Lettera pronta&nbsp;· {m.tessera}</span>
             <h3>{l}</h3>
             <span class="foglio__righe" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></span>
           </li>
@@ -342,12 +342,12 @@ const testimonianze = config.testimonianze.filter((t) =>
     .foglio:nth-child(3) { transform: rotate(1deg); }
   }
   .foglio__testata {
-    display: flex; align-items: center; gap: 8px; font-size: 0.85rem; font-weight: var(--w-strong); letter-spacing: 0.03em;
+    display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; font-size: 0.85rem; font-weight: var(--w-strong); letter-spacing: 0.03em;
     text-transform: uppercase; color: var(--brand-strong); padding-bottom: 14px; margin-bottom: 18px;
     border-bottom: 2px solid var(--brand-soft);
   }
-  .foglio__testata :global(svg) { flex: none; }
-  .foglio h3 { font-size: 1.25rem; margin-bottom: 18px; }
+  .foglio__testata img { width: 44px; height: 44px; flex: none; }
+  .foglio h3 { font-size: 1.25rem; margin-bottom: 18px; text-align: center; }
   .foglio__righe { display: grid; gap: 10px; }
   .foglio__righe span { display: block; height: 8px; border-radius: 4px; background: var(--line); }
   .foglio__righe span:nth-child(2) { width: 92%; }

@@ -253,14 +253,20 @@ const confronto = [
         ))}
       </ol>
 
-      <div class="grid grid-3 cf-quote__cards">
-        {passiPreventivo.map((p) => (
-          <div class="card cf-quote__card">
-            <h3>{p.t}</h3>
-            <p class="muted">{p.d}</p>
+      {/* Sul telefono sei riquadri di testo prima del passo 4 erano un muro: chiusi. Dal computer si aprono da soli */}
+      <details class="more cf-quote__more" data-apri-computer>
+        <summary>Leggi di più<span class="visually-hidden">: dalla proposta d'ordine al preventivo</span></summary>
+        <div>
+          <div class="grid grid-3 cf-quote__cards">
+            {passiPreventivo.map((p) => (
+              <div class="card cf-quote__card">
+                <h3>{p.t}</h3>
+                <p class="muted">{p.d}</p>
+              </div>
+            ))}
           </div>
-        ))}
-      </div>
+        </div>
+      </details>
 
       <div class="cf-quote__notes">
         <p class="note"><Icon name="sync" size={20} /> Il numero del preventivo lo assegna il cloud: per numerarlo servono la rete e la sincronizzazione cloud attiva.</p>
@@ -549,4 +555,6 @@ const confronto = [
   .cf-close .section-head { margin-bottom: 24px; }
   .cf-close :global(.dl) { text-align: center; }
   .cf-close :global(.btn-row) { justify-content: center; }
+  .cf-quote__more > div { color: var(--ink); }
+  @media (min-width: 900px) { .cf-quote__more { border: 0; margin: 0; } .cf-quote__more[open] > summary { display: none; } .cf-quote__more > div { padding: 0; } }
 </style>

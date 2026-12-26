@@ -13,8 +13,8 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
     <nav class="nav-desktop" aria-label="Menu principale">
       <ul>
-        <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
-        {menu.map((m) => <li><a href={m.href} aria-current={isActive(m.href) ? 'page' : undefined}>{m.label}</a></li>)}
+        <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>{path === '/' && <span class="nav-pill" aria-hidden="true"></span>}Home</a></li>
+        {menu.map((m) => <li><a href={m.href} aria-current={isActive(m.href) ? 'page' : undefined}>{isActive(m.href) && <span class="nav-pill" aria-hidden="true"></span>}{m.label}</a></li>)}
       </ul>
       <a class="btn btn--primary btn--small" href="/scarica">{!inAttesa && <Icon name="scarica" size={20} />} {etichetta('Scarica')}</a>
     </nav>
@@ -87,7 +87,9 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
     font-weight: 600; font-size: 1rem;
   }
   .nav-desktop ul a:hover { background: var(--surface-2); color: var(--brand-ink); }
-  .nav-desktop ul a[aria-current='page'] { background: var(--brand-soft); }
+  /* Il fondo della voce corrente e' un elemento a parte: nel passaggio fra le pagine scivola sulla voce nuova (global.css) */
+  .nav-desktop ul a[aria-current='page'] { position: relative; isolation: isolate; }
+  .nav-pill { position: absolute; z-index: -1; inset: 0; border-radius: 999px; background: var(--brand-soft); view-transition-name: voce; }
 
   .nav-mobile summary {
     list-style: none; cursor: pointer; display: flex; align-items: center; gap: 10px;
