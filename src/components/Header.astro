@@ -3,7 +3,8 @@ import Logo from './Logo.astro';
 import Icon from './Icon.astro';
 import { menu } from '../config';
 import { inAttesa, etichetta } from '../distribuzione';
-const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+// La Home in costruzione si chiama /index.html: senza togliere "/index" la voce Home non risultava mai attiva.
+const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/index$/, '').replace(/\/$/, '') || '/';
 const isActive = (href: string) => path === href || path.startsWith(href + '/');
 ---
 <header class="site-header">
@@ -12,6 +13,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
 
     <nav class="nav-desktop" aria-label="Menu principale">
       <ul>
+        <li><a href="/" aria-current={path === '/' ? 'page' : undefined}>Home</a></li>
         {menu.map((m) => <li><a href={m.href} aria-current={isActive(m.href) ? 'page' : undefined}>{m.label}</a></li>)}
       </ul>
       <a class="btn btn--primary btn--small" href="/scarica">{!inAttesa && <Icon name="scarica" size={20} />} {etichetta('Scarica')}</a>
@@ -135,7 +137,7 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   }
 
   /* In em: con i caratteri ingranditi dal browser si passa al menu compatto invece di andare su piu' righe */
-  @media (min-width: 73.75em) {
+  @media (min-width: 78em) {
     .nav-desktop { display: flex; }
     .nav-mobile { display: none; }
   }
