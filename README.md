@@ -132,7 +132,7 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 | `f16b-avviso-copia.webp` | 1330 | Avviso "portala anche fuori" | definitiva |
 | `e1-elimina-account.webp` | 485 | Comando "Elimina account goKlient" (solo la scheda, senza cornice) | definitiva |
 | `h1-home-provvisoria.webp` | 1488 | Home chiara | PROVVISORIA (versione con R, numeri di prova) |
-| `h1-home-demo.webp` | 1330 | Home chiara dai contatori in giù, archivio della dimostrazione | definitiva (beta 4.4.31, 22/12/2026) |
+| `h1-home-demo.webp` | 1330 | Home chiara dai contatori in giù, archivio della dimostrazione | PROVVISORIA |
 | `h1-contatti-demo.webp` | 1330 | Lista contatti della dimostrazione, filtri interi | definitiva (beta 4.4.31) |
 | `h13-home-scura-provvisoria.webp` | 1488 | Home scura | PROVVISORIA |
 | `f1-scelta-tipologia.webp` | 1330 | "Scegli i tuoi tipi" | definitiva (beta 4.4.32) |
@@ -146,9 +146,12 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 | `h12-demo-due-mestieri.webp` | 1488 | Dimostrazione: due mestieri scelti | non usarla: prima fila di tessere tagliata |
 
 **Schermate composte** (22/12/2026, decisione di Giovanni): completate con parti vere di altre schermate dell'app, in attesa delle
-catture nuove a tutto schermo. Vanno sostituite appena arrivano. Il 24/12/2026 sono state sostituite con le catture della
-beta 4.4.31 e 4.4.32, tranne `p4b-revisione` (tolta la riga di testo a metà; tabella da `p2-evento-preventivo`, col totale
-della revisione): i tre preventivi arrivano con una PR a parte.
+catture nuove a tutto schermo. Vanno sostituite appena arrivano. Restano composte, in attesa di
+una PR a parte con le catture nuove:
+
+- `p6-contatti-badge`: ultime due righe, comandi e barra in basso da `h1-contatti-demo`.
+- `p4b-revisione`: tolta la riga di testo a metà; tabella da `p2-evento-preventivo`, col totale della revisione.
+- `h1-home-demo`: scheda "Le tue email" e barra in basso da `h1-home-provvisoria`.
 
 Mestieri: `mestieri/<chiave>.svg` (stemma del mestiere, 25, per le tessere) e, come immagine di apertura di ogni
 pagina di mestiere, la lettera vera della demo `lettere/<chiave>.webp` (1000×1395, 25, con la foto del mestiere
