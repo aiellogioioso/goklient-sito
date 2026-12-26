@@ -133,29 +133,25 @@ Schermate (`schermate/`, 700×1330 quelle dentro un telefono, barra di stato e p
 | `e1-elimina-account.webp` | 485 | Comando "Elimina account goKlient" (solo la scheda, senza cornice) | definitiva |
 | `h1-home-provvisoria.webp` | 1488 | Home chiara | PROVVISORIA (versione con R, numeri di prova) |
 | `h1-home-demo.webp` | 1330 | Home chiara dai contatori in giù, archivio della dimostrazione | PROVVISORIA |
-| `h1-contatti-demo.webp` | 1330 | Lista contatti della dimostrazione | PROVVISORIA (filtro a destra tagliato dall'app) |
+| `h1-contatti-demo.webp` | 1330 | Lista contatti della dimostrazione, filtri interi | definitiva (beta 4.4.31) |
 | `h13-home-scura-provvisoria.webp` | 1488 | Home scura | PROVVISORIA |
-| `f1-scelta-tipologia.webp` | 1330 | "Scegli i tuoi tipi" | provvisoria pulita |
+| `f1-scelta-tipologia.webp` | 1330 | "Scegli i tuoi tipi" | definitiva (beta 4.4.32) |
 | `f1-scelta-mestieri.webp` | 1488 | Scelta del mestiere | non usarla: elenco a metà scorrimento |
 | `f12-destinatari.webp` | 790 | Email, passo 1: i quattro modi di scegliere i destinatari | provvisoria pulita |
-| `f6-importazione.webp` | 1330 | Importazione (rubrica, Excel, biglietto) | provvisoria pulita |
-| `f20-aspetto.webp` | 1330 | Menu dell'aspetto (tre tinte) | provvisoria pulita |
-| `azzera-archivi.webp` | 1330 | Azzera archivi | provvisoria pulita |
+| `f6-importazione.webp` | 1330 | Importazione (rubrica, Excel, biglietto) | definitiva (beta 4.4.31) |
+| `f20-aspetto.webp` | 1330 | Menu dell'aspetto (tre tinte) | definitiva (beta 4.4.31) |
+| `azzera-archivi.webp` | 1330 | Azzera archivi | definitiva (beta 4.4.31) |
 | `f4-citta-estera.webp` | 1336 | Città estera compilata da sola | provvisoria pulita |
-| `h8-demo-25-mestieri.webp` | 1330 | Dimostrazione: griglia dei mestieri | provvisoria pulita |
+| `h8-demo-mestieri.webp` | 1330 | Dimostrazione: griglia dei mestieri, categoria "Negozi e laboratori" aperta | definitiva (beta 4.4.32, 28 mestieri) |
 | `h12-demo-due-mestieri.webp` | 1488 | Dimostrazione: due mestieri scelti | non usarla: prima fila di tessere tagliata |
 
 **Schermate composte** (22/12/2026, decisione di Giovanni): completate con parti vere di altre schermate dell'app, in attesa delle
-catture nuove a tutto schermo. Vanno sostituite appena arrivano.
+catture nuove a tutto schermo. Vanno sostituite appena arrivano. Restano composte, in attesa di
+una PR a parte con le catture nuove:
 
-- `h1-contatti-demo`: tolta una riga intera e quella a metà.
 - `p6-contatti-badge`: ultime due righe, comandi e barra in basso da `h1-contatti-demo`.
 - `p4b-revisione`: tolta la riga di testo a metà; tabella da `p2-evento-preventivo`, col totale della revisione.
 - `h1-home-demo`: scheda "Le tue email" e barra in basso da `h1-home-provvisoria`.
-- `f1-scelta-tipologia`: tolta la voce a metà in fondo.
-- `h8-demo-25-mestieri`: tolte le tessere a metà in fondo.
-- `f6-importazione`: tolta la voce a metà in fondo.
-- `p2-evento-preventivo`: allungato il fondo.
 
 Mestieri: `mestieri/<chiave>.svg` (stemma del mestiere, 25, per le tessere) e, come immagine di apertura di ogni
 pagina di mestiere, la lettera vera della demo `lettere/<chiave>.webp` (1000×1395, 25, con la foto del mestiere
