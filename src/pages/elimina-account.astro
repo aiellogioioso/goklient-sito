@@ -87,8 +87,20 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
       <div>
         <h2 id="prima-title" class="ea-h-card">Prima di eliminare</h2>
         <p>
-          Fai una copia di sicurezza da Altro, Gestione archivi, Esportazione, <strong>"Data Base + foto + firme"</strong>:
-          dopo l'eliminazione, il cloud non potrà restituirti niente.
+          Salva in Excel quello che vuoi tenere: dopo l'eliminazione, il cloud non potrà restituirti niente.
+        </p>
+        <ol class="ea-before-steps">
+          <li><strong>I clienti:</strong> in Contatti apri "Altre funzioni", scegli "Selezione diretta dei Contatti", poi "Seleziona tutti" ed "Esporta in excel".</li>
+          <li><strong>Le scadenze:</strong> nello Scadenziario tocca il pulsante per esportare, scegli le date e il formato Excel.</li>
+          <li><strong>Porta i file fuori da goKlient:</strong> da Altro, Gestione archivi, Esportazione, "File generico dalla Documenti". Se disinstalli l'app prima di farlo, li perdi.</li>
+        </ol>
+        <p>
+          I file Excel si aprono senza goKlient e chiunque li abbia può leggerli: sono dati tuoi e dei tuoi clienti, custodirli
+          tocca a te. Le note scritte nella scheda del cliente, le proposte d'ordine, i preventivi, le foto e le firme non ci sono.
+        </p>
+        <p>
+          <strong>Non contare sulle copie di sicurezza fatte con questo account:</strong> dopo l'eliminazione non si aprono su un
+          altro telefono, e nemmeno sul tuo se reinstalli goKlient.
         </p>
       </div>
     </section>
@@ -224,6 +236,9 @@ const scheda = await schermata('/img/schermate/e1-elimina-account.webp');
   .ea-before { display: grid; gap: 4px 20px; background: var(--brand-soft); border-color: transparent; box-shadow: none; }
   .ea-before .icon-dot { background: var(--surface); margin-bottom: 8px; }
   .ea-before p { margin: 0; }
+  .ea-before p + p, .ea-before ol + p { margin-top: 12px; }
+  .ea-before-steps { margin: 10px 0 0; padding-left: 1.3em; }
+  .ea-before-steps li + li { margin-top: 8px; }
   @media (min-width: 640px) { .ea-before { grid-template-columns: auto 1fr; } }
   .ea-h-card { font-size: clamp(1.3rem, 2.6vw, 1.6rem) !important; }
 
