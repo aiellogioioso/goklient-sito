@@ -1,4 +1,4 @@
-// Mappa del sito per Google: le pagine fisse e le 25 pagine dei mestieri, senza la 404.
+// Mappa del sito per Google: le pagine fisse e le 28 pagine dei mestieri, senza la 404.
 // robots.txt la indica solo quando config.anteprima e' false (al lancio su goklient.app).
 import type { APIRoute } from 'astro';
 import { mestieri } from '../data/mestieri';
