@@ -76,6 +76,9 @@ const isActive = (href: string) => path === href || path.startsWith(href + '/');
   @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .site-header__bar { background: var(--surface-solid); }
   }
+  /* Telefoni con poca memoria: la sfocatura si ricalcola a ogni fotogramma mentre si scorre, ed e' il disegno piu' pesante
+     della pagina. Piena del tutto: sotto un velo senza sfocatura si leggerebbe il testo che passa. */
+  :global(.leggero) .site-header__bar { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface-solid); }
   .site-header__logo { text-decoration: none; display: inline-flex; align-items: center; min-height: 44px; }
 
   .nav-desktop { display: none; align-items: center; gap: 20px; }
