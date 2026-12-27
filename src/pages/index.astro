@@ -754,6 +754,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   .dati__link { margin: 0; }
   .dati__link a { display: inline-flex; align-items: center; gap: 8px; font-weight: var(--w-strong); min-height: 44px; }
   .dati__more .checks { margin: 8px 0 0; }
+  /* Computer: il titolo resta accanto mentre si leggono i punti. In em: coi caratteri grandi o finestre basse no */
+  @media (min-width: 56.25em) and (min-height: 43.75em) and (hover: hover) and (pointer: fine) { .dati__intro { position: sticky; top: 104px; } }
   .dati__more .checks li { color: var(--ink); }
   @media (min-width: 900px) {
     .dati { grid-template-columns: 0.85fr 1.15fr; gap: clamp(40px, 6vw, 80px); align-items: start; }
@@ -778,10 +780,20 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   /* ---------- 1.9 Chiusura ---------- */
   .close {
     text-align: center; padding: clamp(36px, 6vw, 64px) clamp(20px, 5vw, 56px); border-radius: calc(var(--radius) + 8px);
-    background: var(--surface); border: 1px solid var(--line); box-shadow: var(--shadow);
+    background: var(--glow), var(--surface); background-origin: border-box; border: 1px solid var(--line); box-shadow: var(--shadow);
   }
   .close h2 { color: var(--brand-ink); }
-  .close__sub { margin-inline: auto; max-width: 32em; }
+  .close__sub { margin-inline: auto; max-width: 32em; text-wrap: balance; }
   .close__row { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px 24px; margin-top: 8px; }
   .close__row :global(.btn-row) { justify-content: center; }
+
+  /* Titolo in due righe di senso dove la colonna basta; in em: coi caratteri ingranditi non si applica */
+  @media (min-width: 75em) { .hero h1 { font-size: 3.35rem; max-width: none; } .hero__sub { text-wrap: balance; } }
+  /* Tablet in verticale, tre telefoni in fila al centro: anche il testo sta sullo stesso asse. Le tre frasi restano in colonna */
+  @media (min-width: 740px) and (max-width: 899px) {
+    .hero__text, .hero__req { text-align: center; }
+    .hero__sub { margin-inline: auto; }
+    .hero__cta { align-items: center; }
+    .hero__trust { width: max-content; max-width: 100%; margin-inline: auto; }
+  }
 </style>
