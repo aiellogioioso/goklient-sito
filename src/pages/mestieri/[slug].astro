@@ -47,6 +47,10 @@ const imgW = 1000;
 const imgH = 1395;
 const alt = `Una delle tre lettere che la demo prepara per ${m.nome}: intestazione con lo stemma del mestiere, testo con titoli e colori e una fotografia. Azienda e recapiti sono di fantasia.`;
 
+// Riquadro "In breve" (Rosso, 26/12/2026): risposte corte, comprensibili anche fuori dalla pagina, per chi scorre in
+// fretta e per i motori di ricerca. Solo la prima riga cambia da mestiere a mestiere; prezzi e requisiti da config.
+const { mensile, annuale, giorniProva } = config.prezzi;
+
 const vicini = m.vicini.map(perKey);
 // Percorso Home > Mestieri > questo mestiere, per i risultati di Google (piano SEO del 04/12/2026, nota 74 punto 7).
 const sito = Astro.site ?? new URL('https://www.goklient.app');
@@ -99,6 +103,37 @@ const testimonianze = config.testimonianze.filter((t) =>
           </a>
           <figcaption class="small">Una delle tre lettere pronte nella demo per {m.tessera}: la mandi a te stesso per email e vedi come arriva a un cliente. <a href={m.immagine}>Apri la lettera a grandezza piena</a>.</figcaption>
         </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- In breve -->
+  <section class="section section--tight" aria-labelledby="breve-titolo">
+    <div class="container">
+      <div class="card">
+        <h2 id="breve-titolo" class="h-card">{m.titolo}, in breve</h2>
+        <dl class="inbreve">
+          <div>
+            <dt>Che cosa fa</dt>
+            <dd>{m.inBreve}</dd>
+          </div>
+          <div>
+            <dt>Che cosa non fa</dt>
+            <dd>Non fa le fatture, non incassa i pagamenti, non manda SMS o WhatsApp e non è un negozio online.</dd>
+          </div>
+          <div>
+            <dt>Senza internet</dt>
+            <dd>Clienti, scadenze, listino e proposte d'ordine funzionano anche senza rete. La rete serve per mandare le email e, con il cloud attivo, per dare il numero ai preventivi. <a href="/domande-frequenti#domanda-11">Che cosa cambia senza rete</a></dd>
+          </div>
+          <div>
+            <dt>Quanto costa</dt>
+            <dd>La provi gratis per {giorniProva} giorni, senza carta. Poi {mensile.ivato} euro al mese o {annuale.ivato} euro all'anno, IVA inclusa. <a href="/prezzi">Che cosa comprende</a></dd>
+          </div>
+          <div>
+            <dt>Dove funziona</dt>
+            <dd>{rigaRequisiti} Non c'è per iPhone, iPad e Mac.</dd>
+          </div>
+        </dl>
       </div>
     </div>
   </section>
@@ -282,6 +317,14 @@ const testimonianze = config.testimonianze.filter((t) =>
   .scena__foglio img { display: block; width: 100%; height: auto; }
   .scena figcaption { margin: 16px 4px 0; text-align: center; color: var(--ink-2); }
   @media (max-width: 899px) { .scena { max-width: min(380px, 86vw); } .scena__foglio { transform: none; } }
+
+  /* In breve */
+  .inbreve { margin: 18px 0 0; }
+  .inbreve > div { display: grid; gap: 2px 28px; padding: 14px 0; border-top: 1px solid var(--line); }
+  .inbreve > div:last-child { padding-bottom: 0; }
+  .inbreve dt { font-weight: var(--w-strong); color: var(--brand-strong); }
+  .inbreve dd { margin: 0; max-width: 68ch; }
+  @media (min-width: 700px) { .inbreve > div { grid-template-columns: 11rem minmax(0, 1fr); } }
 
   /* b. Clienti */
   .s-clienti { display: grid; gap: 4px 24px; }
