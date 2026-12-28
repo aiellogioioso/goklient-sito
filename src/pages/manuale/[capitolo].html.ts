@@ -25,7 +25,9 @@ export const getStaticPaths: GetStaticPaths = () =>
 
 export const GET: APIRoute = ({ props }) => {
   const html = props.html as string;
-  const parlaDiWindows = /\b(Windows|PC)\b/.test(html.replace(/<style>.*?<\/style>/s, ''));
+  // Il capitolo 1 lo dice gia' nel testo.
+  const testo = html.replace(/<style>.*?<\/style>/s, '');
+  const parlaDiWindows = /\b(Windows|PC)\b/.test(testo) && !/arriverà presto/i.test(testo);
   const body = !config.windowsDisponibile && parlaDiWindows ? html.replace('</h1>', `</h1>\n${notaWindows}`) : html;
   return new Response(body, { headers: { 'Content-Type': 'text/html; charset=utf-8' } });
 };
