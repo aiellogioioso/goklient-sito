@@ -37,7 +37,7 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
     titolo: 'Per iniziare',
     domande: [
       faq('1', `Che cos'è goKlient?`,
-        `È un'app per chi lavora da solo, in due o in famiglia: artigiani, piccoli produttori, negozi, agenti. Tieni la scheda di ogni cliente, segni eventi e scadenze, prepari le proposte d'ordine dal tuo listino, ne fai preventivi in PDF e mandi le email ai clienti, tutto in una sola app.`),
+        `È un'app per chi segue di persona clienti e vendite, da solo, in due o in tre: artigiani, piccoli produttori, negozi, agenti. Tieni la scheda di ogni cliente, segni eventi e scadenze, prepari le proposte d'ordine dal tuo listino, ne fai preventivi in PDF e mandi le email ai clienti, tutto in una sola app.`),
       faq('2', `Su quali apparecchi funziona?`,
         `Su telefoni e tablet Android, con Android 11 o successivo. ${testoWindows} goKlient non c'è per iPhone, iPad e Mac.`),
       faq('2b', `Come installo goKlient sul telefono?`,
@@ -110,7 +110,7 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
         `Se usi il cloud, no: sul telefono nuovo installi goKlient, entri con il tuo accesso e premi "Sincronizza ora". Torna tutto ciò che era stato sincronizzato. Le foto dei contatti non passano dal cloud: per quelle serve la copia di sicurezza su file. Se non usi il cloud, ti serve una copia di sicurezza su file fatta prima.`),
       faq('18b', `Ho cambiato o ripristinato il telefono: occupo un posto in più?`,
         `Sì, il telefono nuovo, o lo stesso dopo un ripristino o una nuova installazione, conta come un apparecchio nuovo. Dall'app apri l'elenco dei tuoi apparecchi e togli quello che non usi più: il posto si libera subito. Puoi farlo in qualsiasi momento, senza scriverci.`),
-      faq('19', `Siamo in due o tre, anche in famiglia: possiamo usarla insieme?`,
+      faq('19', `Siamo in due o tre a seguire i clienti, in famiglia o fra soci: possiamo usarla insieme?`,
         `Sì. Usate lo stesso account, ognuno sul suo apparecchio, fino a ${apparecchi} in tutto, e con il cloud attivo vedete gli stessi clienti. Non ci sono utenti diversi con permessi diversi. Chi conosce email e password del tuo account vede e modifica tutto. L'abbonamento è intestato a te: puoi farlo usare ai collaboratori che autorizzi, ognuno sul suo apparecchio, che conta fra i tuoi ${apparecchi}. Di quello che fanno con il tuo account rispondi tu. Se un collaboratore smette, togli il suo apparecchio dall'elenco e cambia la password. Non modificate gli stessi clienti nello stesso momento: per la stessa scheda vale la modifica più recente.`),
       faq('20', `Che cosa succede se modifico lo stesso cliente su due apparecchi?`,
         `Vale la modifica più recente, per tutta la scheda. Se il cloud rifiuta una tua modifica perché ne ha già una più recente, l'app te lo dice e ti invita a rifarla. Consiglio: prima di modificare lo stesso cliente da un altro apparecchio, premi "Sincronizza ora".`),
