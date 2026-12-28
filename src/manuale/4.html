@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Il Listino prodotti - Manuale goKlient</title><style>:root{color-scheme:light dark;--f:#fff;--t:#1c2b2b;--a:#0b6f69;--s:#eef6f5;--b:#cfe0de}
+@media(prefers-color-scheme:dark){:root{--f:#10191a;--t:#e6eeee;--a:#5fd0c6;--s:#1a2829;--b:#314344}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--f);color:var(--t);font:18px/1.6 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:20px 18px 64px}h1{font-size:1.7rem;line-height:1.2;color:var(--a);margin:.2em 0 .6em}h2{font-size:1.35rem;line-height:1.25;color:var(--a);margin:2em 0 .5em;scroll-margin-top:12px}h3{font-size:1.1rem;margin:1.6em 0 .3em}
+.k{font-size:.9rem;margin:0;opacity:.8}img{display:block;max-width:min(100%,420px);max-height:85vh;width:auto;height:auto;margin:1.2em auto .5em;border:1px solid var(--b);border-radius:12px}img.l{max-width:100%}
+nav{background:var(--s);border-radius:12px;padding:10px 16px}nav summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}nav ul{list-style:none;padding:0;margin:0}nav a{display:block;padding:10px 0;color:var(--a)}
+.t{overflow-x:auto}table{border-collapse:collapse;font-size:.95rem}td,th{border:1px solid var(--b);padding:8px;text-align:left;vertical-align:top}li{margin:.35em 0}li p{margin:0}.n{background:var(--s);border-left:4px solid var(--a);padding:10px 14px;border-radius:8px}</style></head><body><main>
+<p class="k">Manuale goKlient, capitolo 4</p><h1>Il Listino prodotti</h1>
+<nav><details><summary>In questo capitolo</summary><ul><li><a href="#la-lista-dei-prodotti">La lista dei prodotti</a></li><li><a href="#cercare-e-filtrare-il-listino">Cercare e filtrare il listino</a></li><li><a href="#le-azioni-su-un-prodotto">Le azioni su un prodotto</a></li><li><a href="#le-proposte-d-ordine-di-un-prodotto">Le proposte d'ordine di un prodotto</a></li><li><a href="#la-barra-degli-strumenti-in-basso">La barra degli strumenti in basso</a></li><li><a href="#aggiungere-o-modificare-un-prodotto">Aggiungere o modificare un prodotto</a></li></ul></details></nav>
+<h2 id="la-lista-dei-prodotti">La lista dei prodotti</h2>
+<p><em><strong>Il tuo catalogo, pronto a entrare in ogni proposta d'ordine.</strong></em></p>
+<p>Tocca <strong>Listino</strong> nella barra in basso e trovi il tuo <strong>catalogo</strong>: una griglia con un prodotto per riga. È da qui che, quando registri una proposta d'ordine a un cliente, peschi gli articoli già pronti - codice, descrizione e prezzo corretti, senza riscrivere nulla a mano.</p>
+<p><img src="/manuale/img/m041.webp" width="720" height="1282" alt="La griglia del Listino: colonne, lente, badge delle proposte d&#39;ordine e barra strumenti" loading="lazy"></p>
+<p><em>La griglia del Listino: colonne, lente, badge delle proposte d'ordine e barra strumenti</em></p>
+<h3 id="le-colonne">Le colonne</h3>
+<p>Da sinistra a destra:</p>
+<ul>
+<li><p><strong>Codice prodotto</strong> - la sigla che identifica l'articolo, la sua chiave.</p></li>
+<li><p><strong>Descrizione prodotto</strong> - il nome esteso dell'articolo.</p></li>
+<li><p><strong>Categoria</strong> - il raggruppamento merceologico (es. Conserve, Vini...).</p></li>
+<li><p><strong>Listino</strong> - il prezzo ufficiale di riferimento.</p></li>
+<li><p><strong>Descrizione commerciale</strong> - un testo esteso, da usare per le offerte o le schede.</p></li>
+</ul>
+<p>Sul telefono le colonne non ci stanno tutte insieme: <strong>scorri in orizzontale</strong> per vedere le altre (con il dito, o - su PC - con la barra di scorrimento in basso o la rotellina del mouse): sul telefono il codice scorre insieme alle altre colonne. Su tablet e su PC, dove c'è più spazio, la colonna del codice resta invece ferma a sinistra come riferimento, mentre le altre scorrono. Su una finestra Windows abbastanza larga spesso le vedi già tutte insieme.</p>
+<h3 id="il-badge-delle-proposte-d-ordine">Il badge delle proposte d'ordine</h3>
+<p>Accanto al codice può comparire un <strong>pallino colorato con un numero</strong>: è il <strong>conteggio delle proposte d'ordine</strong> che riguardano quel prodotto. Il <strong>colore</strong> richiama lo stato delle scadenze degli eventi collegati, e vale sempre quello più urgente:</p>
+<ul>
+<li><p><strong>Rosso</strong> - c'è una proposta d'ordine con scadenza già passata.</p></li>
+<li><p><strong>Arancione</strong> - c'è una scadenza ravvicinata, cioè entro i prossimi giorni (di serie 5: li scegli tu nei Parametri dello Scadenziario, alla voce "Notifica ravvicinata (giorni)", da 1 a 30; vedi il Capitolo 6).</p></li>
+<li><p><strong>Verde</strong> - le scadenze ci sono, ma sono più in là.</p></li>
+<li><p><strong>Grigio</strong> - ci sono proposte d'ordine, ma senza scadenza impostata.</p></li>
+</ul>
+<p>Un prodotto senza proposte d'ordine non ha nessun pallino.</p>
+<p>Toccando il badge apri direttamente l'elenco di <strong>chi ha ordinato</strong> quel prodotto (lo vediamo tra poco).</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Il badge ti dice a colpo d'occhio quali articoli <strong>stanno girando</strong>: scorri il listino e i prodotti con il pallino sono quelli su cui hai proposte d'ordine aperte.</p>
+</blockquote>
+<h2 id="cercare-e-filtrare-il-listino">Cercare e filtrare il listino</h2>
+<p><em><strong>Trovi l'articolo giusto in un attimo, anche con un catalogo lungo.</strong></em></p>
+<p>Come nei Contatti, ogni colonna ha la sua <strong>lente</strong>. Toccala e cerchi <strong>dentro quella colonna</strong>: per codice, per descrizione, per categoria. Compare l'elenco dei valori presenti, da cui scegli.</p>
+<p><img src="/manuale/img/m042.webp" width="1100" height="1378" alt="La lente sul Codice: cerca tra i valori (codice, descrizione, prezzo)" loading="lazy"></p>
+<p><em>La lente sul Codice: cerca tra i valori (codice, descrizione, prezzo)</em></p>
+<h3 id="cercare-per-codice-o-descrizione">Cercare per codice o descrizione</h3>
+<p>La lente su <strong>Codice prodotto</strong> e su <strong>Descrizione</strong> apre una casella di ricerca: digita qualche lettera e l'elenco si <strong>restringe man mano</strong>. Tocca il risultato per selezionarlo nel listino.</p>
+<h3 id="filtrare-per-categoria">Filtrare per categoria</h3>
+<p>La lente sulla colonna <strong>Categoria</strong> apre l'elenco delle categorie: scegline una e la griglia mostra <strong>solo quei prodotti</strong>. È il modo rapido per ragionare per famiglie di articoli.</p>
+<h3 id="raggruppare-e-azzerare">Raggruppare e azzerare</h3>
+<p>Vuoi vedere i prodotti raccolti per categoria? <strong>Tieni premuto</strong> il titolo di una colonna e <strong>trascinalo</strong> nella fascia in alto: i prodotti si raggruppano (su PC Windows, lo stesso trascinamento col mouse - vedi Capitolo 1). Il pulsantino <strong>Gruppo</strong> in basso a destra toglie il raggruppamento, e <strong>Reset</strong> riporta la lista completa dopo una ricerca.</p>
+<h2 id="le-azioni-su-un-prodotto">Le azioni su un prodotto</h2>
+<p><em><strong>Tocca una riga: compaiono i comandi.</strong></em></p>
+<p>Tocca un prodotto e si apre una <strong>striscia di pulsanti</strong>:</p>
+<ul>
+<li><p><strong>Modifica</strong> (matita) - apre la scheda del prodotto per cambiarne i dati.</p></li>
+<li><p><strong>Elimina</strong> (cestino) - cancella il prodotto (con conferma).</p></li>
+<li><p><strong>Vedi le proposte d'ordine</strong> (carrello) - mostra le proposte d'ordine di quel prodotto. Compare solo se ce ne sono.</p></li>
+<li><p><strong>Chiudi</strong> - richiude il pannello.</p></li>
+</ul>
+<p><img src="/manuale/img/m043.webp" width="1100" height="591" alt="Toccando un prodotto: la striscia delle azioni" loading="lazy" class=l></p>
+<p><em>Toccando un prodotto: la striscia delle azioni</em></p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Un prodotto <strong>non si può eliminare finché ha proposte d'ordine collegate</strong>: l'app avvisa, titolo <strong>"Operazione non consentita"</strong>: "Attenzione: il prodotto è presente in {N} proposta d'ordine" (o "proposte d'ordine" al plurale) "...Impossibile cancellare il prodotto '{codice}'", e chiede di "Bisogna prima cancellare ogni proposta d'ordine associata". È una rete di sicurezza contro le cancellazioni accidentali.</p>
+<p class="n"><strong>Suggerimento</strong> Per le proposte d'ordine di un prodotto puoi partire in due modi: dal pulsante <strong>Vedi le proposte d'ordine</strong> della striscia, oppure toccando il <strong>badge</strong> accanto al codice. Stessa destinazione.</p>
+</blockquote>
+<h2 id="le-proposte-d-ordine-di-un-prodotto">Le proposte d'ordine di un prodotto</h2>
+<p><em><strong>Chi ha ordinato cosa, e quando - tutto agganciato all'articolo.</strong></em></p>
+<p>Mentre nei Contatti parti dal cliente, qui parti dal <strong>prodotto</strong> e scopri <strong>chi lo ha ordinato</strong>. Il popup <strong>"Proposte d'ordine del prodotto"</strong> elenca, per ogni proposta d'ordine di quell'articolo:</p>
+<ul>
+<li><p><strong>Email del contatto</strong> - il contatto che ha fatto la proposta d'ordine, con il pallino di stato della scadenza.</p></li>
+<li><p><strong>Data evento</strong> - quando è stato registrato.</p></li>
+<li><p><strong>Tipo contatto</strong>, <strong>Cognome</strong>, <strong>Città</strong> - per riconoscere subito il cliente.</p></li>
+<li><p><strong>Tipo evento</strong> - la categoria dell'evento collegato.</p></li>
+</ul>
+<p><img src="/manuale/img/m044.webp" width="1100" height="1378" alt="Le proposte d&#39;ordine di un prodotto: chi ha ordinato e, espanso, il dettaglio della riga" loading="lazy"></p>
+<p><em>Le proposte d'ordine di un prodotto: chi ha ordinato e, espanso, il dettaglio della riga</em></p>
+<p>Il simbolo <strong>+</strong> a sinistra di una riga la <strong>espande</strong> e mostra il dettaglio della proposta d'ordine: codice, descrizione, quantità, prezzo, listino, sconto e la spunta <strong>Consegnato</strong>. Toccalo di nuovo (diventa <strong>-</strong>) per richiudere.</p>
+<p>Toccando il resto della riga, invece, vai dritto alla pagina <strong>Lista eventi</strong> di quel contatto. Il popup delle proposte d'ordine si chiude; quando torni indietro al Listino <strong>ricompare da solo</strong>, esattamente dove l'avevi lasciato.</p>
+<p>Sopra la colonna <strong>Email del contatto</strong> c'è una <strong>lente</strong>: toccala e scrivi qualche lettera dell'indirizzo, l'elenco si restringe man mano. Appena il filtro restringe l'elenco compare il pulsante <strong>Mostra selezionati</strong>, che ti fa vedere insieme le proposte d'ordine di tutti gli indirizzi rimasti in lista; quando l'elenco è filtrato compare anche <strong>Reset</strong>, che ti riporta subito a tutte le proposte d'ordine.</p>
+<h3 id="filtrare-le-proposte-d-ordine-per-periodo">Filtrare le proposte d'ordine per periodo</h3>
+<p>Dal pulsante <strong>Altre funzionalità</strong> (menu) della barra in basso si apre la finestra <strong>Scegli una opzione</strong>, con quattro modi di guardare le proposte d'ordine di tutti i prodotti insieme:</p>
+<ul>
+<li><p><strong>Mostra tutte le proposte d'ordine</strong> - l'elenco completo.</p></li>
+<li><p><strong>Proposte d'ordine da data a data</strong> - scegli <strong>Data Iniziale</strong> e <strong>Data Finale</strong>, tocca <strong>Cerca</strong> e vedi solo le proposte d'ordine di quel periodo. Comodo per i conteggi di fine mese.</p></li>
+<li><p><strong>Proposte d'ordine nel mese</strong> - mostra le proposte d'ordine dell'ultimo mese, cioè degli ultimi trenta giorni.</p></li>
+<li><p><strong>Ultimi 15 giorni</strong> - guarda solo gli ultimi 15 giorni.</p></li>
+</ul>
+<h2 id="la-barra-degli-strumenti-in-basso">La barra degli strumenti in basso</h2>
+<p><em><strong>Gli strumenti che valgono per tutto il listino.</strong></em></p>
+<p>Sotto la griglia, una barra raccoglie le funzioni d'insieme:</p>
+<ul>
+<li><p><strong>Mostra/nascondi le proposte d'ordine</strong> (carrello) - filtra al volo i soli prodotti che hanno proposte d'ordine. Se nessun prodotto ne ha, un avviso (titolo "Nessun prodotto") ti dice "Non ci sono prodotti con proposte d'ordine da mostrare".</p></li>
+<li><p><strong>Altre funzioni</strong> (menu) - le funzioni avanzate: si apre la finestra "Scegli una opzione", con quattro modi di guardare le proposte d'ordine di tutti i prodotti (vedi "Filtrare le proposte d'ordine per periodo").</p></li>
+<li><p><strong>Conteggio</strong> - il numero di prodotti in listino; toccalo per un riepilogo.</p></li>
+<li><p><strong>Manuale</strong> (libro) - apre questa guida.</p></li>
+<li><p><strong>+</strong> - aggiunge un nuovo prodotto.</p></li>
+<li><p><strong>Reset</strong> - riporta la lista completa dopo una ricerca o un filtro.</p></li>
+<li><p><strong>Cursore "A A"</strong> - nella parte bassa della pagina: spostalo per ingrandire o rimpicciolire le scritte della tabella (la percentuale ti dice di quanto); la misura resta come l'hai messa la volta dopo. Il Capitolo 6 lo spiega in generale.</p></li>
+</ul>
+<p>In alto a destra della pagina trovi due pulsanti tondi: il libro apre questo manuale, il punto interrogativo (?) spiega in breve il Listino, con questo testo:</p>
+<blockquote>
+<p><em>Tocca un prodotto per aprire il pannello azioni: modifica, cancella, vedi le proposte d'ordine dei contatti I prodotti sono la base per comporre proposte e preventivi per i contatti e per generare email di presentazione listino Nel pannellino in basso: proposte d'ordine totali, altre funzioni, Pulsante 123: conta i prodotti (tocca per il riepilogo), aggiungi (+) e Reset</em></p>
+</blockquote>
+<h2 id="aggiungere-o-modificare-un-prodotto">Aggiungere o modificare un prodotto</h2>
+<p><em><strong>Una scheda essenziale: codice, descrizione, categoria, prezzo.</strong></em></p>
+<p>Dal <strong>+</strong> della barra (o dalla matita su un prodotto) entri nella <strong>scheda del prodotto</strong>. Funziona come per i contatti: in cima c'è il <strong>Codice prodotto</strong>, la chiave. Lo scrivi e: se esiste già, l'app apre la sua scheda; se è nuovo, compaiono i campi da compilare.</p>
+<p><img src="/manuale/img/m045.webp" width="1100" height="1378" alt="La scheda del prodotto: codice (chiave), descrizione, categoria, prezzo" loading="lazy"></p>
+<p><em>La scheda del prodotto: codice (chiave), descrizione, categoria, prezzo</em></p>
+<p>I campi della scheda:</p>
+<ul>
+<li><p><strong>Codice prodotto *</strong> - obbligatorio, identifica l'articolo. Scrivilo con cura: è l'aggancio delle proposte d'ordine.</p></li>
+<li><p><strong>Descrizione *</strong> - obbligatoria, il nome dell'articolo.</p></li>
+<li><p><strong>Categoria *</strong> - obbligatoria, la scegli da un elenco a tendina.</p></li>
+<li><p><strong>Prezzo *</strong> - obbligatorio, il prezzo di listino. Si legge sempre con <strong>due decimali</strong>: se scrivi 8 o 7,999, quando confermi (Invio o uscendo dal campo) compare 8,00; il prezzo viene arrotondato a due decimali anche al salvataggio, da qualunque strada arrivi. Il separatore è quello del tuo telefono.</p></li>
+<li><p><strong>Descrizione commerciale</strong> - facoltativa, un testo esteso (fino a 800 caratteri) per offerte e schede.</p></li>
+</ul>
+<p>In fondo, due comandi: <strong>Annulla</strong> per uscire e <strong>Registra</strong> per salvare. Registra compare quando <strong>Codice</strong>, <strong>Descrizione</strong> e <strong>Prezzo</strong> (diverso da zero) sono tutti compilati; controlla comunque questi tre campi prima di premerlo, in qualche caso può comparire anche se non sono ancora tutti pronti. Annulla esce subito senza chiedere conferma: le modifiche non salvate vengono perse, su telefono, tablet e PC. Se hai cambiato qualcosa e vuoi tenerlo, tocca Registra, non Annulla. (Su Android, se esci con il tasto Indietro del telefono invece che con Annulla, e hai modificato qualcosa, l'app ti chiede "La pagina è stata modificata - Vuoi salvare i dati?"; su PC questo avviso non compare mai.) Se manca uno dei tre dati obbligatori te lo dice con l'avviso "Voce di listino non registrata". Appena il prodotto è salvato, un breve messaggio ti conferma "Il prodotto è stato registrato".</p>
+<h3 id="le-categorie-dei-prodotti">Le categorie dei prodotti</h3>
+<p>Le categorie tengono ordinato il listino. Se non ne hai ancora nessuna, aprendo la scheda di un nuovo prodotto l'app ti ferma con l'avviso <strong>Prima una scelta</strong>: per registrare un prodotto servono le categorie di prodotto. Tocca <strong>OK</strong> e compare la pagina <strong>Scegli i tuoi tipi</strong>, la stessa scelta guidata vista nel Capitolo 2 ("La prima volta: scegli i tuoi tipi"): un tocco su <strong>Tipologie standard</strong> (categorie A, B, C, D) o su un <strong>settore</strong>, e le categorie ci sono. La scelta crea insieme anche i tipi di contatto e di evento, e sostituisce quelli che c'erano: se hai già contatti, eventi o prodotti l'app ti chiede prima conferma (Capitolo 2).</p>
+<p>Se tocchi <strong>Annulla</strong>, un avviso (<strong>Prima servono le categorie prodotti</strong>) ti riporta alla pagina da cui sei venuto, e la scelta ti viene riproposta la volta dopo. Le categorie le cambi quando vuoi da <strong>Altro -&gt; Parametri della App -&gt; Gestisci le categorie</strong> (Capitolo 6).</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Tieni poche categorie ben scelte: ti bastano per filtrare il listino e per ritrovare gli articoli a colpo d'occhio. Meglio cinque categorie chiare che venti confuse.</p>
+<p class="n"><strong>Attenzione</strong> Il <strong>codice prodotto</strong> è la chiave dell'articolo, come l'email per i contatti: una volta che ci sono proposte d'ordine agganciate, cambiarlo li scollegherebbe. Scegli il codice giusto fin dall'inizio.</p>
+</blockquote>
+<p></p>
+<p><strong>goKlient</strong></p>
+<p><em>Vicino ai miei clienti</em></p>
+<p>Manuale d'uso</p>
+</main></body></html>

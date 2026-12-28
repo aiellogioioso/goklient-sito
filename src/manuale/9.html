@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>I Preventivi - Manuale goKlient</title><style>:root{color-scheme:light dark;--f:#fff;--t:#1c2b2b;--a:#0b6f69;--s:#eef6f5;--b:#cfe0de}
+@media(prefers-color-scheme:dark){:root{--f:#10191a;--t:#e6eeee;--a:#5fd0c6;--s:#1a2829;--b:#314344}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--f);color:var(--t);font:18px/1.6 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:20px 18px 64px}h1{font-size:1.7rem;line-height:1.2;color:var(--a);margin:.2em 0 .6em}h2{font-size:1.35rem;line-height:1.25;color:var(--a);margin:2em 0 .5em;scroll-margin-top:12px}h3{font-size:1.1rem;margin:1.6em 0 .3em}
+.k{font-size:.9rem;margin:0;opacity:.8}img{display:block;max-width:min(100%,420px);max-height:85vh;width:auto;height:auto;margin:1.2em auto .5em;border:1px solid var(--b);border-radius:12px}img.l{max-width:100%}
+nav{background:var(--s);border-radius:12px;padding:10px 16px}nav summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}nav ul{list-style:none;padding:0;margin:0}nav a{display:block;padding:10px 0;color:var(--a)}
+.t{overflow-x:auto}table{border-collapse:collapse;font-size:.95rem}td,th{border:1px solid var(--b);padding:8px;text-align:left;vertical-align:top}li{margin:.35em 0}li p{margin:0}.n{background:var(--s);border-left:4px solid var(--a);padding:10px 14px;border-radius:8px}</style></head><body><main>
+<p class="k">Manuale goKlient, capitolo 9</p><h1>I Preventivi</h1>
+<nav><details><summary>In questo capitolo</summary><ul><li><a href="#in-breve">In breve</a></li><li><a href="#prima-di-cominciare">Prima di cominciare</a></li><li><a href="#fare-un-preventivo">Fare un preventivo</a></li><li><a href="#il-pdf-numerato">Il PDF numerato</a></li><li><a href="#mandarlo-per-email">Mandarlo per email</a></li><li><a href="#nuova-revisione">Nuova revisione</a></li><li><a href="#ritrovare-i-preventivi">Ritrovare i preventivi</a></li><li><a href="#con-piu-apparecchi">Con più apparecchi</a></li><li><a href="#limiti-attuali">Limiti attuali</a></li></ul></details></nav>
+<h2 id="in-breve">In breve</h2>
+<p><em><strong>Dalla proposta d'ordine di un cliente a un documento numerato, in pochi tocchi.</strong></em></p>
+<p>Un <strong>preventivo</strong> nasce da un evento del contatto che ha una proposta d'ordine (prodotti, quantità, prezzi, sconti). goKlient compone il foglio da sola: intestazione della tua azienda, cliente, tabella dei prodotti, imponibile, IVA, totale e condizioni. Prima di diventare un PDF lo puoi correggere liberamente.</p>
+<ul>
+<li><p>Con <strong>"Preventivo PDF"</strong> il foglio prende un numero (per esempio <strong>2026/011</strong>), diventa un PDF e non si modifica più: anche la proposta d'ordine dell'evento si fissa.</p></li>
+<li><p>Il PDF si manda per email dalla app; la app ricorda quando e a chi l'hai mandato.</p></li>
+<li><p>Se il cliente chiede una modifica si fa una <strong>"Nuova revisione"</strong>: il documento prende la lettera successiva dello stesso numero (per esempio <strong>2026/011</strong>, poi <strong>2026/011 a</strong>) e quello precedente resta segnato come sostituito.</p></li>
+<li><p>Tutti i preventivi, da tutti i tuoi apparecchi, si ritrovano in <strong>Altro -&gt; Preventivi</strong> e, contatto per contatto, nella griglia Contatti.</p></li>
+</ul>
+<h2 id="prima-di-cominciare">Prima di cominciare</h2>
+<p><em><strong>Tre cose da avere a posto, una volta sola.</strong></em></p>
+<h3 id="la-mia-azienda">La mia azienda</h3>
+<p>Da <strong>Altro -&gt; La mia azienda</strong> inserisci i dati che compaiono in testa a ogni preventivo: <strong>ragione sociale</strong>, indirizzo, CAP, città, provincia, partita IVA, codice fiscale, telefono, email, sito web. La <strong>ragione sociale è obbligatoria</strong>: senza, il preventivo non si può fare.</p>
+<p>Nella stessa pagina trovi l'<strong>aliquota IVA</strong> (per esempio 22), la <strong>frase di apertura</strong> e il campo <strong>"Condizioni (consegna, pagamento)"</strong> (testo d'esempio nel campo vuoto: "Es. Consegna entro 15 giorni. Pagamento a 30 giorni data fattura."): vengono proposte in ogni nuovo preventivo e sul singolo documento si possono sempre cambiare. L'aliquota si applica all'imponibile.</p>
+<p>Il campo delle condizioni è a più righe (fino a 1000 caratteri), con la stessa "lunetta" (cornice arrotondata) degli altri campi della pagina, senza sottolineatura; su Windows non c'è più la doppia cornice. Mentre scrivi, e solo se c'è del testo, compare a destra una <strong>X</strong> che cancella tutto il contenuto del campo.</p>
+<p>In fondo alla pagina c'è la riga <strong>"Numerazione nel cloud"</strong>, con l'ultimo numero assegnato per anno (per esempio "Numerazione nel cloud: Preventivo 2026: ultimo n. 011"), oppure "Nessun preventivo ancora numerato dal cloud." se non ne hai ancora fatto nessuno. Non esiste più una numerazione "di questo apparecchio": è sempre quella del cloud, uguale per tutta l'azienda.</p>
+<p>Il pulsante <strong>"i"</strong> in alto a destra riassume tutta la pagina in tre punti: a cosa servono questi dati, dove si imposta il logo e che cosa viaggia nel cloud.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> La <strong>ragione sociale</strong> è anche il nome con cui arrivano le tue email ai destinatari (Capitolo 5): se non la compili, chi riceve vede solo il tuo indirizzo.</p>
+</blockquote>
+<p><img src="/manuale/img/m088.webp" width="692" height="1500" alt="La mia azienda: campo &quot;Condizioni (consegna, pagamento)&quot; con lunetta e X, in scrittura" loading="lazy"></p>
+<p><em>La mia azienda: campo "Condizioni (consegna, pagamento)" con lunetta e X, in scrittura</em></p>
+<h3 id="il-logo">Il logo</h3>
+<p>Il logo <strong>non</strong> si sceglie in "La mia azienda": è quello che hai inserito in <strong>Altro -&gt; Parametri della App -&gt; Logo -&gt; Inserisci Logo</strong> (Capitolo 6). Compare in alto a sinistra nel preventivo.</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Il logo <strong>passa dal cloud</strong>: scelto su un apparecchio, arriva sugli altri alla sincronizzazione successiva. Se la sincronizzazione è spenta, inseriscilo su ogni apparecchio. Se un apparecchio non ha il logo, i preventivi aperti su quell'apparecchio escono senza logo (nessun riquadro vuoto, nessun avviso).</p>
+<p class="n"><strong>Suggerimento</strong> Se riapri su un altro apparecchio una bozza fatta altrove, e quell'apparecchio ha già il suo logo impostato, goKlient lo inserisce da sola: non ti ritrovi mai con un riquadro vuoto se un logo è disponibile lì dove stai lavorando.</p>
+</blockquote>
+<h3 id="il-cloud">Il cloud</h3>
+<p>Il numero del preventivo lo assegna il <strong>cloud</strong>, in ordine, per tutti gli apparecchi dell'azienda: due apparecchi non possono mai ricevere lo stesso numero. Per questo, al momento del PDF, servono l'account e <strong>il collegamento a internet</strong>, anche con la sincronizzazione spenta (Capitolo 7). Se il collegamento manca, il preventivo resta una bozza e si riprova più tardi: non si perde niente.</p>
+<p>Fanno eccezione gli <strong>archivi dimostrativi</strong>: qui il numero lo calcola sempre il telefono (il più alto presente più uno; per le revisioni la lettera successiva), con o senza account, così anche chi prova senza registrarsi ottiene il PDF. Azzerata la demo, il primo preventivo riparte da 001. Con dati tuoi vale la regola del cloud: serve l'account e la rete nel momento del PDF, anche a sincronizzazione spenta.</p>
+<p>I dati di "La mia azienda", il <strong>logo</strong> e la numerazione viaggiano nel cloud. Un apparecchio con una copia vecchia non può sovrascrivere sul cloud un preventivo già numerato o una sua revisione più recente: la numerazione è protetta anche da quel lato.</p>
+<h2 id="fare-un-preventivo">Fare un preventivo</h2>
+<p><em><strong>Dalla proposta d'ordine al foglio composto, senza scrivere da zero.</strong></em></p>
+<ol type="1">
+<li><p>Apri il contatto e crea un evento (o aprine uno esistente).</p></li>
+<li><p>Inserisci nella proposta d'ordine dell'evento <strong>almeno un prodotto</strong> col pulsante <strong>Prodotto +</strong> (quantità, prezzo e sconto - Capitolo 3). Senza prodotti il pulsante <strong>Preventivo</strong> resta nascosto: compare solo quando la proposta d'ordine ha almeno una riga.</p></li>
+<li><p>Nella scheda dell'evento tocca <strong>Preventivo</strong>. Si apre il foglio già composto: in alto il logo e i dati della tua azienda, poi il cliente, il titolo "Preventivo n. (bozza) del ..." (la data è quella <strong>dell'evento</strong>, non quella di oggi), la frase di apertura, la tabella dei prodotti con imponibile, IVA e totale, e le condizioni. Se "La mia azienda" non è ancora compilata, goKlient te lo chiede e ti propone di andare a inserirla subito.</p></li>
+</ol>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Le due tabelle del foglio (quella dei prodotti e quella dei totali) sono larghe quanto un foglio A4, sempre uguali: sul telefono tenuto in verticale, dove non ci stanno, le <strong>scorri in orizzontale</strong> con il dito invece di vederle compresse - le colonne non si stringono più. L'intestazione della quantità è "Q.tà"; i fogli già numerati in passato restano come sono stati emessi. Si ricostruiscono così ogni volta che riapri la bozza dalla scheda evento; i fogli già numerati restano come sono stati emessi.</p>
+</blockquote>
+<p>Sul telefono in verticale la tabella dei prodotti viene mostrata con un carattere più piccolo del resto del foglio, così intestazioni e prezzi stanno su una riga. È solo un modo di mostrarla sullo schermo stretto: nel PDF, e con il telefono in orizzontale, la tabella ha il carattere normale.</p>
+<p>Con il telefono in orizzontale la barra del titolo del foglio si nasconde, per lasciare più righe al documento. Si esce con <strong>Esci</strong>, nella barra in basso, o con il tasto Indietro. Vale anche per le lettere.</p>
+<ol type="1">
+<li><p>Correggi o aggiungi quello che vuoi: il foglio è un normale testo modificabile, nello stesso foglio di scrittura dell'Editor di testi (Capitolo 5).</p></li>
+</ol>
+<p>La barra in basso del foglio mostra solo <strong>Esci</strong>, <strong>Preventivo PDF</strong> e <strong>Strumenti</strong>. Gli strumenti di formato (grassetto, corsivo, allineamenti e gli altri) compaiono toccando <strong>Strumenti</strong>, che poi sparisce dalla barra. Vale per la bozza nuova e per la bozza aperta con <strong>Revisione</strong>; il preventivo numerato, in sola lettura, non ha <strong>Strumenti</strong>.</p>
+<p><img src="/manuale/img/m089.webp" width="692" height="1500" alt="Dopo il tocco su Strumenti: compaiono gli strumenti di formato accanto a Esci e Preventivo PDF" loading="lazy"></p>
+<p><em>Dopo il tocco su Strumenti: compaiono gli strumenti di formato accanto a Esci e Preventivo PDF</em></p>
+<ol type="1">
+<li><p>Se esci con la freccia indietro, il foglio resta salvato sull'evento come bozza: lo ritrovi riaprendo <strong>Preventivo</strong>, anche da un altro apparecchio.</p></li>
+</ol>
+<p><img src="/manuale/img/m035.webp" width="729" height="1500" alt="La scheda di un evento con una proposta d&#39;ordine: i pulsanti Prodotto + e Preventivo, il libro Manuale in alto a destra" loading="lazy"></p>
+<p><em>La scheda di un evento con una proposta d'ordine: i pulsanti Prodotto + e Preventivo, il libro Manuale in alto a destra</em></p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Nella barra in alto della scheda dell'evento ("Evento del contatto") trovi anche il pulsante <strong>Manuale</strong> (il libro): apre questo capitolo. Sul telefono tenuto in orizzontale la barra si nasconde, e il libro sparisce con lei (in verticale si vede); su tablet resta visibile in entrambi gli orientamenti.</p>
+</blockquote>
+<h2 id="il-pdf-numerato">Il PDF numerato</h2>
+<p><em><strong>Un numero, un documento, niente più modifiche.</strong></em></p>
+<ol type="1">
+<li><p>Nel foglio tocca <strong>Preventivo PDF</strong>. La app chiede conferma: dopo il PDF il documento non si può più modificare.</p></li>
+<li><p>Confermi con <strong>Crea il PDF</strong>. Il cloud assegna il numero (per esempio 2026/011), che prende il posto di "(bozza)" nel titolo. La barra, che durante la bozza mostrava <strong>Esci</strong>, <strong>Preventivo PDF</strong> e <strong>Strumenti</strong>, mostra subito <strong>Esci</strong>, <strong>Revisione</strong> e <strong>Invia</strong> (il pulsante <strong>Preventivo PDF</strong> sparisce): non serve chiudere e riaprire il foglio per fare una revisione.</p></li>
+<li><p>Il PDF viene salvato nella cartella Documenti dell'app, sottocartella <strong>Preventivi</strong>, con un nome che comincia con il tipo di documento, poi il nome del cliente (o dell'azienda, se presente) e il numero. Una copia dello stesso file va anche in una cartella <strong>pubblica</strong>, quella che trovi con il File Manager: sul telefono <strong>Download/goKlient/Preventivi</strong>, sul PC <strong>Documenti\goKlient\Preventivi</strong> (Capitolo 6, "Dove stanno i tuoi file"). La copia di <strong>lavoro</strong> resta quella privata appena descritta: è quella allegata alle email e aperta da "Apri il PDF"; la copia pubblica è solo per ritrovarla comodamente.</p></li>
+<li><p>La app propone: <strong>Invia per email</strong>, <strong>Apri il PDF</strong> oppure <strong>Chiudi</strong>; il messaggio ricorda anche dove sta la copia pubblica ("Una copia è in Download/goKlient/Preventivi").</p></li>
+</ol>
+<p><img src="/manuale/img/m090.webp" width="937" height="1500" alt="Il popup dopo il PDF: nome del file e promemoria della copia pubblica in Download/goKlient/Preventivi" loading="lazy"></p>
+<p><em>Il popup dopo il PDF: nome del file e promemoria della copia pubblica in Download/goKlient/Preventivi</em></p>
+<p>Da questo momento il preventivo è in <strong>sola lettura</strong>. Riaprendo Preventivo dalla scheda dell'evento lo rileggi esattamente com'è stato emesso, da qualunque apparecchio: si apre subito con la barra ridotta ai soli pulsanti del preventivo - <strong>Esci</strong>, <strong>Revisione</strong>, <strong>Invia</strong> - senza <strong>Strumenti</strong>, inutile su un foglio che non si modifica (apertura più rapida di circa due secondi). Una revisione dello storico, riletta dall'elenco, si apre con la sola barra <strong>Esci</strong> / <strong>Invia</strong> (senza <strong>Revisione</strong>: si può aprire una nuova revisione solo da quella in vigore).</p>
+<p>Anche la <strong>proposta d'ordine si fissa</strong>: la colonna <strong>CANC.</strong> della griglia prodotti sparisce e il pulsante <strong>Prodotto +</strong> cambia nome in <strong>Prodotti bloccati</strong> (resta acceso: non si spegne più). Dalla lista eventi non si tolgono prodotti in nessun caso: il cestino per-prodotto lì non esiste. Toccando <strong>Prodotti bloccati</strong> - o una riga della griglia, o il pulsante "i" accanto all'etichetta del preventivo (vedi più avanti) - esce l'avviso:</p>
+<blockquote>
+<p><strong>Prodotti non modificabili</strong> <em>Il preventivo n. 2026/014 è già un PDF e si presume consegnato al cliente: cambiare i prodotti adesso renderebbe la proposta d'ordine diversa dall'offerta che il cliente ha in mano. Per modificarli apri il preventivo e scegli "Nuova revisione": nasce una bozza che puoi cambiare liberamente.</em></p>
+</blockquote>
+<p>Per cambiare le righe serve una nuova revisione (vedi più avanti).</p>
+<p>L'<strong>etichetta del preventivo</strong>, sopra la griglia prodotti, ha fino a tre righe: la prima col numero e la data ("Preventivo n. 2026/014 del ...", seguita da "(sostituisce il n. ...)" se ci sono revisioni precedenti), la seconda con "Non ancora inviato per email" o "Inviato per email il ... a ...", la terza - solo con una revisione aperta - "Revisione aperta: modificabile". A righe bloccate, a destra dell'etichetta compare anche il pulsante "i": apre lo stesso avviso "Prodotti non modificabili" di "Prodotti bloccati". Il tocco sull'etichetta stessa apre, come sempre, lo storico delle revisioni (vedi "Ritrovare i preventivi").</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Con i tuoi dati, se il cloud non è raggiungibile in quel momento, <strong>Preventivo PDF</strong> non assegna nessun numero: l'avviso dice "Il numero del preventivo lo assegna il cloud e adesso non è raggiungibile ... Il documento resta una bozza: riprova quando il collegamento torna." Nessun dato viene perso: riprovi più tardi, con la rete.</p>
+</blockquote>
+<p><img src="/manuale/img/m091.webp" width="1100" height="688" alt="Il foglio diventato PDF numerato, con i tre pulsanti Invia per email / Apri il PDF / Chiudi" loading="lazy" class=l></p>
+<p><em>Il foglio diventato PDF numerato, con i tre pulsanti Invia per email / Apri il PDF / Chiudi</em></p>
+<p><img src="/manuale/img/m092.webp" width="720" height="1442" alt="Il foglio numerato: barra con Esci, Revisione e Invia" loading="lazy"></p>
+<p><em>Il foglio numerato: barra con Esci, Revisione e Invia</em></p>
+<p><img src="/manuale/img/m093.webp" width="720" height="1442" alt="Lo stesso foglio dall&#39;alto: marchio e dati dell&#39;azienda, destinatario e numero" loading="lazy"></p>
+<p><em>Lo stesso foglio dall'alto: marchio e dati dell'azienda, destinatario e numero</em></p>
+<p><img src="/manuale/img/m094.webp" width="1100" height="688" alt="Scheda evento con preventivo numerato: pulsante &quot;Prodotti bloccati&quot;, pulsante &quot;i&quot; accanto all&#39;etichetta, cestino prima di &quot;Consegnato&quot; (verticale)" loading="lazy" class=l></p>
+<p><em>Scheda evento con preventivo numerato: pulsante "Prodotti bloccati", pulsante "i" accanto all'etichetta, cestino prima di "Consegnato" (verticale)</em></p>
+<p><img src="/manuale/img/m095.webp" width="1100" height="688" alt="Avviso &quot;Prodotti non modificabili&quot;: verticale" loading="lazy" class=l></p>
+<p><em>Avviso "Prodotti non modificabili": verticale</em></p>
+<p><img src="/manuale/img/m096.webp" width="1100" height="508" alt="Lo stesso avviso sul telefono in orizzontale, a tutta larghezza" loading="lazy" class=l></p>
+<p><em>Lo stesso avviso sul telefono in orizzontale, a tutta larghezza</em></p>
+<h2 id="mandarlo-per-email">Mandarlo per email</h2>
+<p><em><strong>Lo stesso invio di sempre, con il PDF già allegato.</strong></em></p>
+<p>Il pulsante <strong>Invia per email</strong> apre la pagina Email (Capitolo 5) con il PDF già allegato. Scegli il destinatario, controlla oggetto e testo e invia. Resta disponibile anche se riapri un documento numerato dopo averlo chiuso: non serve rifare il PDF per rimandarlo.</p>
+<ul>
+<li><p>La prima volta che invii con una casella Gmail o Outlook, il fornitore chiede il consenso per mandare la posta dal tuo account: va dato una sola volta per apparecchio (Capitolo 5).</p></li>
+<li><p>Dopo l'invio la app registra <strong>data e destinatario</strong> sull'evento: li vedi nella scheda dell'evento e nell'elenco dei preventivi ("inviato il ... a ..."). Una traccia d'invio più vecchia del documento attuale (per esempio di una revisione precedente) non conta come "inviato": nell'elenco la riga del documento porta la frase "non ancora inviato per email".</p></li>
+<li><p>Il <strong>file PDF</strong> resta sull'apparecchio che lo ha prodotto: non viaggia nel cloud. Il pulsante "Invia per email" c'è comunque su ogni apparecchio: se il file non è lì, goKlient lo <strong>rifà al volo dal foglio</strong> salvato nel cloud (con il logo di quell'apparecchio, se ne ha uno), poi lo manda. Il file originale resta dove è stato creato.</p></li>
+</ul>
+<h2 id="nuova-revisione">Nuova revisione</h2>
+<p><em><strong>Il cliente chiede una modifica: il documento emesso non si tocca, prende solo una lettera in più.</strong></em></p>
+<p>Il cliente chiede uno sconto diverso, un prodotto in più, un'altra consegna? Il preventivo emesso <strong>non si modifica</strong>: si fa una revisione. La revisione <strong>non prende un numero nuovo</strong>: prende la <strong>lettera successiva dello stesso numero</strong> (per esempio <strong>2026/014</strong>, poi <strong>2026/014 a</strong>, poi <strong>2026/014 b</strong>...; dopo la z, "aa").</p>
+<ol type="1">
+<li><p>Apri il preventivo in vigore (scheda dell'evento -&gt; Preventivo, oppure dalla pagina Preventivi) e tocca <strong>Revisione</strong>. La app chiede conferma con il numero vero del documento, per esempio:</p></li>
+</ol>
+<blockquote>
+<p><em>"Il preventivo n. 2026/014 resta in vigore fino al nuovo PDF. Apro una bozza modificabile: anche le righe della proposta nella scheda evento si sbloccano. Al PDF la revisione prenderà la lettera successiva del n. 2026/014. Procedo?"</em></p>
+</blockquote>
+<ol type="1">
+<li><p>Confermi con <strong>Apri la revisione</strong>. Il popup si chiude e compare per circa due secondi la <strong>rotella di attesa</strong> mentre si prepara il foglio; poi si apre una copia modificabile, con il titolo di nuovo "(bozza)" e la barra con <strong>Esci</strong>, <strong>Preventivo PDF</strong> e <strong>Strumenti</strong>. <strong>Insieme al foglio</strong> si sblocca anche la proposta d'ordine nella scheda dell'evento: torna la colonna <strong>CANC.</strong>, il pulsante torna a chiamarsi <strong>Prodotto +</strong>, e sotto l'etichetta del preventivo compare "Revisione aperta: modificabile".</p></li>
+</ol>
+<p><img src="/manuale/img/m097.webp" width="1100" height="688" alt="Nuova revisione: la conferma con il numero del preventivo in vigore" loading="lazy" class=l></p>
+<p><em>Nuova revisione: la conferma con il numero del preventivo in vigore</em></p>
+<p><img src="/manuale/img/m098.webp" width="692" height="1500" alt="La scheda dell&#39;evento con la bozza di revisione aperta: righe di nuovo modificabili, etichetta &quot;Revisione aperta: modificabile&quot;" loading="lazy"></p>
+<p><em>La scheda dell'evento con la bozza di revisione aperta: righe di nuovo modificabili, etichetta "Revisione aperta: modificabile"</em></p>
+<p><img src="/manuale/img/m099.webp" width="720" height="1442" alt="Il foglio della bozza: la barra mostra Esci, Preventivo PDF e Strumenti" loading="lazy"></p>
+<p><em>Il foglio della bozza: la barra mostra Esci, Preventivo PDF e Strumenti</em></p>
+<ol type="1">
+<li><p>Se cambi le righe della proposta d'ordine, torna sul foglio e tocca di nuovo <strong>Preventivo</strong>: con una bozza di revisione aperta, goKlient <strong>rifà da sola la tabella dei prodotti e i totali</strong> (imponibile, IVA, totale) dalle righe aggiornate, e lascia intatti i testi liberi che hai scritto (frase di apertura, condizioni, correzioni a mano).</p></li>
+</ol>
+<p><img src="/manuale/img/m100.webp" width="1100" height="688" alt="Il foglio della revisione rifatto dalle righe: tabella e totali aggiornati, testi liberi intatti" loading="lazy" class=l></p>
+<p><em>Il foglio della revisione rifatto dalle righe: tabella e totali aggiornati, testi liberi intatti</em></p>
+<ol type="1">
+<li><p>Tocca <strong>Preventivo PDF</strong>: la conferma è la stessa del primo PDF ("Il documento viene numerato e salvato in PDF..."). Confermi con <strong>Crea il PDF</strong>: il cloud assegna la lettera successiva dello stesso numero, il PDF si chiama di conseguenza (per esempio <strong>Preventivo_Rossi_2026-014-a.pdf</strong>) e la app propone di nuovo <strong>Invia per email</strong>, <strong>Apri il PDF</strong> o <strong>Chiudi</strong>.</p></li>
+</ol>
+<p><img src="/manuale/img/m101.webp" width="1100" height="688" alt="La revisione numerata: il cloud ha assegnato la lettera" loading="lazy" class=l></p>
+<p><em>La revisione numerata: il cloud ha assegnato la lettera</em></p>
+<p>La scheda dell'evento torna a mostrare <strong>Prodotti bloccati</strong> al posto di <strong>Prodotto +</strong>, con l'etichetta del preventivo aggiornata: "Preventivo n. 2026/014 a del ... (sostituisce il n. 2026/014)". Con due o meno revisioni precedenti l'elenco è completo; da tre in su si nomina solo l'ultima - "(sostituisce il n. 2026/014 c e altri 3)" - e l'elenco intero resta nello storico. Se un documento ha più revisioni nella sua storia, l'elenco dei numeri sostituiti non si ripete mai.</p>
+<p><img src="/manuale/img/m102.webp" width="1100" height="688" alt="La scheda dell&#39;evento dopo la revisione: il nuovo numero e quale sostituisce" loading="lazy" class=l></p>
+<p><em>La scheda dell'evento dopo la revisione: il nuovo numero e quale sostituisce</em></p>
+<p><img src="/manuale/img/m094.webp" width="1100" height="688" alt="L&#39;etichetta con &quot;(sostituisce il n. ... e altri 3)&quot; quando ci sono almeno tre revisioni precedenti" loading="lazy" class=l></p>
+<p><em>L'etichetta con "(sostituisce il n. ... e altri 3)" quando ci sono almeno tre revisioni precedenti</em></p>
+<p>Fino al nuovo PDF, il preventivo precedente resta quello in vigore; e ogni revisione, anche quelle sostituite, resta nello <strong>storico</strong> (vedi "Ritrovare i preventivi"), su tutti gli apparecchi.</p>
+<h2 id="ritrovare-i-preventivi">Ritrovare i preventivi</h2>
+<p><em><strong>Un elenco centrale, e un segnale su ogni contatto.</strong></em></p>
+<h3 id="la-pagina-preventivi">La pagina Preventivi</h3>
+<p>Da <strong>Altro -&gt; Preventivi</strong> (o dal quadratino <strong>P</strong> nella griglia Contatti) vedi tutti i preventivi numerati, fatti da qualunque apparecchio dell'azienda, dal più recente. Quando un documento ha delle revisioni, la riga lo dice: quale numero sostituisce e quante revisioni ha in tutto, per esempio "2026/015 a del 30/10/2026 10:02, non ancora inviato per email - sostituisce il n. 2026/015 - 2 revisioni". Toccando una riga scegli tra la scheda dell'evento (la proposta d'ordine e il pulsante Preventivo), le singole revisioni già numerate da rileggere o rimandare per email, e <strong>Elimina</strong> (sotto). Dopo la scelta compare la rotella di attesa finché non si apre il foglio o la scheda.</p>
+<p><img src="/manuale/img/m103.webp" width="1100" height="192" alt="Altro -&gt; Preventivi: una riga con due revisioni" loading="lazy" class=l></p>
+<p><em>Altro -&gt; Preventivi: una riga con due revisioni</em></p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> In alto a destra trovi anche il pulsante <strong>Manuale</strong> (il libro), che apre questo capitolo, e il <strong>?</strong> con la guida rapida della pagina.</p>
+</blockquote>
+<p><img src="/manuale/img/m104.webp" width="937" height="1500" alt="La pagina Preventivi: il pulsante Manuale (il libro) in alto a destra" loading="lazy"></p>
+<p><em>La pagina Preventivi: il pulsante Manuale (il libro) in alto a destra</em></p>
+<h3 id="cancellare-un-preventivo">Cancellare un preventivo</h3>
+<p>L'ultima voce del menu della riga è <strong>"Elimina il preventivo (tutte le revisioni e i PDF)"</strong> (o <strong>"Elimina la bozza del preventivo"</strong> se non è mai stato numerato). Un popup di conferma distruttivo chiede "Procedo?": per un preventivo numerato avverte che <strong>tutte le revisioni spariscono da ogni apparecchio</strong> e i PDF da questo; l'evento e le sue righe restano, di nuovo modificabili, ma il numero resta <strong>consumato</strong> (un nuovo PDF prende quello successivo). Se il documento era già stato inviato per email, il popup lo ricorda: quella copia resta comunque nella casella del destinatario.</p>
+<p><img src="/manuale/img/m105.webp" width="937" height="1500" alt="Il menu della riga: Elimina il preventivo (tutte le revisioni e i PDF)" loading="lazy"></p>
+<p><em>Il menu della riga: Elimina il preventivo (tutte le revisioni e i PDF)</em></p>
+<p><img src="/manuale/img/m106.webp" width="937" height="1500" alt="La conferma: numero consumato, l&#39;evento e le sue righe restano" loading="lazy"></p>
+<p><em>La conferma: numero consumato, l'evento e le sue righe restano</em></p>
+<p>Se il documento non è mai stato numerato (c'è solo una bozza del foglio) la voce diventa <strong>"Elimina la bozza del preventivo"</strong>: il popup è più semplice, perché non c'è nessun numero da tenere consumato né nessun PDF già emesso.</p>
+<p><img src="/manuale/img/m107.webp" width="937" height="1500" alt="Il menu quando c&#39;è solo una bozza: Elimina la bozza del preventivo" loading="lazy"></p>
+<p><em>Il menu quando c'è solo una bozza: Elimina la bozza del preventivo</em></p>
+<p><img src="/manuale/img/m108.webp" width="937" height="1500" alt="La conferma della bozza: l&#39;evento e le sue righe restano" loading="lazy"></p>
+<p><em>La conferma della bozza: l'evento e le sue righe restano</em></p>
+<p>Cancellare l'evento o il contatto porta via nello stesso modo le revisioni e i PDF del preventivo; l'azzeramento dell'archivio Contatti (Capitolo 6) li svuota tutti insieme al resto.</p>
+<h3 id="il-pulsante-i">Il pulsante "i"</h3>
+<p>Il pulsante <strong>"i"</strong> in alto a destra spiega l'elenco, le revisioni e i colori del badge nella griglia Contatti, con questo testo:</p>
+<blockquote>
+<p><em>LE REVISIONI Dopo il PDF le righe della proposta sono fissate. Dal foglio, "Nuova revisione" apre una bozza: le righe si sbloccano e il nuovo PDF prende la lettera successiva dello stesso numero (2026/014, poi 2026/014 a, b, c...). Ogni revisione resta nello storico, su tutti gli apparecchi.</em></p>
+</blockquote>
+<p>Aperta dalla griglia Contatti, la pagina mostra solo i preventivi di quel contatto, comprese le bozze non ancora numerate.</p>
+<p><img src="/manuale/img/m109.webp" width="840" height="820" alt="Il pulsante &quot;i&quot; della pagina Preventivi" loading="lazy" class=l></p>
+<p><em>Il pulsante "i" della pagina Preventivi</em></p>
+<h3 id="lo-storico-di-ogni-preventivo">Lo storico di ogni preventivo</h3>
+<p>Nella scheda dell'evento, l'<strong>etichetta del preventivo</strong> (sotto il pulsante Preventivo) si può toccare: si apre "Storico del preventivo n. ..." con tutte le revisioni, la più recente <strong>in vigore</strong> e le altre sostituite, ciascuna con data, totale e se è stata inviata per email. Scegliendo una revisione la riapri in <strong>sola lettura</strong>: quella in vigore ha ancora <strong>Revisione</strong>, <strong>Invia</strong> ed <strong>Esci</strong>; una revisione sostituita ha solo <strong>Invia</strong> ed <strong>Esci</strong>.</p>
+<p><img src="/manuale/img/m110.webp" width="1100" height="688" alt="Lo storico del preventivo: le revisioni, la più recente in vigore" loading="lazy" class=l></p>
+<p><em>Lo storico del preventivo: le revisioni, la più recente in vigore</em></p>
+<h3 id="nella-griglia-contatti">Nella griglia Contatti</h3>
+<p>Accanto al tondo degli eventi, nella colonna dell'email, i contatti con dei preventivi hanno un quadratino con la <strong>P</strong> e il numero dei preventivi (per esempio <strong>P2</strong>). Il colore dice a che punto sei:</p>
+<ul>
+<li><p><strong>Viola</strong> - almeno un preventivo numerato e ancora da inviare per email.</p></li>
+<li><p><strong>Verde acqua</strong> - i preventivi numerati sono stati inviati.</p></li>
+<li><p><strong>Marrone</strong> - c'è solo una bozza, non ancora numerata.</p></li>
+</ul>
+<p>Toccando il quadratino si apre la pagina Preventivi con i soli preventivi di quel contatto, comprese le bozze.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Sul telefono tenuto in orizzontale, sia "La mia azienda" sia "Preventivi" si presentano senza testata e senza barra delle schede: la pagina fa posto al contenuto. Gira il telefono in verticale per ritrovare il pulsante "i".</p>
+</blockquote>
+<p><img src="/manuale/img/m111.webp" width="1100" height="688" alt="La griglia Contatti: il quadratino P (qui in viola e in verde acqua)" loading="lazy" class=l></p>
+<p><em>La griglia Contatti: il quadratino P (qui in viola e in verde acqua)</em></p>
+<h2 id="con-piu-apparecchi">Con più apparecchi</h2>
+<p><em><strong>Cosa si allinea da solo, e cosa resta dove l'hai messo.</strong></em></p>
+<ul>
+<li><p>I dati di <strong>"La mia azienda"</strong> - sì, tramite il cloud.</p></li>
+<li><p>La <strong>numerazione</strong> dei preventivi - sì, un'unica sequenza per tutta l'azienda.</p></li>
+<li><p>La <strong>bozza e il preventivo emesso</strong> (il foglio) - sì, si rileggono da ogni apparecchio.</p></li>
+<li><p>Lo <strong>storico delle revisioni</strong> - sì, ogni revisione è visibile da ogni apparecchio.</p></li>
+<li><p>La <strong>data e il destinatario</strong> dell'invio - sì.</p></li>
+<li><p>Il <strong>file PDF</strong> - resta sull'apparecchio che lo ha prodotto, ma si può <strong>rimandare per email da qualunque apparecchio</strong>: se il file non c'è, goKlient lo rifà dal foglio salvato nel cloud.</p></li>
+<li><p>Il <strong>logo</strong> - sì: scelto su un apparecchio, arriva sugli altri alla sincronizzazione successiva.</p></li>
+</ul>
+<h2 id="limiti-attuali">Limiti attuali</h2>
+<p><em><strong>Quello che questa versione non fa ancora, in programma per le prossime.</strong></em></p>
+<ul>
+<li><p>Non si registra l'esito del preventivo (accettato, accettato in parte, rifiutato, scaduto), e un preventivo accettato non diventa ancora un ordine in automatico: è il prossimo grande passo, allo studio (Capitolo 8).</p></li>
+<li><p>Niente firma sul documento, e il PDF non viene salvato nel cloud: resta solo sull'apparecchio che lo ha prodotto, e si rifà al volo quando serve mandarlo da un altro (vedi "Con più apparecchi").</p></li>
+</ul>
+</main></body></html>

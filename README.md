@@ -24,6 +24,7 @@ for d in node_modules dist .astro; do mkdir -p $d && xattr -w 'com.apple.filepro
 | Che cosa | Dove |
 | --- | --- |
 | Interruttori (Windows, Google Play, manuale, dati società, prezzi, motto, email) | `src/config.ts` |
+| Manuale completo (`/manuale/1`-`/manuale/9`, PDF) | `src/manuale/`, `public/manuale/`: file pronti, da sostituire interi; pagine isolate, senza menu né collegamenti al sito, perché le apre l'app Android |
 | Colori, caratteri, classi comuni | `src/styles/global.css` |
 | Intestazione, piè di pagina, blocco "Hai una domanda?" | `src/components/`, `src/layouts/Base.astro` |
 | I 25 mestieri (testi, esempi dall'app, titoli per Google) | `src/data/mestieri.ts` |

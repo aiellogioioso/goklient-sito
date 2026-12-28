@@ -25,6 +25,11 @@
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
+[[headers]]
+  for = "/manuale/img/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
+
 # Un solo sito per i motori di ricerca: il vecchio indirizzo dell'anteprima rimanda a quello vero, stessa pagina.
 # Le anteprime delle PR (deploy-preview-N--...) hanno un altro indirizzo e non cambiano.
 [[redirects]]

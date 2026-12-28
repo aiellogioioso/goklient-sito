@@ -2,7 +2,7 @@
 // Assistenza e contatti (brief: sez. 5, punto 6; testi B5).
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
-import { config } from '../config';
+import { config, capitoliManuale } from '../config';
 
 const s = config.societa;
 const email = config.emailAssistenza;
@@ -20,7 +20,7 @@ const email = config.emailAssistenza;
       <p>
         Tocca il "?" in alto a destra: spiega la pagina in cui sei e i problemi tipici.{' '}
         {config.manualePubblicato
-          ? 'Il manuale completo è dentro l\'app e qui sotto.'
+          ? 'Nell\'app c\'è anche una guida breve; il manuale completo è qui sotto.'
           : 'Il manuale completo è dentro l\'app.'}
       </p>
       <nav class="as-jump" aria-label="In questa pagina">
@@ -51,7 +51,13 @@ const email = config.emailAssistenza;
           <h3>Il manuale d'uso</h3>
           {config.manualePubblicato ? (
             <>
-              <p>Il manuale d'uso, con le schermate, si apre dall'app (il pulsante con il libro) e si scarica anche da qui.</p>
+              <p>Nell'app c'è la guida breve: tocca il pulsante con il libro. Il manuale completo, con le schermate, è qui: lo leggi un capitolo alla volta o lo scarichi.</p>
+              <details class="as-capitoli">
+                <summary>Leggi il manuale, capitolo per capitolo</summary>
+                <ol>
+                  {capitoliManuale.map((titolo, i) => <li><a href={`/manuale/${i + 1}`}>{titolo}</a></li>)}
+                </ol>
+              </details>
               <div class="btn-row">
                 <a class="btn btn--ghost" href={config.manualeUrl}><Icon name="scarica" /> Scarica il manuale (PDF)</a>
               </div>
@@ -155,6 +161,12 @@ const email = config.emailAssistenza;
 </Base>
 
 <style>
+  .as-capitoli { margin-bottom: 16px; }
+  .as-capitoli summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--brand-strong); }
+  .as-capitoli summary::after { content: '+'; margin-left: auto; font-size: 1.5rem; line-height: 1; }
+  .as-capitoli[open] summary::after { content: '\2212'; }
+  .as-capitoli a { display: flex; align-items: center; min-height: 44px; }
+
   .as-jump { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
   .as-jump a {
     display: inline-flex; align-items: center; min-height: 44px; padding: 0 18px; border-radius: 999px;
