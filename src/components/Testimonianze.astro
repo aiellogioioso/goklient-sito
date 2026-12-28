@@ -2,20 +2,39 @@
 // Testimonianze (brief, sez. 11): nome, mestiere e zona, la frase; se la persona ha avuto l'app in anteprima, una riga
 // che lo dice. Le voci stanno in config.testimonianze: finche' l'elenco e' vuoto non si mostra nulla.
 import { config } from '../config';
+import { mestieri } from '../data/mestieri';
 type Voce = (typeof config.testimonianze)[number];
-interface Props { voci: readonly Voce[] }
-const { voci } = Astro.props;
+// `estesa`: nella pagina del mestiere mostra anche il racconto lungo; in Home solo il collegamento.
+interface Props { voci: readonly Voce[]; estesa?: boolean }
+const { voci, estesa = false } = Astro.props;
+const slug = (chiave?: string) => mestieri.find((m) => m.key === chiave)?.slug;
 ---
 {voci.length > 0 && (
   <div class:list={['grid', voci.length > 1 ? 'grid-2' : 'testi-one']}>
     {voci.map((t) => (
       <figure class="card testi">
+        {t.foto && estesa && (
+          <div class="testi__foto">
+            <img src={t.foto.src} width={t.foto.w} height={t.foto.h} alt={t.foto.alt} loading="lazy" decoding="async" />
+            <p class="small muted">{t.foto.didascalia}</p>
+          </div>
+        )}
         <blockquote class="testi__frase"><p>“{t.frase}”</p></blockquote>
         <figcaption>
           <strong>{t.nome}</strong>
           <span class="muted"> · {t.mestiere}, {t.zona}</span>
           {t.anteprima && <span class="small testi__ante">Ha usato goKlient in anteprima.</span>}
+          {t.legame && <span class="small testi__ante">{t.legame}</span>}
         </figcaption>
+        {t.storia && estesa && (
+          <details class="testi__storia">
+            <summary>Leggi la storia di {t.nome}</summary>
+            {t.storia.map((p) => <p>{p.titolo && <strong>{p.titolo}</strong>} {p.testo}</p>)}
+          </details>
+        )}
+        {t.storia && !estesa && slug(t.chiave) && (
+          <p class="testi__link"><a href={`/mestieri/${slug(t.chiave)}#testi-titolo`}>Leggi la storia di {t.nome}</a></p>
+        )}
       </figure>
     ))}
   </div>
@@ -23,7 +42,18 @@ const { voci } = Astro.props;
 <style>
   .testi-one { max-width: 760px; margin-inline: auto; }
   .testi { margin: 0; }
-  .testi__frase { margin: 0 0 16px; font-size: 1.2rem; font-weight: 600; }
+  .testi__frase { margin: 0 0 16px; font-size: 1.15rem; font-weight: 500; }
   .testi__frase p { margin: 0; }
   .testi__ante { display: block; margin-top: 4px; }
+  .testi__foto { margin-bottom: 16px; }
+  .testi__foto img { display: block; width: 100%; height: auto; border-radius: 16px; }
+  .testi__foto p { margin: 6px 0 0; }
+  .testi__storia { margin-top: 16px; }
+  .testi__storia summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; gap: 12px; cursor: pointer; font-weight: 600; color: var(--brand-strong); }
+  .testi__storia summary::-webkit-details-marker { display: none; }
+  .testi__storia summary::after { content: '+'; font-size: 1.5rem; line-height: 1; }
+  .testi__storia[open] summary::after { content: '\2212'; }
+  .testi__storia p { margin: 0 0 12px; }
+  .testi__link { margin: 8px 0 0; }
+  .testi__link a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 </style>
