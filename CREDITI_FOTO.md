@@ -37,6 +37,7 @@ azzerati; azienda, nomi e indirizzi sono di fantasia.
 | Sport | `sport` | nuova il 19/11 | greg_rosenke | https://unsplash.com/it/foto/manubri-neri-e-grigi-sul-pavimento-8DcwvlVXIVw |
 | Vivai | `vivai` | confermata il 19/11 | anniespratt | https://unsplash.com/it/foto/varie-piante-in-vaso-esposte-allinterno-di-una-serra-TLaK2RKOsgs |
 | Vino | `vino` | foto di proprieta' (vigneto delle lettere storiche, ripulito dai riferimenti aziendali) | - | - |
+| Testimonianza di Marco | `testimonianze/vigneti-marco` | i vigneti di Marco a Faedis, foto sua: stessa immagine di `vino`; da pubblicare dopo la sua autorizzazione firmata | - | - |
 | Centro estetico | `estetica` | verificata il 26/11 | orhakim | https://unsplash.com/it/foto/un-salone-di-bellezza-con-un-sacco-di-manicure-alle-pareti-GxS92Kl-4DA |
 | Abbigliamento e calzature | `moda` | verificata il 26/11, ritagliata per escludere le due persone ai lati | hugo_cmt | https://unsplash.com/it/foto/uno-scaffale-di-vestiti-e-scarpe-in-un-negozio-JGtPrdnMgQc |
 | Casa e regalo | `casa` | verificata il 26/11 | claybanks | https://unsplash.com/it/foto/tavolo-da-pranzo-con-piatti-bianchi-UQwpRxPY80I |

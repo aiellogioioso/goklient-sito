@@ -42,6 +42,11 @@ export const config = {
       chiave: 'vino',
       frase: "Uso goKlient ogni giorno in cantina e nella nostra frasca, e lo porto anche alle fiere a cui partecipiamo. È utilissimo per salvare in un unico luogo i nuovi contatti e costruire un database da cui mandare facilmente email per ricontattarli o newsletter, in cui informiamo i nostri clienti sulle nostre attività o su iniziative promozionali, con buoni risultati. Molte funzioni dell'app sono nate da quello che mi serviva nel lavoro, e in particolare per mantenere un contatto diretto e continuo con le persone che hanno apprezzato i nostri vini.",
       legame: "Marco è il genero del fondatore di goKlient e collabora allo sviluppo dell'app fin dalla prima versione.",
+      foto: {
+        src: '/img/testimonianze/vigneti-marco.webp', w: 1000, h: 750,
+        alt: "I vigneti di Marco a Faedis in autunno: filari con le foglie gialle, un albero rosso e una collina a terrazze.",
+        didascalia: 'I vigneti di Marco, a Faedis.',
+      },
       storia: [
         { testo: "Marco produce vino nella cantina Blanc & Ben di Cecchini Marco, a Faedis (UD), e lo vende in Italia e all'estero, a privati, ristoranti ed enoteche." },
         { testo: "goKlient è nato anche grazie a lui. Marco lo usa da quando l'app era ancora in sviluppo e ne ha seguito la crescita con lo sguardo di chi lavora e si relaziona ogni giorno con le persone. Ha individuato che cosa serviva in cantina o in fiera per raccogliere velocemente i dati dei visitatori, che cosa andava migliorato e che cosa mancava. Molte delle funzioni di oggi sono nate dalle sue proposte." },
