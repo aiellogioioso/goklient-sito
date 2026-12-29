@@ -6,11 +6,13 @@ const path = Astro.url.pathname.replace(/\.html$/, '').replace(/\/$/, '');
 const inDomande = path === '/domande-frequenti';
 const inAssistenza = path === '/assistenza';
 const inScarica = path === '/scarica';
+// In Home la chiusura col motto e' l'unico riquadro: qui resta una riga quieta, con un filo sopra.
+const inHome = path === '' || path === '/index';
 // Un solo pulsante pieno per pagina: dove c'e' gia' nel testo, qui "Scarica" ha solo il contorno e viene per ultimo.
 const haGiaIlPieno = ['', '/index', '/come-funziona', '/prezzi'].includes(path) || path.startsWith('/mestieri');
 const invito = inDomande ? 'Scrivici: ti rispondiamo per email.' : inAssistenza ? 'Guarda le domande frequenti.' : 'Guarda le domande frequenti o scrivici.';
 ---
-<section class="section section--tight final" aria-labelledby="final-title">
+<section class:list={['section section--tight final', { 'final--quieta': inHome }]} aria-labelledby="final-title">
   <div class="container">
     <div class="final__box">
       <div>
@@ -37,4 +39,6 @@ const invito = inDomande ? 'Scrivici: ti rispondiamo per email.' : inAssistenza 
   @media (min-width: 72.5em) { .final__box { grid-template-columns: 1fr auto; } }
   /* Sul telefono i pulsanti vanno in colonna: Scarica, l'azione principale, sta in cima */
   @media (max-width: 520px) { .final__box .btn--primary { order: -1; } }
+  .final--quieta { padding-top: 0; }
+  .final--quieta .final__box { background: none; border-width: 1px 0 0; border-radius: 0; padding-inline: 0; padding-bottom: 0; }
 </style>
