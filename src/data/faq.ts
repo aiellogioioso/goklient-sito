@@ -1,6 +1,7 @@
 // Domande frequenti: testi della sezione 7 del brief, parola per parola.
 // Le parti che dipendono da Windows, dai prezzi e dalla casella di posta si leggono da config.ts,
 // cosi' basta cambiare l'interruttore e tutte le pagine (anche la Home) si aggiornano.
+import { quantiMestieri } from './mestieri';
 import { config, testoWindows } from '../config';
 import { via } from '../distribuzione';
 
@@ -51,11 +52,11 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
         `No. Puoi importarli dalla rubrica del telefono (su Android), da un file Excel o CSV, oppure da un file di testo esportato da un altro programma. Puoi anche fotografare un biglietto da visita: l'app legge nome, azienda, telefono ed email e tu confermi. Per ogni cliente serve l'indirizzo email: quelli che non ce l'hanno non vengono importati, e alla fine l'app ti dice quanti sono.`),
       faq('5b', `Posso inserire un cliente che non ha l'email?`,
         `No. goKlient riconosce ogni cliente dal suo indirizzo email: senza, la scheda non si registra. Il telefono e gli altri dati li aggiungi quando vuoi.`),
-      faq('6', `Il mio mestiere non c'è tra i 28. Va bene lo stesso?`,
+      faq('6', `Il mio mestiere non c'è tra i ${quantiMestieri}. Va bene lo stesso?`,
         `Sì. Scegli le tipologie standard (Cliente, Fornitore, Rivenditore, Grossista) o il mestiere più vicino, poi cambi i nomi come vuoi da Altro, Parametri della App. Rinominare si può sempre, anche quando un tipo è già usato.`,
         [{ testo: 'il mestiere più vicino', href: '/mestieri' }]),
       faq('6b', `Che cosa trovo nella dimostrazione del mio mestiere?`,
-        `Clienti, prodotti, eventi e scadenze d'esempio e, per ognuno dei 28 mestieri, tre lettere già scritte per quel lavoro, con titoli, grassetti e colori, lo stemma del mestiere e una fotografia, e due preventivi d'esempio, uno già numerato e uno in bozza da aprire e modificare. Le apri, le modifichi e, se configuri la tua casella di posta, le mandi a te stesso per email: vedi esattamente come arriverebbero a un tuo cliente.`),
+        `Clienti, prodotti, eventi e scadenze d'esempio e, per ognuno dei ${quantiMestieri} mestieri, tre lettere già scritte per quel lavoro, con titoli, grassetti e colori, lo stemma del mestiere e una fotografia, e due preventivi d'esempio, uno già numerato e uno in bozza da aprire e modificare. Le apri, le modifichi e, se configuri la tua casella di posta, le mandi a te stesso per email: vedi esattamente come arriverebbero a un tuo cliente.`),
       faq('6c', `goKlient mi avvisa delle scadenze anche con l'app chiusa?`,
         `Sì, sul telefono Android. Lo attivi da Scadenziario, Parametri, "Avviso del mattino sul telefono": il giorno della scadenza goKlient ti manda di mattina una notifica con i clienti da sentire, anche se l'app è chiusa. Nei giorni prima le scadenze vicine le trovi in Home e nello Scadenziario. Su alcuni telefoni, per esempio Honor e Huawei, serve un passo in più nelle impostazioni: goKlient te lo spiega quando attivi l'avviso.`),
       faq('6d', `Posso far ripetere una scadenza ogni anno?`,

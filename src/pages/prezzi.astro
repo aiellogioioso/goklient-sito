@@ -1,4 +1,5 @@
 ---
+import { quantiMestieri } from '../data/mestieri';
 import SceltaMestiere from '../components/SceltaMestiere.astro';
 // Pagina Prezzi (brief: sez. 5 punto 10, testi B10, cosa NON e' dalla sez. 4).
 // Un solo piano. Prezzi e numeri da config.prezzi.
@@ -70,7 +71,7 @@ const fraseWindows = config.windowsDisponibile
           </li>
           <li>
             <strong>Tutte le funzioni:</strong> clienti, scadenze, listino, proposte d'ordine, preventivi in PDF, email ai clienti,
-            lettura del biglietto da visita, 28 mestieri pronti. Nessuna funzione a pagamento a parte.
+            lettura del biglietto da visita, {quantiMestieri} mestieri pronti. Nessuna funzione a pagamento a parte.
           </li>
           <li>
             <strong>Fino a {p.apparecchi} apparecchi:</strong> l'abbonamento è intestato a te e vale su telefoni e tablet Android e sui

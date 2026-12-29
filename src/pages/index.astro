@@ -10,7 +10,7 @@ import Icon from '../components/Icon.astro';
 import Testimonianze from '../components/Testimonianze.astro';
 import { config, testoWindows, rigaRequisiti } from '../config';
 import { via, inAttesa, etichetta } from '../distribuzione';
-import { mestieri } from '../data/mestieri';
+import { mestieri, quantiMestieri } from '../data/mestieri';
 import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
 const title = 'App per gestire clienti, scadenze e preventivi - goKlient';
@@ -190,7 +190,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
             ? <a class="btn btn--primary hero__btn" href={config.googlePlayUrl}>Scarica goKlient e provala gratis</a>
             : <a class="btn btn--primary hero__btn" href="/scarica">{!inAttesa && <Icon name="scarica" />} {etichetta('Scarica goKlient e provala gratis')}</a>}
           <p class="small hero__cta-note">{inAttesa ? 'Quando arriva: subito la demo' : 'Subito la demo'}, senza account. Poi {config.prezzi.giorniProva} giorni gratis, senza carta.</p>
-          <a class="btn btn--ghost hero__btn2" href="/mestieri">Trova il tuo mestiere fra 28 pronti <Icon name="freccia" /></a>
+          <a class="btn btn--ghost hero__btn2" href="/mestieri">Trova il tuo mestiere fra {quantiMestieri} pronti <Icon name="freccia" /></a>
         </div>
       </div>
 
@@ -199,7 +199,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <ul class="hero__trust">
           <li><Icon name="lucchetto" size={20} /> Cloud su server in Italia</li>
           <li><Icon name="senzarete" size={20} /> Funziona anche senza rete</li>
-          <li><Icon name="mestiere" size={20} /> 28 mestieri già pronti</li>
+          <li><Icon name="mestiere" size={20} /> {quantiMestieri} mestieri già pronti</li>
         </ul>
         <p class="small hero__req">{rigaRequisiti}</p>
       </div>
@@ -240,8 +240,8 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   <section id="mestieri" class="section" aria-labelledby="mest-title">
     <div class="container">
       <div class="section-head section-head--center">
-        <span class="eyebrow">28 mestieri, ognuno con le sue parole</span>
-        <h2 id="mest-title">Funziona per ogni lavoro. Per 28 mestieri è già pronta.</h2>
+        <span class="eyebrow">{quantiMestieri} mestieri, ognuno con le sue parole</span>
+        <h2 id="mest-title">Funziona per ogni lavoro. Per {quantiMestieri} mestieri è già pronta.</h2>
         <p class="lead">
           Il tuo mestiere non è fra questi? goKlient funziona lo stesso: parti dalle tipologie standard e dai ai
           clienti, alle scadenze e al listino i nomi che usi tu.
@@ -254,7 +254,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <span>
           <strong><span class="solo-touch">Tocca</span><span class="solo-mouse">Clicca</span> il tuo mestiere</strong> e
           guarda come goKlient è già pronta per te: i clienti, le scadenze, il listino e le tre lettere. Non lo vedi qui? Il pulsante sotto apre{' '}
-          <strong>tutti i 28 mestieri</strong>.
+          <strong>tutti i {quantiMestieri} mestieri</strong>.
         </span>
       </p>
 
@@ -269,7 +269,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         ))}
       </ul>
       <div class="btn-row mest-tutti">
-        <a class="btn btn--ghost" href="/mestieri">Tutti i 28 mestieri <Icon name="freccia" /></a>
+        <a class="btn btn--ghost" href="/mestieri">Tutti i {quantiMestieri} mestieri <Icon name="freccia" /></a>
         <a class="btn btn--ghost" href="/mestieri#il-tuo-mestiere">Il tuo mestiere non c'è?</a>
       </div>
 
@@ -498,7 +498,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
         <div class="card demo-letters">
           <h3>Tre lettere pronte per il tuo mestiere</h3>
           <p>
-            Per ognuno dei 28 mestieri la dimostrazione prepara tre lettere vere, già scritte per quel lavoro: titoli,
+            Per ognuno dei {quantiMestieri} mestieri la dimostrazione prepara tre lettere vere, già scritte per quel lavoro: titoli,
             grassetti e colori, lo stemma del mestiere e una fotografia. Le apri, le modifichi come vuoi e le mandi per
             email a te stesso: vedi esattamente che cosa riceverebbe un tuo cliente.
           </p>

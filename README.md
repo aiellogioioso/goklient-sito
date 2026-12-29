@@ -26,9 +26,9 @@ for d in node_modules dist .astro; do mkdir -p $d && xattr -w 'com.apple.filepro
 | Interruttori (Windows, Google Play, manuale, dati società, prezzi, motto, email) | `src/config.ts` |
 | Colori, caratteri, classi comuni | `src/styles/global.css` |
 | Intestazione, piè di pagina, blocco "Hai una domanda?" | `src/components/`, `src/layouts/Base.astro` |
-| I 28 mestieri (testi, esempi dall'app, titoli per Google) | `src/data/mestieri.ts` |
+| I 30 mestieri (testi, esempi dall'app, titoli per Google) | `src/data/mestieri.ts` |
 | Le domande frequenti | `src/data/faq.ts` |
-| Pagine | `src/pages/` (una pagina modello `mestieri/[slug].astro` genera le 28 pagine di settore) |
+| Pagine | `src/pages/` (una pagina modello `mestieri/[slug].astro` genera le 30 pagine di settore) |
 | Immagini | `public/img/` |
 
 Indirizzi fissi già dati a Google Play, da non cambiare: `/privacy`, `/elimina-account`, `/condizioni`.

@@ -3,7 +3,7 @@
 import Base from '../layouts/Base.astro';
 import DownloadButtons from '../components/DownloadButtons.astro';
 import PhoneFrame from '../components/PhoneFrame.astro';
-import { famiglie, mestieri } from '../data/mestieri';
+import { famiglie, mestieri, quantiMestieri } from '../data/mestieri';
 
 const perFamiglia = famiglie.map((f) => ({ ...f, elenco: mestieri.filter((m) => m.famiglia === f.id) }));
 const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
@@ -16,10 +16,10 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
   <section class="section section--brand idx-hero">
     <div class="container split">
       <div>
-        <span class="eyebrow">28 mestieri già pronti</span>
+        <span class="eyebrow">{quantiMestieri} mestieri già pronti</span>
         <h1>Artigiano, produttore, commerciante o professionista: goKlient parla la tua lingua.</h1>
         <p class="lead">
-          28 mestieri già pronti, ognuno con i suoi clienti, le sue scadenze e il suo listino. Sono esempi: goKlient
+          {quantiMestieri} mestieri già pronti, ognuno con i suoi clienti, le sue scadenze e il suo listino. Sono esempi: goKlient
           funziona per qualsiasi lavoro.
         </p>
         <DownloadButtons />
@@ -44,7 +44,7 @@ const tipologieStandard = ['Cliente', 'Fornitore', 'Rivenditore', 'Grossista'];
           <div>
             <p>
               Un idraulico non lavora come una cantina, e una tipografia non come un frantoio. Per questo goKlient
-              conosce 28 mestieri: per ognuno ha i tipi di cliente, i promemoria e le categorie del listino con le
+              conosce {quantiMestieri} mestieri: per ognuno ha i tipi di cliente, i promemoria e le categorie del listino con le
               parole di quel lavoro. Scegli il tuo e guarda gli esempi presi direttamente dall'app.
             </p>
           </div>

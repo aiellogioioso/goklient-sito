@@ -1,4 +1,4 @@
-// I 28 mestieri (i 25 del brief piu' centro estetico, abbigliamento, casa e regalo del 29/11/2026, testi in _docs/sito/46 del repository dell'app): testi dalla Parte C del brief (parola per parola), titoli e descrizioni dalla sez. 10.
+// I 30 mestieri (i 25 del brief; centro estetico, abbigliamento, casa e regalo del 29/11/2026; pulizie, pane e pasta fresca con la 4.6, 29/12/2026, testi in _docs/sito/46 del repository dell'app): testi dalla Parte C del brief (parola per parola), titoli e descrizioni dalla sez. 10.
 // Fonte nell'app: DemoSectorCatalog.cs e DemoSectorContent.cs. Ordine: sez. 3.2 del brief.
 
 export type Famiglia = 'cibo' | 'terra' | 'artigiani' | 'negozi';
@@ -39,7 +39,8 @@ export interface Mestiere {
   domande?: { domanda: string; risposta: string }[];
   seoTitle: string;
   seoDescription: string;
-  immagine: string;
+  /** La lettera della demo. Se manca, la pagina mostra un segnaposto. */
+  immagine?: string;
   vicini: string[];
 }
 
@@ -460,6 +461,45 @@ export const mestieri: Mestiere[] = [
     vicini: ["caffe", "miele", "conserve"],
   },
   {
+    key: "pane",
+    slug: "pane-e-pasta-fresca",
+    tessera: "Pane e pasta",
+    nome: "Pane e pasta fresca",
+    famiglia: "cibo",
+    codice: "C30",
+    titolo: "goKlient per panifici e pasta fresca",
+    sottotitolo: "Ristoranti, bar e gastronomie: le quantità giuste, al mattino giusto.",
+    breve: "Le quantità della settimana, la consegna del mattino, le feste da preparare: goKlient ti ricorda chi sentire e quando.",
+    inBreve: "goKlient è un'app Android per panifici e laboratori di pasta fresca. Tiene in ordine ristoranti, bar, gastronomie, supermercati e privati, con le consegne, il listino, le proposte d'ordine e i preventivi in PDF. È pensata per chi segue di persona clienti e vendite, da solo, in due o in tre, anche se in azienda lavorate in di più.",
+    completo: "Con goKlient hai in ordine i tuoi clienti: ristoranti, bar, gastronomie, supermercati e privati. Segni quando chiedere le quantità, quando portare un assaggio e quando raccogliere le richieste per le feste. Le proposte d'ordine e i preventivi per una fornitura fissa restano sulla scheda del cliente.",
+    giornata: "Il pane è uscito e il furgone è partito: adesso c'è tempo per i clienti. In Home vedi chi sentire per le quantità della settimana e chi aspetta un assaggio. Il ristorante che chiede una fornitura fissa riceve il preventivo in PDF, fatto dal tuo listino. Prima di Natale e di Pasqua mandi la lettera con i giorni di consegna a tutti i clienti che scegli, ognuno con il suo nome.",
+    domande: [
+      { domanda: "Posso tenere il prezzo al chilo e quello della cassetta?", risposta: "Sì. Nel listino li scrivi come due prodotti, per esempio \"Pane comune - 1 kg\" e \"Pane comune - cassetta 5 kg\", ognuno con il suo prezzo." },
+      { domanda: "Posso avvisare tutti i ristoranti delle consegne per le feste?", risposta: "Sì: c'è la lettera già pronta \"Consegne nei giorni di festa\". La mandi a un cliente o a tanti insieme, ognuno con il suo nome." },
+      { domanda: "Posso fare il preventivo per una fornitura fissa?", risposta: "Sì. Lo componi dal listino, goKlient calcola i totali e prepara il PDF da mandare per email. Se il cliente cambia le quantità fai una revisione, e le versioni già mandate restano." },
+    ],
+    clienti: ["Ristorante", "Bar", "Gastronomia", "Supermercato", "Privato"],
+    scadenze: [
+      { nome: "Telefonare", esempio: "Chiedere le quantità per la settimana" },
+      { nome: "Fissare la consegna", esempio: "Concordare la consegna del mattino" },
+      { nome: "Mandare il listino", esempio: "Mandare il listino aggiornato" },
+      { nome: "Portare gli assaggi", esempio: "Portare la pasta nuova da far provare" },
+      { nome: "Ricordare le feste", esempio: "Raccogliere le quantità per le feste" },
+      { nome: "Preparare il preventivo", esempio: "Preparare il preventivo per una fornitura fissa" },
+      { nome: "Riprendere le cassette", esempio: "Ritirare le cassette vuote" },
+      { nome: "Ricordare il pagamento", esempio: "Ricordare la fattura da saldare" },
+    ],
+    listinoCategorie: ["Pane e focacce", "Pasta fresca", "Pasta ripiena e gnocchi"],
+    listinoEsempi: ["Pane comune - 1 kg", "Pane comune - cassetta 5 kg", "Tagliatelle all'uovo", "Tortelloni ricotta e spinaci"],
+    ordiniEtichetta: "Tipi di proposta d'ordine",
+    ordini: ["Proposta per telefono", "Proposta in laboratorio", "Proposta per le feste", "Fornitura fissa", "Preventivo accettato"],
+    lettere: ["Listino pane e pasta fresca", "Consegne nei giorni di festa", "Fornitura per bar e ristoranti"],
+    seoTitle: "App per panifici e pasta fresca: clienti e preventivi - goKlient",
+    seoDescription: "Ristoranti, bar e gastronomie: quantità, consegne, feste, proposte d'ordine e preventivi in PDF in un'app. Prova gratis per 30 giorni.",
+    // immagine: manca finche' le lettere della 4.6 non sono pronte (public/img/lettere/pane.webp, 1000x1395)
+    vicini: ["dolci", "caffe", "conserve"],
+  },
+  {
     key: "aceto",
     slug: "acetificio",
     tessera: "Acetificio",
@@ -874,6 +914,45 @@ export const mestieri: Mestiere[] = [
     vicini: ["legno", "elettricisti", "auto"],
   },
   {
+    key: "pulizie",
+    slug: "imprese-di-pulizia",
+    tessera: "Pulizie",
+    nome: "Imprese di pulizia",
+    famiglia: "artigiani",
+    codice: "C29",
+    titolo: "goKlient per imprese di pulizia",
+    sottotitolo: "Condomini, uffici e negozi: ognuno con il suo giro e il suo contratto.",
+    breve: "I vetri del trimestre, il sopralluogo di domani, il contratto da rinnovare: lo Scadenziario ti mostra che cosa viene prima.",
+    inBreve: "goKlient è un'app Android per imprese di pulizia. Tiene in ordine condomini, uffici, negozi, hotel e privati, con le date di vetri, sopralluoghi, controlli e rinnovi, e i preventivi in PDF. È pensata per chi segue di persona clienti e vendite, da solo, in due o in tre, anche se in azienda lavorate in di più.",
+    completo: "Condomini, uffici, negozi, hotel, privati: ogni cliente ha i suoi lavori e le sue date. Con goKlient segni il sopralluogo, i vetri del trimestre e il rinnovo del contratto, e li ritrovi nello Scadenziario. I preventivi per un fine cantiere o per un ufficio nuovo restano sulla scheda del cliente. Se un cliente ti chiede un lavoro in più, lo segni nelle note della sua scheda.",
+    giornata: "La mattina vedi in Home le scadenze vicine: un sopralluogo in un condominio, i vetri di un ufficio, un contratto da rinnovare. Dopo il sopralluogo componi il preventivo dal listino e lo mandi in PDF. Poi segni quando risentire il cliente, così non resta in sospeso. A fine mese ritrovi chi ha ancora una fattura da saldare.",
+    domande: [
+      { domanda: "Posso ricordarmi quando scade il contratto di un condominio?", risposta: "Sì. Segni \"Rinnovare il contratto\" con la sua data e la ritrovi in Home e nello Scadenziario, con l'anticipo che hai scelto per tutte le scadenze, fino a 30 giorni prima." },
+      { domanda: "Posso fare il preventivo dopo il sopralluogo?", risposta: "Sì. Nel listino tieni i lavori con i prezzi, per esempio \"Vetrate ufficio\" o \"Fine cantiere appartamento 80 mq\". goKlient calcola i totali e prepara il preventivo in PDF da mandare per email." },
+      { domanda: "Funziona anche in cantina o in un garage senza rete?", risposta: "Sì. Le schede dei clienti, il listino e le scadenze sono sul telefono. Le email le mandi quando torna il collegamento." },
+    ],
+    clienti: ["Condominio", "Ufficio", "Negozio", "Hotel", "Privato"],
+    scadenze: [
+      { nome: "Fare il sopralluogo", esempio: "Vedere gli ambienti e prendere le misure" },
+      { nome: "Preparare il preventivo", esempio: "Preparare il preventivo dopo il sopralluogo" },
+      { nome: "Risentire il cliente", esempio: "Chiedere se ha deciso sul preventivo" },
+      { nome: "Lavare i vetri", esempio: "Fare i vetri del trimestre" },
+      { nome: "Fissare il lavoro", esempio: "Concordare il giorno della pulizia straordinaria" },
+      { nome: "Passare a controllare", esempio: "Vedere com'è venuto il lavoro" },
+      { nome: "Rinnovare il contratto", esempio: "Sentire l'amministratore prima della scadenza" },
+      { nome: "Ricordare il pagamento", esempio: "Ricordare la fattura da saldare" },
+    ],
+    listinoCategorie: ["Pulizie periodiche", "Vetri e superfici", "Pulizie straordinarie"],
+    listinoEsempi: ["Canone mensile 12 appartamenti", "Vetrate ufficio", "Fine cantiere appartamento 80 mq", "Garage singolo"],
+    ordiniEtichetta: "Tipi di lavoro",
+    ordini: ["Contratto annuale", "Lavoro straordinario", "Chiamata del cliente", "Preventivo accettato", "Proposta per telefono"],
+    lettere: ["Contratto pulizie per il condominio", "Preventivo pulizie per l'ufficio", "Pulizie straordinarie e fine cantiere"],
+    seoTitle: "App per imprese di pulizia: clienti e preventivi - goKlient",
+    seoDescription: "Condomini, uffici e negozi: sopralluoghi, vetri, rinnovi e preventivi in PDF in un'app per il telefono. Prova gratis per 30 giorni.",
+    // immagine: manca finche' le lettere della 4.6 non sono pronte (public/img/lettere/pulizie.webp, 1000x1395)
+    vicini: ["verde", "impianti", "elettricisti"],
+  },
+  {
     key: "erbe",
     slug: "erboristeria",
     tessera: "Erboristeria",
@@ -1104,3 +1183,6 @@ export const mestieri: Mestiere[] = [
 ];
 
 export const perKey = (k: string) => mestieri.find((m) => m.key === k)!;
+
+/** Quanti mestieri ci sono: nelle pagine si scrive questo, mai il numero a mano. */
+export const quantiMestieri = mestieri.length;
