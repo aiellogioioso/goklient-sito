@@ -496,7 +496,7 @@ export const mestieri: Mestiere[] = [
     lettere: ["Listino pane e pasta fresca", "Consegne nei giorni di festa", "Fornitura per bar e ristoranti"],
     seoTitle: "App per panifici e pasta fresca: clienti e preventivi - goKlient",
     seoDescription: "Ristoranti, bar e gastronomie: quantità, consegne, feste, proposte d'ordine e preventivi in PDF in un'app. Prova gratis per 30 giorni.",
-    // immagine: manca finche' le lettere della 4.6 non sono pronte (public/img/lettere/pane.webp, 1000x1395)
+    immagine: "/img/lettere/pane.webp",
     vicini: ["dolci", "caffe", "conserve"],
   },
   {
@@ -949,7 +949,7 @@ export const mestieri: Mestiere[] = [
     lettere: ["Contratto pulizie per il condominio", "Preventivo pulizie per l'ufficio", "Pulizie straordinarie e fine cantiere"],
     seoTitle: "App per imprese di pulizia: clienti e preventivi - goKlient",
     seoDescription: "Condomini, uffici e negozi: sopralluoghi, vetri, rinnovi e preventivi in PDF in un'app per il telefono. Prova gratis per 30 giorni.",
-    // immagine: manca finche' le lettere della 4.6 non sono pronte (public/img/lettere/pulizie.webp, 1000x1395)
+    immagine: "/img/lettere/pulizie.webp",
     vicini: ["verde", "impianti", "elettricisti"],
   },
   {
