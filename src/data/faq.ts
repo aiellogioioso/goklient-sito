@@ -44,7 +44,10 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
         `${comeSiInstalla} Alla prima apertura puoi provare subito la dimostrazione, senza account, oppure creare gratuitamente il tuo account goKlient (email e password): con l'account parte la prova gratuita di ${giorniProva} giorni.`,
         [{ testo: 'pagina Scarica', href: '/scarica' }, { testo: 'scrivici', href: '/assistenza' }]),
       faq('3', `Devo essere bravo con il computer?`,
-        `No. Se sai usare il telefono, sai usare goKlient. Su molte pagine c'è un pulsante "?" che spiega che cosa puoi fare, e il manuale completo, con le figure, si apre dall'app.`),
+        `No. Se sai usare il telefono, sai usare goKlient. Su molte pagine c'è un pulsante "?" che spiega che cosa puoi fare, e ${config.manualePubblicato
+          ? `nell'app c'è una guida breve. Il manuale completo, con le figure, è nella pagina Assistenza.`
+          : `il manuale completo, con le figure, si apre dall'app.`}`,
+        config.manualePubblicato ? [{ testo: 'pagina Assistenza', href: '/assistenza#prima' }] : undefined),
       faq('4', `Posso provarla prima di inserire i miei clienti?`,
         `Sì, anche senza account. La prima volta che la apri scegli la dimostrazione: fino a tre mestieri, con clienti, prodotti, eventi, scadenze e lettere d'esempio. I nomi sono inventati e gli indirizzi finiscono con @demo.it. Se configuri la tua casella di posta, puoi mandare a te stesso le lettere e i documenti della dimostrazione, con foto e grafica, e vedere come arrivano a un cliente. Le modifiche ai dati d'esempio restano tre giorni, poi i dati tornano come nuovi. Quando sei pronto per i tuoi clienti, crei gratuitamente il tuo account: gli esempi spariscono da soli e parte la prova di ${giorniProva} giorni.`),
       faq('5', `Ho già i clienti nella rubrica o in un foglio Excel. Devo riscriverli?`,

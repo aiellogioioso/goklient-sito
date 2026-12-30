@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>I Contatti - Manuale goKlient</title><style>:root{color-scheme:light dark;--f:#fff;--t:#1c2b2b;--a:#0b6f69;--s:#eef6f5;--b:#cfe0de}
+@media(prefers-color-scheme:dark){:root{--f:#10191a;--t:#e6eeee;--a:#5fd0c6;--s:#1a2829;--b:#314344}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--f);color:var(--t);font:18px/1.6 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:20px 18px 64px}h1{font-size:1.7rem;line-height:1.2;color:var(--a);margin:.2em 0 .6em}h2{font-size:1.35rem;line-height:1.25;color:var(--a);margin:2em 0 .5em;scroll-margin-top:12px}h3{font-size:1.1rem;margin:1.6em 0 .3em}
+.k{font-size:.9rem;margin:0;opacity:.8}img{display:block;max-width:min(100%,420px);max-height:85vh;width:auto;height:auto;margin:1.2em auto .5em;border:1px solid var(--b);border-radius:12px}img.l{max-width:100%}
+nav{background:var(--s);border-radius:12px;padding:10px 16px}nav summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}nav ul{list-style:none;padding:0;margin:0}nav a{display:block;padding:10px 0;color:var(--a)}
+.t{overflow-x:auto}table{border-collapse:collapse;font-size:.95rem}td,th{border:1px solid var(--b);padding:8px;text-align:left;vertical-align:top}li{margin:.35em 0}li p{margin:0}.n{background:var(--s);border-left:4px solid var(--a);padding:10px 14px;border-radius:8px}</style></head><body><main>
+<p class="k">Manuale goKlient, capitolo 2</p><h1>I Contatti</h1>
+<nav><details><summary>In questo capitolo</summary><ul><li><a href="#il-contatto-da-vicino">Il contatto, da vicino</a></li><li><a href="#inserire-un-contatto-le-due-strade">Inserire un contatto: le due strade</a></li><li><a href="#primo-passo-l-indirizzo-email">Primo passo: l'indirizzo email</a></li><li><a href="#la-scheda-del-contatto">La scheda del contatto</a></li><li><a href="#salvare-correggere-ritrovare">Salvare, correggere, ritrovare</a></li></ul></details></nav>
+<h2 id="il-contatto-da-vicino">Il contatto, da vicino</h2>
+<p><em><strong>Tutto parte da qui: senza contatti, niente scadenze, niente proposte d'ordine, niente email.</strong></em></p>
+<p>Nel primo capitolo hai conosciuto il contatto a grandi linee: una persona o un'azienda con cui lavori. Qui ci entriamo dentro, perché il contatto non è un semplice nome in rubrica - è il <strong>perno</strong> attorno a cui gira tutto il resto dell'app. Prima di metterci a inserirne uno, chiariamo quattro concetti che ti faranno capire il <strong>perché</strong> di tante scelte.</p>
+<h3 id="l-email-e-la-chiave">L'email è la chiave</h3>
+<p>In goKlient ogni contatto è identificato dalla sua <strong>email</strong>. Non è un campo come gli altri: è <strong>la chiave</strong> che distingue un contatto da tutti gli altri. Per questo due contatti non possono avere la stessa email, e per questo l'inserimento parte sempre da lì.</p>
+<p>Pensala come il codice fiscale del contatto: il nome può ripetersi (di Mario Rossi ce n'è più d'uno), l'email no. E siccome email, scadenze e proposte d'ordine si "agganciano" al contatto proprio tramite la sua email, <strong>inserirla bene fin dall'inizio</strong> ti risparmia grattacapi dopo.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Hai un cliente senza email? Non puoi registrarlo: senza l'indirizzo goKlient non salva la scheda e non lo importa da un elenco. Chiedigli l'email al primo contatto; il telefono e gli altri dati li aggiungi quando vuoi.</p>
+</blockquote>
+<h3 id="il-contatto-e-il-perno-di-tutto">Il contatto è il perno di tutto</h3>
+<p>Una volta che il contatto esiste, gli puoi appendere addosso tutto ciò che lo riguarda:</p>
+<ul>
+<li><p><strong>Eventi e scadenze</strong> - un appuntamento, una fiera, una consegna da ricordare. Ogni evento appartiene a un contatto, e quando gli dai una data di scadenza finisce nello scadenziario.</p></li>
+<li><p><strong>Proposte d'ordine</strong> - i prodotti che hai proposto al contatto, scelti dal tuo listino. Le proposte d'ordine vivono dentro gli eventi del contatto.</p></li>
+<li><p><strong>Email</strong> - ogni messaggio che gli mandi resta agganciato alla sua scheda: hai sempre sott'occhio la storia delle comunicazioni.</p></li>
+<li><p><strong>Foto e firma</strong> - eventuali foto del contatto e la firma digitale per i consensi.</p></li>
+</ul>
+<p>Morale: <strong>più è completa e corretta la scheda del contatto, più tutto il resto funziona bene</strong>. Vale la pena dedicarci un minuto in più al momento dell'inserimento.</p>
+<h3 id="il-tipo-di-contatto">Il tipo di contatto</h3>
+<p>A ogni contatto assegni un <strong>tipo</strong>: una categoria che decidi tu in base al tuo lavoro - per esempio <strong>Cliente</strong>, <strong>Rivenditore</strong>, <strong>Ristorante</strong>, <strong>Fornitore</strong>. Non è un'etichetta decorativa: serve a <strong>filtrare e raggruppare</strong> i contatti quando prepari una newsletter o un invio mirato ("scrivi a tutti i Rivenditori").</p>
+<p>Non sei obbligato a sceglierlo subito: <strong>se lasci il tipo non impostato, l'app gli assegna automaticamente il primo tipo della lista</strong>. Ma sceglierlo bene conta, perché è la leva con cui poi filtri e raggruppi. I tipi li definisci tu una volta sola: la prima volta che inserisci un contatto senza avere ancora dei tipi, l'app ti propone da sola una <strong>scelta guidata</strong> (la vedi nella sezione "La prima volta: scegli i tuoi tipi"), e in seguito li cambi quando vuoi da <strong>Altro -&gt; Parametri della App</strong>.</p>
+<h3 id="consenso-e-privacy">Consenso e privacy</h3>
+<p>Se mandi comunicazioni commerciali, il consenso conta. goKlient tiene traccia, per ogni contatto, del <strong>consenso all'invio email</strong>: chi non vuole ricevere comunicazioni può essere <strong>escluso dagli invii di gruppo</strong>, e da quel momento le newsletter lo saltano.</p>
+<p>È la tua rete di sicurezza per rispettare le scelte di chi non vuole essere contattato: il contatto resta in archivio, ma gli invii in massa non lo raggiungono.</p>
+<p>Se un contatto ha chiesto di non ricevere più le tue email (è stato "cancellato dalla Email-List"), goKlient lo tiene <strong>fuori da ogni gruppo di destinatari</strong>. Non devi fare niente: quando provi ad aggiungerlo a un gruppo - con l'icona della busta nella barra azioni del contatto (il cui nome per i lettori di schermo è "Aggiungi a gruppo di destinatari"), con la lente della lista o con la Selezione diretta dei Contatti - compare un avviso intitolato <strong>Email-List</strong>, che dice chi è stato lasciato fuori (al massimo otto nomi, poi "... e altri") e quanti contatti restano da inserire. Il contatto resta in archivio: lo ritrovi da <strong>Altre funzioni</strong> nella lista dei Contatti (la finestra "Scegli una opzione"), alla voce <strong>Privacy: Cancellati dalla mailing list</strong>.</p>
+<p>Puoi segnarlo anche a mano: nella scheda del contatto, nel riquadro <strong>Cancellato dalla Email-List</strong>, c'è una casella con la frase "Spunta se il contatto ha chiesto di non ricevere più email: resta fuori dagli invii." Spuntala e tocca <strong>Registra</strong>. Da quel momento il contatto resta fuori dagli invii a molti, e un avviso ti dice quanti contatti non sono stati considerati.</p>
+<h2 id="inserire-un-contatto-le-due-strade">Inserire un contatto: le due strade</h2>
+<p><em><strong>A mano per i casi singoli, in automatico quando sono tanti.</strong></em></p>
+<p>Per creare un contatto hai due vie, e si scelgono in base a quanti ne devi inserire e a cosa hai sottomano:</p>
+<p><strong>A mano</strong> - una scheda alla volta. È la via di questo capitolo: la usi quando incontri un cliente nuovo, al telefono o di persona, e vuoi registrarlo subito.</p>
+<p><strong>In automatico</strong> - quando i contatti sono molti o sono già scritti da qualche parte: li <strong>importi dalla rubrica</strong> del telefono, da un <strong>file</strong> (Excel/CSV, oppure <strong>.txt</strong> - comodo se l'elenco arriva da un altro database o da un'altra app), oppure - sul cellulare - <strong>fotografi un biglietto da visita</strong> e l'app ne ricava i dati da sola. Queste vie hanno un capitolo dedicato più avanti.</p>
+<blockquote>
+<p><strong>Su Android e tablet</strong> Tutte e tre le vie sono disponibili: rubrica del telefono, file e foto dal vivo del biglietto da visita.</p>
+<p class="n"><strong>Su PC Windows</strong> Niente rubrica - un PC non ne ha una di sistema. Restano l'import da <strong>file</strong> (Excel/CSV) e, per i biglietti da visita, la lettura di una <strong>foto già scattata</strong> (non dal vivo): vedi il Capitolo 6, sezione "Altre importazioni".</p>
+</blockquote>
+<p>Per l'inserimento a mano si parte dalla card <strong>"I tuoi contatti"</strong> nella Home (oppure dalla sezione <strong>Contatti</strong>), toccando il pulsante <strong>"+"</strong>. Si apre la prima delle due schermate che vediamo ora.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Telefono e tablet lavorano in coppia. Prendi il contatto <strong>al volo sul cellulare</strong> - bastano pochi dati, anche solo l'email - quando sei in giro o di fretta; poi <strong>rifinisci la scheda con calma sul tablet</strong>, più comodo per scrivere, dove gestisci anche eventi, proposte d'ordine e note. Grazie al cloud ritrovi tutto aggiornato su entrambi i dispositivi.</p>
+</blockquote>
+<h2 id="primo-passo-l-indirizzo-email">Primo passo: l'indirizzo email</h2>
+<p><em><strong>Una schermata, una domanda: qual è la sua email?</strong></em></p>
+<p>La prima schermata è volutamente spartana: ti chiede solo l'<strong>indirizzo email</strong> del nuovo contatto. È coerente con quanto detto prima - l'email è la chiave - e serve anche a un controllo intelligente: appena la digiti, goKlient <strong>verifica se quel contatto esiste già</strong>.</p>
+<p><img src="/manuale/img/m010.webp" width="1100" height="1497" alt="La schermata Nuovo Contatto: scrivi l&#39;email (la chiave) e scegli come proseguire" loading="lazy"></p>
+<p><em>La schermata Nuovo Contatto: scrivi l'email (la chiave) e scegli come proseguire</em></p>
+<p>Cosa puoi fare da qui:</p>
+<ul>
+<li><p><strong>Scrivi l'email e tocca "Continua"</strong> - è la via normale. Se l'email è nuova, l'app apre la scheda da compilare (la vediamo tra poco). Se invece appartiene a un contatto già in archivio, ti porta direttamente alla sua scheda, già piena: così non crei un doppione.</p></li>
+<li><p><strong>"Registra solo l'email"</strong> - quando hai fretta e l'unica cosa che sai è l'indirizzo. Il contatto nasce con la sola email; nome, telefono e il resto li aggiungi con calma più tardi.</p></li>
+<li><p><strong>"Firma digitale"</strong> - raccogli subito la firma del contatto (utile per i consensi), partendo dalla sua email.</p></li>
+<li><p><strong>Foto dal biglietto da visita</strong> (solo su telefono e tablet: su PC Windows questo riquadro non c'è proprio, vedi il riquadro sotto) - nel riquadro in basso trovi <strong>due</strong> azioni distinte: <strong>"Solo foto"</strong> scatta una foto e la <strong>allega</strong> al contatto come immagine; <strong>"Foto + lettura dati"</strong> apre subito la fotocamera, <strong>legge il biglietto</strong> e prepara la scheda al posto tuo (nome, azienda, telefono, email). In questo secondo caso la foto serve solo alla lettura e viene poi <strong>scartata</strong>: non resta tra le foto del contatto.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Quale scegliere, in fiera o in negoziazione con <strong>più clienti di fila</strong>: se hai <strong>qualche istante</strong> per ogni contatto, usa <strong>"Foto + lettura dati"</strong> - l'app legge da sola nome, azienda, telefono ed email, tu controlli e confermi in pochi tocchi, e la pagina è già pronta per il biglietto successivo. Se invece <strong>non hai nemmeno quel poco tempo</strong> - il cliente successivo è già lì che aspetta - tocca semplicemente <strong>"Solo foto"</strong>: raccogli il biglietto in un istante e <strong>rimandi l'inserimento dei dati a dopo</strong>, con calma, quando potrai leggerlo dalla foto senza fretta.</p>
+</blockquote>
+<p>Appena scrivi un'email valida, i tre pulsanti <strong>Continua</strong>, <strong>Firma digitale</strong> e <strong>Registra solo l'email</strong> compaiono sotto la casella, e la pagina scorre da sola per portarli in vista sopra la tastiera. Sul <strong>telefono in orizzontale</strong> stanno affiancati su una riga, ma solo se le tre scritte ci stanno per intero (a caratteri di sistema molto grandi restano impilati); in verticale, su tablet e su Windows restano sempre impilati a tutta larghezza.</p>
+<p><img src="/manuale/img/m011.webp" width="1100" height="508" alt="Nuovo contatto: i tre pulsanti dell&#39;email affiancati, telefono in orizzontale con la tastiera aperta" loading="lazy" class=l></p>
+<p><em>Nuovo contatto: i tre pulsanti dell'email affiancati, telefono in orizzontale con la tastiera aperta</em></p>
+<blockquote>
+<p><strong>Su Android e tablet</strong> Il riquadro foto/OCR è qui, in questa stessa schermata.</p>
+<p class="n"><strong>Su PC Windows</strong> Non c'è fotocamera su un PC fisso, quindi il riquadro non compare in questa schermata. Puoi comunque leggere un biglietto già <strong>fotografato con il telefono</strong> (o scansionato) da <strong>Altro -&gt; Gestione archivi -&gt; Importazione -&gt; Importa da biglietto da visita</strong>: qui si apre direttamente il selettore file, senza scatto dal vivo. Dettagli nel Capitolo 6.</p>
+</blockquote>
+<p>Dopo lo scatto con "Foto + lettura dati" l'app ti mostra le righe lette e il campo proposto per ciascuna: controlli, correggi se serve e confermi con <strong>"Crea Contatto"</strong>. Ogni campo (tranne Etichetta) può stare su <strong>una sola riga</strong>: l'app propone la più probabile e lascia le altre su "(Ignora)"; se assegni un campo già usato a un'altra riga, quella che lo aveva torna da sola su "(Ignora)". Le righe su "(Ignora)" non vengono salvate.</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> L'email è la chiave e <strong>non si cambia con leggerezza</strong>: una volta creato il contatto, modificarla significa toccare l'aggancio con email, eventi e proposte d'ordine già collegate. Scrivila con attenzione adesso.</p>
+<p class="n"><strong>Suggerimento</strong> Non sei obbligato a digitare tutto. Appena scrivi la <strong>chiocciola @</strong>, compare un elenco con i "finali" di indirizzo più comuni (@gmail.com, @hotmail.it...): toccane uno e l'email è completa. E la lista <strong>si restringe mentre digiti</strong> - basta la prima lettera dopo la @ ("f" lascia @fastweb.it, "g" @gmail.com). I finali che usi più spesso compaiono in cima.</p>
+</blockquote>
+<p><img src="/manuale/img/m012.webp" width="1080" height="700" alt="Digitata la @, l&#39;app propone i finali di indirizzo; scrivendo la prima lettera l&#39;elenco si filtra da solo (qui la &quot;g&quot; lascia solo @gmail.com)" loading="lazy" class=l></p>
+<p><em>Digitata la @, l'app propone i finali di indirizzo; scrivendo la prima lettera l'elenco si filtra da solo (qui la "g" lascia solo @gmail.com)</em></p>
+<h3 id="la-prima-volta-scegli-i-tuoi-tipi">La prima volta: scegli i tuoi tipi</h3>
+<p>Se non hai ancora nessun <strong>tipo di contatto</strong> - succede la prima volta che usi l'app - toccando <strong>"+"</strong> goKlient si ferma con un avviso: <strong>Prima una scelta</strong>. Ti spiega che per registrare un contatto servono i tipi di contatto (per esempio Cliente, Fornitore) e che non ne hai ancora definito nessuno. Tocca <strong>OK</strong> e si apre la pagina <strong>Scegli i tuoi tipi</strong>.</p>
+<p><img src="/manuale/img/m013.webp" width="1100" height="1417" alt="Scegli i tuoi tipi: un tocco crea insieme i tipi di contatto, i tipi di evento e le categorie prodotto" loading="lazy"></p>
+<p><em>Scegli i tuoi tipi: un tocco crea insieme i tipi di contatto, i tipi di evento e le categorie prodotto</em></p>
+<ul>
+<li><p><strong>Tipologie standard</strong> - la via più semplice: crea i tipi <strong>Cliente, Fornitore, Rivenditore, Grossista</strong> e le categorie prodotto <strong>A, B, C, D</strong>.</p></li>
+<li><p><strong>Un settore</strong> - dai prodotti della terra (Vino, Formaggi/Latticini, Olio / Food, Erboristeria...) ai mestieri che lavorano a domicilio o in bottega: <strong>Idraulici / Termoidraulici</strong>, <strong>Elettricisti / Impianti Elettrici</strong>, Falegnameria, Officina, Giardinaggio e molti altri (la lista scorre). Sotto il nome di ogni settore vedi i tipi di contatto che verranno creati: sono pensati per quel mestiere.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Idraulici ed elettricisti sono <strong>due settori distinti</strong>: ognuno ha i suoi tipi di contatto, le sue scadenze (la manutenzione della caldaia per l'idraulico, la verifica della messa a terra per l'elettricista) e le sue categorie di listino. Se fai entrambi i lavori, scegli quello prevalente e aggiungi i tipi che ti mancano da <strong>Altro -&gt; Parametri della App</strong>.</p>
+</blockquote>
+<p><img src="/manuale/img/m014.webp" width="1100" height="1417" alt="Scorrendo la lista: Idraulici ed Elettricisti sono due settori distinti, ognuno con i suoi tipi di contatto" loading="lazy"></p>
+<p><em>Scorrendo la lista: Idraulici ed Elettricisti sono due settori distinti, ognuno con i suoi tipi di contatto</em></p>
+<p>Basta <strong>un tocco</strong>: goKlient crea <strong>insieme</strong> i tipi di contatto, i tipi di evento e le categorie prodotto di quella scelta, e ti lascia sulla pagina Nuovo contatto, pronta per l'email. La tipologia è una sola per tutto l'archivio: la scelta riscrive <strong>sempre tutte e tre</strong> le liste, anche quelle che avevi già definito.</p>
+<p>Se in archivio ci sono già contatti, eventi o prodotti, prima di sostituire i tipi attuali l'app ti chiede conferma con la domanda <strong>Sostituire i tipi attuali?</strong> e i due pulsanti <strong>Sostituisci</strong> e <strong>Annulla</strong>. Con <strong>Annulla</strong> non cambia nulla e resti sull'elenco: puoi scegliere un'altra voce oppure uscire. Ad archivio vuoto l'app non chiede niente.</p>
+<p>Se tocchi <strong>Annulla</strong> (o il tasto Indietro) non viene creato nulla: un avviso (<strong>Prima servono i tipi di contatto</strong>) ti riporta alla pagina da cui sei venuto, e la scelta ti verrà riproposta la prossima volta.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Non c'è nulla di definitivo: i tipi li aggiungi, li rinomini o li cancelli quando vuoi da <strong>Altro -&gt; Parametri della App</strong> (Capitolo 6). La stessa scelta guidata compare, con lo stesso avviso, anche se provi a registrare un <strong>evento</strong> (Capitolo 3) o un <strong>prodotto</strong> (Capitolo 4) e mancano i tipi di evento o le categorie: è una scelta sola, che crea tutto insieme.</p>
+</blockquote>
+<p>Dopo Registra, in Nuovo contatto, la tastiera resta chiusa finché non tocchi di nuovo il campo Email. Nei nomi e cognomi l'app mette le maiuscole, ma una parola che ha già una maiuscola resta come l'hai scritta.</p>
+<h2 id="la-scheda-del-contatto">La scheda del contatto</h2>
+<p><em><strong>Qui prende forma: nome, recapiti, tipo, note. Il ritratto completo del tuo cliente.</strong></em></p>
+<p>Superato il primo passo, arrivi alla <strong>scheda del contatto</strong>: è la pagina dove vive tutto ciò che sai di quella persona o azienda. È organizzata in tre sezioni, ognuna con il suo titolo (<strong>Dati personali</strong>, <strong>Recapiti</strong>, <strong>Dettagli</strong>), più una barra in fondo con i comandi. In alto la pagina si intitola "Dettaglio contatto". La vediamo una sezione alla volta.</p>
+<h3 id="in-cima-l-email-e-la-matita">In cima: l'email e la matita</h3>
+<p>In cima alla scheda c'è una riga di comandi: a sinistra un <strong>pulsante tondo con la freccia "&lt;"</strong>, che esce dalla scheda: se hai modificato qualcosa l'app chiede "La pagina è stata modificata - Vuoi salvare i dati?", con Sì e No (Annulla, in fondo, scarta invece senza chiedere); al centro l'<strong>email del contatto</strong>; poi una piccola <strong>matita</strong>; a destra il pulsante <strong>"?"</strong> dell'aiuto. È la zona da cui correggere l'indirizzo - per esempio se ti sei accorto di un refuso. Toccando l'email (o la matita) si apre una finestrella intitolata <strong>"Nuovo indirizzo email"</strong> con l'indirizzo già scritto: lo modifichi e confermi con <strong>Applica</strong>, oppure lasci tutto com'è con <strong>Annulla</strong>.</p>
+<p>Trattandosi della chiave del contatto, la modifica è sorvegliata da due controlli automatici, pensati per non combinare guai:</p>
+<ul>
+<li><p><strong>Email già in uso</strong> - se il nuovo indirizzo appartiene già a un altro contatto, l'app blocca l'operazione: due contatti non possono condividere la stessa chiave.</p></li>
+<li><p><strong>Contatto con eventi</strong> - se al contatto sono già agganciati eventi (e quindi scadenze e proposte d'ordine), l'email <strong>non si può cambiare</strong>: l'app te lo dice e ti invita a <strong>cancellare prima gli eventi associati</strong>. È la stessa logica vista all'inizio: cambiare la chiave mentre ci sono dati appesi rischierebbe di scollegarli.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> In pratica: <strong>scrivi l'email giusta al primo colpo</strong>. Cambiarla dopo si può, ma solo finché il contatto è "vergine" - senza eventi né proposte d'ordine collegate.</p>
+</blockquote>
+<h3 id="sezione-dati-personali">Sezione Dati personali</h3>
+<p>I dati anagrafici di base: <strong>Nome</strong>, <strong>Cognome</strong>, <strong>Telefono</strong>, <strong>Azienda</strong>. Il <strong>Cognome</strong> porta un <strong>asterisco (*)</strong> che lo segnala come campo importante - è il nome con cui il contatto compare in liste e ricerche - quindi conviene compilarlo. Non è però bloccante: l'unico dato davvero indispensabile resta l'email, la chiave.</p>
+<p>Gli altri campi sono facoltativi, ma più ne riempi più la scheda ti sarà utile: il telefono per chiamare al volo, l'azienda per ritrovare tutti i referenti di una stessa ditta.</p>
+<h3 id="nomi-stranieri-i-caratteri-speciali">Nomi stranieri: i caratteri speciali</h3>
+<p>Un cliente si chiama <strong>Muller</strong> con la dieresi, l'azienda è una <strong>Societe</strong> con l'accento acuto, il referente croato ha una <strong>s</strong> con il segno sopra. Sono i <strong>caratteri speciali</strong>: lettere che sulla tastiera italiana non ci sono, ma che nei nomi e negli indirizzi esteri servono - e scrivere male il nome di un cliente non fa una bella impressione.</p>
+<p>Accanto ai campi di testo (Nome, Cognome, Azienda, e anche Città e Regione) trovi un pulsantino con due lettere accentate: <strong>au</strong>. Toccalo (clicca, su PC) e si apre il pannello <strong>Caratteri speciali</strong> - identico su telefono, tablet e Windows:</p>
+<ol type="1">
+<li><p>Scegli la <strong>lingua</strong>: Tedesco, Francese, Spagnolo o Croato/Sloveno.</p></li>
+<li><p>Tocca (clicca) il carattere che ti serve: viene <strong>inserito nel campo</strong> su cui stavi scrivendo, nel punto dove eri arrivato.</p></li>
+<li><p>Ripeti se ne servono altri, poi chiudi il pannello e continua a scrivere normalmente.</p></li>
+</ol>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Nel pannello c'è un pulsante <strong>(i)</strong> che spiega gli stessi passi, così li hai sottomano anche senza il manuale.</p>
+</blockquote>
+<p>Un esempio vero, passo per passo: hai un cliente che si chiama Muller, con la dieresi sulla u.</p>
+<ol type="1">
+<li><p>Nel campo <strong>Cognome</strong> scrivi "M", poi tocchi il pulsantino <strong>au</strong> accanto al campo.</p></li>
+<li><p>Si apre il pannello: la lingua <strong>Tedesco</strong> è già selezionata (è l'ultima usata). Tocchi <strong>ü</strong>: il carattere finisce nel campo, subito dopo la "M".</p></li>
+<li><p>Chiudi il pannello e completi a mano: <strong>"ller"</strong>. Risultato: <strong>"Müller"</strong>, scritto giusto al primo colpo.</p></li>
+</ol>
+<p><img src="/manuale/img/m015.webp" width="1100" height="1106" alt="Il pulsante caratteri speciali (au) accanto al campo Cognome apre la tastiera con le lettere accentate (qui il set Tedesco: a, o, u, ß)" loading="lazy"></p>
+<p><em>Il pulsante caratteri speciali (au) accanto al campo Cognome apre la tastiera con le lettere accentate (qui il set Tedesco: a, o, u, ß)</em></p>
+<p>Se scrivi spesso in una lingua straniera, puoi anche insegnare la lingua alla tastiera di sistema: è più rapido del pannello, ma il percorso cambia parecchio con il dispositivo.</p>
+<blockquote>
+<p><strong>Su Android e tablet</strong> Per cambiare lingua al volo: <strong>tieni premuta la barra spaziatrice</strong> (oppure tocca l'icona del <strong>globo</strong>) e scegli la tastiera. Con la tastiera estera attiva, <strong>tieni premuto</strong> un tasto (a, c, s, n...) per vederne le varianti accentate. Per aggiungerne una: <strong>Impostazioni del telefono -&gt; Sistema -&gt; Lingue e immissione -&gt; Tastiera su schermo -&gt; Gboard -&gt; Lingue -&gt; Aggiungi tastiera</strong> (le diciture cambiano con marca e versione).</p>
+<p class="n"><strong>Su PC Windows</strong> Usa la <strong>barra della lingua di Windows</strong> (accanto all'orologio, o <strong>tasto Windows + Barra spaziatrice</strong>) per passare da una lingua di tastiera all'altra. Per aggiungerne una: <strong>Impostazioni di Windows -&gt; Ora e lingua -&gt; Lingua e area geografica -&gt; Aggiungi una lingua</strong>.</p>
+</blockquote>
+<h3 id="sezione-recapiti">Sezione Recapiti</h3>
+<p>Qui stanno <strong>Città</strong>, <strong>Provincia</strong>, <strong>Regione</strong>, <strong>Nazione</strong> e <strong>Indirizzo</strong>. La Nazione è segnata "automatica": la scrive l'app da sola quando scegli la città. Il campo <strong>Città</strong> è il più intelligente della scheda: fa tutto da solo, sia per un comune italiano sia per una città estera.</p>
+<p>goKlient porta con se' una <strong>banca dati di oltre 40.000 città</strong> in otto paesi europei - <strong>Italia, Germania, Francia, Spagna, Regno Unito, Austria, Croazia, Slovenia</strong>. Inizi a digitare il nome (in qualunque di questi paesi) e l'app ti <strong>suggerisce le città</strong> che corrispondono; appena ne scegli una dall'elenco, <strong>Provincia, Regione e Nazione si compilano da sole</strong>. Dati corretti con un tocco solo, senza il rischio di sbagliare una sigla.</p>
+<p>Anche quando <strong>scrivi a mano</strong> Provincia e Regione, o quando i contatti arrivano da un file o da un biglietto da visita, l'app le porta alla <strong>forma del catalogo</strong>: per esempio "FVG" o "Friuli-Venezia Giulia" diventano "Friuli Venezia Giulia", e "TS" diventa "Trieste". Così una regione non compare due volte nella lente e filtrando per regione non lasci fuori nessuno. Quello che l'app non riconosce con certezza, e i contatti esteri, restano come li hai scritti. I contatti già presenti nell'archivio non vengono modificati.</p>
+<p>E se la città <strong>non è nell'elenco</strong> - un paesino piccolo, o un paese fuori dagli otto coperti? Non serve nessun pulsante: <strong>scrivi il nome e basta</strong>. Se dopo aver digitato non trova corrispondenze, l'app apre da sola una finestrella dove completi <strong>Provincia</strong>, <strong>Regione</strong> (facoltative) e <strong>Nazione</strong> (obbligatoria - qui è lei a doverla scrivere tu). Anche in questa finestrella trovi i pulsantini <strong>au</strong> dei caratteri speciali, utili per province e regioni dal nome straniero. Una volta salvata, quella città entra a far parte dei suggerimenti: la prossima volta che la scrivi, per te o per un altro contatto, te la propone come le altre.</p>
+<p><img src="/manuale/img/m016.webp" width="767" height="1500" alt="Città non trovata: la finestrella per completarla, con i pulsanti caratteri speciali su Provincia e Regione" loading="lazy"></p>
+<p><em>Città non trovata: la finestrella per completarla, con i pulsanti caratteri speciali su Provincia e Regione</em></p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Compilare bene città e regione non è pignoleria: è così che poi puoi dire "manda l'offerta a tutti i clienti del Veneto" (o della Baviera) con un filtro, invece di cercarli a uno a uno.</p>
+</blockquote>
+<h3 id="sezione-dettagli">Sezione Dettagli</h3>
+<p>L'area che lega il contatto al resto dell'app:</p>
+<ul>
+<li><p><strong>Registrato il / Ultimo contatto</strong> - le date, riempite in automatico: quando l'hai inserito e quando ci hai avuto a che fare l'ultima volta.</p></li>
+<li><p><strong>Tipo contatto</strong> - la categoria di cui abbiamo parlato. La scheda lo mostra con un asterisco, ma <strong>non è bloccante</strong>: se non scegli nulla, l'app assegna il primo tipo della lista. Conviene comunque sceglierlo dall'elenco a tendina per tenere i contatti ben categorizzati. I tipi, se non ci sono ancora, li crea la scelta guidata della prima volta (vedi sopra).</p></li>
+<li><p><strong>Etichetta</strong> - una parola o una frase breve (al massimo 150 caratteri), uguale per tutti i contatti dello stesso gruppo: per esempio "Fiera Bologna 2026". La usano la lente Etichetta della lista Contatti e la scelta dei destinatari delle email: scritta in modo diverso, gruppo diverso. Se ne scrivi una più lunga l'app ti avvisa e ti rimanda alla Nota del contatto.</p></li>
+<li><p><strong>Nota del contatto</strong> - il riquadro con il pulsante <strong>Apri</strong>, subito sotto l'Etichetta: gli appunti lunghi, i documenti, i collegamenti. Lo vedi solo nella scheda di un contatto già registrato. Sotto il titolo una riga ti dice com'è messa la nota: "Vuota: appunti, documenti, collegamenti" oppure, per esempio, "1.250 caratteri, 3 capitoli". Ne parliamo nella sezione che segue.</p></li>
+<li><p><strong>Codice fiscale / Partita IVA</strong> - scrivilo come ti viene: quando registri, l'app lo porta da sola in <strong>maiuscolo e senza spazi</strong>. Vale anche per i contatti che arrivano da biglietto da visita, da rubrica o da file. I contatti già in archivio cambiano al loro prossimo salvataggio.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> C'è un automatismo comodo per l'Etichetta. Se imposti una <strong>nota automatica</strong> in <strong>Altro -&gt; Parametri della App</strong>, goKlient la scrive da sola nell'Etichetta di ogni <strong>nuovo contatto</strong>. È un asso nella manica per gli eventi: prima di una fiera metti come nota automatica "Vinitaly 2026", registri i contatti al volo, e poi li <strong>ritrovi tutti insieme</strong> raggruppando o filtrando per quell'Etichetta.</p>
+</blockquote>
+<h3 id="la-nota-del-contatto">La Nota del contatto</h3>
+<p>L'Etichetta serve a raggruppare; per gli appunti veri c'è la <strong>Nota del contatto</strong>: una pagina intera, scorrevole, in testo semplice. Toccando <strong>Apri</strong> nel riquadro della scheda si apre la pagina "Nota del contatto", con sotto il titolo il nome del contatto. L'icona (i) in alto apre la guida della pagina.</p>
+<p><img src="/manuale/img/m017.webp" width="720" height="967" alt="La scheda del contatto: il campo Etichetta e, sotto, il riquadro della Nota del contatto" loading="lazy"></p>
+<p><em>La scheda del contatto: il campo Etichetta e, sotto, il riquadro della Nota del contatto</em></p>
+<p><img src="/manuale/img/m018.webp" width="720" height="1442" alt="La pagina Nota del contatto: indice dei capitoli, testo, contatore e pulsanti" loading="lazy"></p>
+<p><em>La pagina Nota del contatto: indice dei capitoli, testo, contatore e pulsanti</em></p>
+<ul>
+<li><p><strong>Capitoli</strong> - una riga che comincia con ## è il titolo di un capitolo. Il pulsante <strong>Nuovo capitolo</strong> lo inserisce per te, dopo la riga dove sei, e in testa alla pagina compare un indice: tocchi un capitolo e vai lì.</p></li>
+<li><p><strong>Lunghezza</strong> - fino a 20.000 caratteri, circa dieci pagine. Un contatore sotto il testo ti dice "N / 20.000 caratteri"; arrivato al tetto l'app te lo dice e non si scrive oltre: accorcia o togli una parte che non serve più.</p></li>
+<li><p><strong>Salvataggio</strong> - la nota si salva da sola quando esci dalla pagina; <strong>Salva</strong> la salva subito. Se il salvataggio non riesce il testo resta lì e puoi riprovare; se esci senza essere riuscito a salvare l'app ti chiede se uscire lo stesso e perdere le modifiche. Con il cloud acceso la nota passa agli altri dispositivi alla sincronizzazione.</p></li>
+</ul>
+<h3 id="collegare-un-documento-alla-nota">Collegare un documento alla nota</h3>
+<p>Un contratto, un disegno, una foto: goKlient <strong>non tiene il file</strong>, tiene solo il suo <strong>collegamento</strong>. Il documento resta dove sta (Google Drive, Google Foto, OneDrive, Dropbox) e nella nota finisce solo il suo indirizzo.</p>
+<ol type="1">
+<li><p>Nell'app dove tieni il documento tocca i tre puntini accanto al file e scegli <strong>Copia link</strong>. Se non lo vedi scegli <strong>Condividi</strong> e poi "Copia link" o "Crea link". Nell'elenco delle app di Condividi goKlient non c'è: serve proprio Copia link. Su PC apri il sito (o la cartella) di Drive, OneDrive o Dropbox, tasto destro sul file e Copia link.</p></li>
+<li><p>Torna in goKlient, apri la Nota del contatto e premi <strong>Incolla collegamento</strong>.</p></li>
+<li><p>L'app ti chiede il nome del documento (per esempio "Contratto firmato"): è quello che vedrai nell'elenco. Se lo lasci vuoto lo chiama "Documento" con un numero. Tocca <strong>Incolla</strong>.</p></li>
+</ol>
+<p>Per ritrovare i documenti premi <strong>Collegamenti</strong>: l'elenco numerato dice, per ciascuno, il nome e dove si trova (Google Drive, OneDrive, Dropbox). Con <strong>Apri</strong> lo apri, con <strong>Cancella</strong> togli il collegamento dalla nota: il documento resta dove si trova, si toglie solo l'indirizzo. Lo apre solo chi ha il permesso di aprire quel file.</p>
+<p><img src="/manuale/img/m019.webp" width="720" height="502" alt="L&#39;elenco Collegamenti: nome del documento, dove si trova, Apri e Cancella" loading="lazy" class=l></p>
+<p><em>L'elenco Collegamenti: nome del documento, dove si trova, Apri e Cancella</em></p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Una foto o un disegno che sta solo nella galleria del telefono non ha un link: salvalo prima su Google Drive o Google Foto. Se premi Incolla collegamento senza avere copiato niente, l'app te lo dice e ti mostra questa stessa guida.</p>
+<p class="n"><strong>Suggerimento</strong> Le note che scrivevi nel vecchio campo Note sono state copiate, una volta sola, nella Nota del contatto, senza toccare l'Etichetta. La nota passa agli altri dispositivi solo se anche l'app installata è aggiornata.</p>
+</blockquote>
+<h3 id="in-fondo-la-barra-dei-comandi">In fondo: la barra dei comandi</h3>
+<p>Una barra fissa in basso tiene i due comandi che contano: <strong>Annulla</strong> (a sinistra) per uscire senza salvare, e <strong>Registra</strong> (a destra) per <strong>salvare la scheda</strong>. Il pulsante Registra compare quando ci sono modifiche da salvare.</p>
+<p>Sul telefono può esserci anche <strong>"Mostra foto"</strong>, per rivedere le foto agganciate al contatto.</p>
+<h3 id="se-il-contatto-ha-gia-eventi">Se il contatto ha già eventi</h3>
+<p>Quando un contatto ha già degli <strong>eventi</strong> collegati, in fondo alla scheda compare un riepilogo: il <strong>numero di eventi associati</strong> e un pulsante <strong>Visualizza</strong>. Toccalo per aprire la lista degli eventi del contatto e navigarli - di lì raggiungi appuntamenti, scadenze e proposte d'ordine. Il conteggio comprende <strong>tutti</strong> gli eventi del contatto, anche quelli con la sola scadenza e senza proposta d'ordine.</p>
+<p><img src="/manuale/img/m020.webp" width="1080" height="470" alt="Per un contatto con eventi: il conteggio e il pulsante Visualizza, in fondo alla scheda" loading="lazy" class=l></p>
+<p><em>Per un contatto con eventi: il conteggio e il pulsante Visualizza, in fondo alla scheda</em></p>
+<p>È la prova concreta di quanto detto all'inizio: il contatto è il <strong>perno</strong>. Ed è anche il motivo per cui, su un contatto con eventi, l'email non si può più cambiare: ci sono già dati appesi a quella chiave.</p>
+<h3 id="la-firma-digitale-consenso-privacy">La firma digitale (consenso privacy)</h3>
+<p>goKlient ti permette di raccogliere la <strong>firma digitale</strong> del contatto direttamente sullo schermo - a dito o con un pennino. Non è un vezzo: serve a <strong>registrare il consenso privacy</strong>, la prova che il contatto ha letto l'informativa e autorizzato il trattamento dei suoi dati.</p>
+<p>Ci arrivi dal pulsante <strong>Firma digitale</strong> sulla schermata Nuovo Contatto (parte dall'email del contatto), oppure dall'elenco <strong>Contatti</strong>, aprendo la barra azioni di un contatto. Si apre una pagina dedicata con un <strong>riquadro per firmare</strong>.</p>
+<p>Nella pagina della firma:</p>
+<ul>
+<li><p><strong>Firma</strong> - scrivi la firma nel riquadro, a dito o con un pennino.</p></li>
+<li><p><strong>Privacy</strong> - apre l'informativa da far leggere al contatto prima che firmi.</p></li>
+<li><p><strong>X</strong> - pulisce il riquadro se vuoi rifare la firma.</p></li>
+<li><p><strong>Annulla</strong> - esce dalla pagina senza registrare la firma. Lo trovi solo su PC Windows; su telefono e tablet per uscire senza salvare usi la freccia indietro.</p></li>
+<li><p><strong>Salva</strong> - registra la firma. Compare appena tracci qualcosa. Al salvataggio goKlient memorizza l'<strong>immagine della firma</strong>, la <strong>data</strong> e segna il <strong>consenso come ricevuto</strong>.</p></li>
+</ul>
+<p>Da quel momento la firma resta agganciata al contatto: la puoi rivedere quando vuoi, ed è la tua prova di consenso in caso di necessità.</p>
+<p><img src="/manuale/img/m021.webp" width="1066" height="1500" alt="La pagina Firma digitale: firma nel riquadro, leggi la Privacy, poi Salva" loading="lazy"></p>
+<p><em>La pagina Firma digitale: firma nel riquadro, leggi la Privacy, poi Salva</em></p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Raccogliere la firma quando registri il contatto - per esempio in fiera, sul tablet - ti mette al riparo: il consenso è tracciato fin dal primo momento, con tanto di data.</p>
+</blockquote>
+<h2 id="salvare-correggere-ritrovare">Salvare, correggere, ritrovare</h2>
+<p><em><strong>Inserito una volta, ritrovato per sempre.</strong></em></p>
+<p>Mettiamo in fila i passi dell'inserimento a mano, dall'inizio alla fine:</p>
+<ol type="1">
+<li><p>Dalla Home (card "I tuoi contatti") o dalla sezione Contatti, tocca <strong>"+"</strong>.</p></li>
+<li><p>Scrivi l'<strong>email</strong> e tocca <strong>Continua</strong> (oppure "Registra solo l'email" se hai fretta).</p></li>
+<li><p>Compila la scheda: conviene almeno il <strong>Cognome</strong> (il nome con cui il contatto compare in elenco). Il <strong>Tipo Contatto</strong>, se non lo scegli, viene impostato al primo della lista.</p></li>
+<li><p>Tocca <strong>Registra</strong>. Il contatto è salvato e da subito disponibile in elenco.</p></li>
+</ol>
+<p>Da quel momento lo ritrovi nella sezione <strong>Contatti</strong>, lo cerchi con la lente, lo apri per aggiungere un evento, un prodotto o per scrivergli un'email. Ma questo - eventi, proposte d'ordine, invii - è il pane dei prossimi capitoli.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Cognome e Tipo Contatto compaiono con l'asterisco, ma <strong>non bloccano il salvataggio</strong> - il contatto è identificato dall'email. Compilarli bene resta una buona abitudine: il Cognome per ritrovarlo, il Tipo per raggrupparlo.</p>
+</blockquote>
+<p></p>
+<p><strong>goKlient</strong></p>
+<p><em>Vicino ai miei clienti</em></p>
+<p>Manuale d'uso</p>
+</main></body></html>

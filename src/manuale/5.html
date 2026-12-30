@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Le Email - Manuale goKlient</title><style>:root{color-scheme:light dark;--f:#fff;--t:#1c2b2b;--a:#0b6f69;--s:#eef6f5;--b:#cfe0de}
+@media(prefers-color-scheme:dark){:root{--f:#10191a;--t:#e6eeee;--a:#5fd0c6;--s:#1a2829;--b:#314344}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--f);color:var(--t);font:18px/1.6 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:20px 18px 64px}h1{font-size:1.7rem;line-height:1.2;color:var(--a);margin:.2em 0 .6em}h2{font-size:1.35rem;line-height:1.25;color:var(--a);margin:2em 0 .5em;scroll-margin-top:12px}h3{font-size:1.1rem;margin:1.6em 0 .3em}
+.k{font-size:.9rem;margin:0;opacity:.8}img{display:block;max-width:min(100%,420px);max-height:85vh;width:auto;height:auto;margin:1.2em auto .5em;border:1px solid var(--b);border-radius:12px}img.l{max-width:100%}
+nav{background:var(--s);border-radius:12px;padding:10px 16px}nav summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}nav ul{list-style:none;padding:0;margin:0}nav a{display:block;padding:10px 0;color:var(--a)}
+.t{overflow-x:auto}table{border-collapse:collapse;font-size:.95rem}td,th{border:1px solid var(--b);padding:8px;text-align:left;vertical-align:top}li{margin:.35em 0}li p{margin:0}.n{background:var(--s);border-left:4px solid var(--a);padding:10px 14px;border-radius:8px}</style></head><body><main>
+<p class="k">Manuale goKlient, capitolo 5</p><h1>Le Email</h1>
+<nav><details><summary>In questo capitolo</summary><ul><li><a href="#il-menu-email">Il menu Email</a></li><li><a href="#configurare-la-casella-di-posta">Configurare la casella di posta</a></li><li><a href="#inviare-un-email-passo-per-passo">Inviare un'email, passo per passo</a></li><li><a href="#cercare-nella-casella-di-posta">Cercare nella casella di posta</a></li><li><a href="#liste-gruppi-e-testi-predefiniti">Liste, gruppi e testi predefiniti</a></li><li><a href="#l-editor-di-testi">L'Editor di testi</a></li></ul></details></nav>
+<h2 id="il-menu-email">Il menu Email</h2>
+<p><em><strong>La posta dei tuoi clienti, tutta da un posto solo.</strong></em></p>
+<p>Tocca <strong>Email</strong> nella barra in basso e arrivi al <strong>menu della posta</strong>: cinque porte, una per ogni cosa che puoi fare con le email dei tuoi contatti.</p>
+<p><img src="/manuale/img/m046.webp" width="1100" height="1349" alt="Il menu Email: invio, configurazione casella, ricerca, liste (scorri per l&#39;Editor di testi)" loading="lazy"></p>
+<p><em>Il menu Email: invio, configurazione casella, ricerca, liste (scorri per l'Editor di testi)</em></p>
+<ul>
+<li><p><strong>Invia email</strong> - scrivi e spedisci una comunicazione ai tuoi contatti: scegli i destinatari, il tipo e il testo.</p></li>
+<li><p><strong>Configura casella</strong> - le credenziali della tua casella di posta: si impostano qui, una volta sola (vedi la sezione dedicata).</p></li>
+<li><p><strong>Cerca nella casella di posta</strong> - leggi le email che hai inviato o quelle che hai ricevuto, oppure controlla quelle dei tuoi contatti: scegli tu cosa cercare.</p></li>
+<li><p><strong>Liste e Gruppi</strong> - gestisci i gruppi di destinatari, i testi predefiniti e lo storico degli invii.</p></li>
+<li><p><strong>Lettere e modelli</strong> - l'Editor di testi: scrivi una lettera o prepara un modello da riusare. Le lettere sono anche a un tocco dalla Home, nella card "Le tue lettere"; con i dati di esempio, quelle del mestiere scelto stanno in cima all'elenco.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> La posta in goKlient parte <strong>già agganciata al contatto giusto</strong>: ogni invio resta nella storia del cliente, e i destinatari li peschi dai tuoi gruppi senza riscriverli ogni volta.</p>
+</blockquote>
+<h2 id="configurare-la-casella-di-posta">Configurare la casella di posta</h2>
+<p><em><strong>Scrivi il tuo indirizzo: al resto pensa l'app.</strong></em></p>
+<p>Prima di inviare, goKlient deve sapere <strong>da quale indirizzo</strong> spedire. La <strong>casella di posta</strong> è il tuo indirizzo email di sempre: si imposta una volta sola, dal menu Email alla voce <strong>Configura casella</strong> (se non l'hai ancora fatto, un avviso te lo ricorda quando provi a inviare o a cercare una email).</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Una casella di posta per account. Se usi goKlient su più apparecchi con lo stesso account, configura su tutti <strong>la stessa casella</strong>: l'elenco delle email inviate è uno solo e si condivide fra gli apparecchi, quindi con caselle diverse si mescolerebbero gli invii. La password della casella non va nel cloud: su ogni apparecchio nuovo l'app ti propone l'indirizzo già usato e ti chiede solo la password.</p>
+</blockquote>
+<p>La buona notizia: <strong>basta scrivere l'indirizzo</strong>. goKlient riconosce da solo il tuo fornitore di posta e prepara tutto:</p>
+<ul>
+<li><p><strong>Gmail, Outlook, Hotmail</strong> - l'accesso avviene in modo sicuro tramite Google o Microsoft: <strong>nessuna password</strong> da scrivere nell'app.</p></li>
+<li><p><strong>Gli altri fornitori</strong> (Aruba, Libero, TIM, Tiscali e molti altri, anche esteri) - l'app trova i server da sola: tu aggiungi solo la <strong>password della casella</strong>.</p></li>
+<li><p><strong>Indirizzi sul tuo dominio</strong> (es. info@tuaazienda.it) - anche qui, nella maggior parte dei casi, l'app capisce chi gestisce la tua posta e si configura da sola.</p></li>
+</ul>
+<p><img src="/manuale/img/m047.webp" width="1100" height="1349" alt="Configurazione della casella: basta l&#39;indirizzo (qui un account Gmail, riconosciuto in automatico)" loading="lazy"></p>
+<p><em>Configurazione della casella: basta l'indirizzo (qui un account Gmail, riconosciuto in automatico)</em></p>
+<p>Se hai già configurato la casella su un <strong>altro tuo dispositivo</strong>, goKlient la <strong>ritrova da solo</strong>: compila l'indirizzo (e l'eventuale mittente diverso, spiegato più sotto) e ti avvisa con un breve messaggio, per esempio "Account ... trovato: inserisci solo la password" (al posto dei puntini c'è il tuo indirizzo). Con Gmail e Outlook non c'è nessuna password da scrivere: basta salvare e autorizzare l'accesso al primo uso. La password, per sicurezza, <strong>non viaggia mai nel cloud</strong>: va scritta una volta su ogni dispositivo.</p>
+<p>Prova la casella prima di usarla con i clienti. Con <strong>Hotmail, Outlook e Gmail</strong> tocca <strong>Verifica casella</strong>: se serve si apre la pagina di accesso del servizio, poi goKlient ti manda una breve email di prova. Sotto il pulsante leggi l'esito.</p>
+<p>Con le <strong>altre caselle</strong>, che chiedono la password, tocca <strong>Verifica connessione</strong>: in pochi secondi sai se i dati sono giusti (server raggiunto e password corretta). Poi <strong>Registra</strong>, e l'invio è pronto.</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Per proteggere la tua posta, goKlient <strong>rifiuta una casella il cui certificato di sicurezza non è valido</strong> (per esempio scaduto o intestato a un altro server). Succede nell'invio, nella verifica della connessione, nell'email di prova e nella lettura della posta; in invio l'avviso è "Collegamento non sicuro", nella verifica della connessione "Connessione fallita" con il nome del server. In quel caso controlla porta e sicurezza in <strong>Email -&gt; Configura casella</strong> e, se l'avviso torna, chiedi al tuo fornitore di posta di sistemare il certificato.</p>
+<p class="n"><strong>Suggerimento</strong> Le email spedite da goKlient con questi fornitori compaiono anche nella cartella <strong>Posta inviata</strong> della tua casella, come se le avessi mandate dal tuo programma di posta.</p>
+</blockquote>
+<p>Per i casi rari in cui il fornitore non viene riconosciuto c'è l'interruttore <strong>Configura manualmente il server</strong>: inserisci server SMTP, porta e sicurezza (li trovi sul sito del tuo fornitore alla voce "parametri di posta"). Il pulsante <strong>(i)</strong> accanto all'interruttore ti guida con un esempio completo.</p>
+<p>Quando l'app non riconosce il fornitore te lo dice con l'avviso <strong>"Provider non riconosciuto"</strong>: ti ricorda quali funzionano da soli (Gmail, Outlook, i domini gestiti da Google o Microsoft e i principali fornitori italiani) e ti manda al pulsante <strong>(i)</strong> in alto, la guida con gli esempi. I dati del server li inserisci a mano, qui sotto.</p>
+<p>Se accedi con una casella (per esempio Gmail) ma vuoi che i destinatari vedano come mittente <strong>un altro indirizzo</strong>, per esempio quello della tua azienda, attiva l'interruttore <strong>Invio con un indirizzo mittente diverso</strong> e scrivi l'indirizzo nel campo <strong>Indirizzo mittente</strong>. Il pulsante <strong>(i)</strong> accanto all'interruttore ti spiega come funziona.</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Quell'indirizzo deve essere <strong>già autorizzato come mittente</strong> nelle impostazioni del tuo fornitore di posta (in Gmail: "Invia messaggi come"). Se non lo è, il fornitore lo ignora e chi riceve vede comunque l'indirizzo con cui hai fatto l'accesso. Se l'indirizzo mittente è uguale a quello dell'account, l'app disattiva da sola l'opzione, perché non serve.</p>
+</blockquote>
+<p>Il pulsante <strong>Registra</strong> compare solo quando c'è qualcosa da salvare. Quando lo tocchi, un breve messaggio ti conferma "Account di email registrato".</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Serve una connessione internet: senza rete la configurazione e la verifica non possono funzionare, e l'app te lo segnala.</p>
+<p class="n"><strong>Attenzione</strong> Le email inviate finiscono nello spam dei destinatari? Se spedisci da una casella sul <strong>tuo dominio</strong>, la consegna dipende dal dominio, non dall'app: chi lo gestisce deve pubblicare nel DNS i record <strong>SPF e DKIM</strong> del fornitore di posta (per Aruba: v=spf1 include:_spf.aruba.it ~all). È una configurazione gratuita, da fare una volta sola. Con Gmail e Outlook il problema non si pone.</p>
+<p class="n"><strong>Attenzione</strong> Negli archivi dimostrativi i contatti hanno indirizzi <strong>@demo.it</strong> non reali: servono solo per provare l'app. Per inviare davvero, configura la tua casella e usa contatti veri.</p>
+</blockquote>
+<h3 id="lettura-della-posta-facoltativa">Lettura della posta (facoltativa)</h3>
+<p>Questa sezione compare <strong>solo</strong> per una casella <strong>Gmail con l'accesso Google</strong>: con quell'accesso goKlient può <strong>solo inviare</strong>. Per <strong>leggere</strong> la posta di quella casella (cercarla, vedere le email che hai spedito, elaborare le risposte alla privacy) serve una <strong>"password per le app"</strong>, una password separata che crei tu nel tuo account Google e che vale solo per goKlient. È facoltativa: se non la crei, la casella resta solo invio e funziona come sempre.</p>
+<p><img src="/manuale/img/m048.webp" width="1100" height="779" alt="Configura casella, account Gmail: la scheda &quot;Lettura della posta (facoltativa)&quot;" loading="lazy" class=l></p>
+<p><em>Configura casella, account Gmail: la scheda "Lettura della posta (facoltativa)"</em></p>
+<p>Sotto l'indirizzo, per una casella Gmail con l'accesso Google compare una scheda a parte, intitolata proprio <strong>"Lettura della posta (facoltativa)"</strong>, col campo <strong>"Password per le app di Google"</strong> e la nota <strong>"Facoltativa: serve solo per leggere la posta da goKlient. Tocca qui per sapere come crearla"</strong>: toccandola si apre la guida con i passi.</p>
+<ol type="1">
+<li><p>Apri <strong>myaccount.google.com</strong> e accedi con la tua casella Gmail.</p></li>
+<li><p>Vai su <strong>Sicurezza</strong>: serve che la <strong>verifica in due passaggi</strong> sia attiva.</p></li>
+<li><p>Cerca <strong>"Password per le app"</strong> (nella casella di ricerca in alto).</p></li>
+<li><p>Scrivi un nome, per esempio <strong>goKlient</strong>, e tocca <strong>Crea</strong>.</p></li>
+<li><p>Copia le <strong>16 lettere</strong> che compaiono e incollale nel campo della casella in goKlient, poi tocca <strong>Registra</strong>.</p></li>
+</ol>
+<p>Finché il campo resta vuoto, la casella è "solo invio" e queste voci <strong>non compaiono</strong>:</p>
+<ul>
+<li><p><strong>Cerca nella casella di posta</strong> - sparisce dal menu Email.</p></li>
+<li><p><strong>Privacy: Elabora email ricevute</strong> - sparisce da <strong>Altro -&gt; Utilità</strong>.</p></li>
+<li><p><strong>Mostra email</strong> - il pulsante accanto ai destinatari, nello storico degli invii (vedi "Liste, gruppi e testi predefiniti" più avanti), non compare.</p></li>
+</ul>
+<p>Se raggiungi una di queste funzioni per un'altra strada mentre la casella è ancora solo invio, l'app non prova a leggere: mostra l'avviso <strong>"Lettura non disponibile"</strong>, che ripete dove mettere la password per le app.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Tutte le altre caselle leggono come sempre, senza bisogno di questa password: le caselle con l'accesso <strong>Microsoft</strong> (Outlook, Hotmail, Microsoft 365) e qualunque casella con <strong>password</strong> (Aruba, Libero, dominio aziendale...). Il limite riguarda solo Gmail con l'accesso Google.</p>
+</blockquote>
+<h2 id="inviare-un-email-passo-per-passo">Inviare un'email, passo per passo</h2>
+<p><em><strong>Poche scelte guidate e sei pronto a spedire.</strong></em></p>
+<p>È la schermata più ricca dell'app, ma è costruita per <strong>accompagnarti</strong>: tre riquadri numerati, uno sotto l'altro (due, se scegli Privacy). Rispondi alle domande - <strong>a chi, che tipo, con quale testo</strong> - e in fondo compare il pulsante per proseguire. Accanto a ogni passo c'è un pulsante <strong>(i)</strong> che spiega le opzioni.</p>
+<p><img src="/manuale/img/m049.webp" width="1100" height="1378" alt="Invio Email: i tre passi guidati (a chi, che tipo, dove scrivere) e il pulsante Prosegui" loading="lazy"></p>
+<p><em>Invio Email: i tre passi guidati (a chi, che tipo, dove scrivere) e il pulsante Prosegui</em></p>
+<h3 id="passo-1-a-chi-inviare">Passo 1 - A chi inviare</h3>
+<p>Scegli i destinatari in uno di quattro modi:</p>
+<ul>
+<li><p><strong>Lista destinatari</strong> - un gruppo di destinatari che hai preparato.</p></li>
+<li><p><strong>Gruppi da email inviate</strong> - riusi i destinatari di un invio precedente.</p></li>
+<li><p><strong>Selezione diretta</strong> - scegli i contatti a mano, uno per uno.</p></li>
+<li><p><strong>A me per test</strong> - invii a te stesso, per controllare come arriva l'email prima di spedirla ai clienti.</p></li>
+</ul>
+<p><img src="/manuale/img/m050.webp" width="692" height="1500" alt="Passo 1: i quattro modi per scegliere i destinatari" loading="lazy"></p>
+<p><em>Passo 1: i quattro modi per scegliere i destinatari</em></p>
+<p>Nella <strong>Selezione diretta</strong> la lista dei contatti non comprende chi ha chiesto di <strong>non ricevere più email</strong>, cioè chi si è cancellato dalla Email-List con il pulsante "Cancella iscrizione alle email" che sta in fondo alle email spedite da goKlient. Prima di mostrarti la lista l'app ti avvisa con "Contatti non considerati": elenca fino a trenta nomi, ciascuno con indirizzo e cognome, e conta gli altri ("... e altri 12"). Non devi fare nulla: serve solo a farti sapere chi, comunque, non riceverebbe l'email. L'elenco completo di chi si è cancellato lo vedi dai Contatti, con l'icona a tre righe ("Altre funzionalità") e la voce "Privacy: Cancellati dalla mailing list" (vedi il Capitolo 6).</p>
+<h3 id="passo-2-quale-tipo-di-email">Passo 2 - Quale tipo di email</h3>
+<p>Poi scegli che cosa stai mandando:</p>
+<ul>
+<li><p><strong>Privacy</strong> - la richiesta di consenso al trattamento dei dati.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Il testo della Privacy richiesto dalla norma è <strong>già pronto</strong> nell'app: lo esamini e lo correggi da <strong>Altro -&gt; Utilità</strong>, con <strong>"Privacy: personalizza la email"</strong> (l'oggetto e il corpo del messaggio) e <strong>"Privacy: allegato della email"</strong> (il documento Word allegato). I dati del titolare del trattamento non li scrivi a mano: l'app li prende da <strong>Altro -&gt; La mia azienda</strong> e li mette da sola nell'email e nell'allegato, al momento dell'invio. Nella pagina di personalizzazione i campi tra parentesi quadre (per esempio il nome dell'attività) sono quelli che l'app riempie.</p>
+</blockquote>
+<p>Se in <strong>La mia azienda</strong> manca qualche dato - partita IVA, indirizzo della sede, indirizzo email, nome o ragione sociale, nome e recapiti - prima dell'invio compare l'avviso <strong>Informativa non completa</strong>: ti elenca i dati che mancano, ti rimanda ad Altro -&gt; La mia azienda e ti chiede "Vuoi inviare lo stesso?", con <strong>Invia lo stesso</strong> e <strong>Annulla</strong>. Il consiglio è annullare, completare i dati e rimandare.</p>
+<h3 id="come-il-contatto-da-il-consenso">Come il contatto dà il consenso</h3>
+<p>In fondo all'email di Privacy trovi, sotto una riga, il collegamento rosso "prema qui per rispondere" (con la frase del consenso): il contatto lo tocca e gli si apre una risposta già scritta, con l'oggetto pronto; basta inviarla. Chi preferisce può rispondere a mano con "si", "va bene", "accetto" o "ok": l'app riconosce la risposta, ma solo se l'oggetto resta quello della tua email (con "Re:" davanti).</p>
+<p>Per leggere le risposte vai su <strong>Altro -&gt; Utilità</strong> e tocca <strong>"Privacy: Elabora email ricevute"</strong>: l'app cerca nella posta in arrivo e anche nella <strong>posta indesiderata</strong> (spam), dove le risposte dei clienti a volte finiscono. Se un contatto risponde più volte vale l'ultima risposta. Chi risponde "No" (o "non acconsento", "cancellatemi") viene segnato come <strong>cancellato dalla Email-List</strong>: da quel momento esce dagli invii di gruppo, come spiegato nel Capitolo 2. Al termine un avviso ti dice quante autorizzazioni e quante cancellazioni sono state elaborate e da quali indirizzi.</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Se provi a spedire l'informativa con l'allegato <strong>ancora quello predefinito</strong> - cioè senza i tuoi dati di titolare del trattamento - l'app te lo dice prima di inviare e ti lascia scegliere se annullare o spedire lo stesso. Non è un capriccio: un'informativa senza i dati di chi tratta i dati non serve a nulla.</p>
+</blockquote>
+<p>Questi due testi sono <strong>tuoi e viaggiano col cloud</strong>: li personalizzi una volta sola, su un dispositivo qualsiasi, e alla sincronizzazione successiva li ritrovi identici su tutti gli altri (Capitolo 7). Non devi rifare lo stesso lavoro sul telefono e sul tablet.</p>
+<ul>
+<li><p><strong>Email</strong> - una comunicazione normale.</p></li>
+<li><p><strong>Email + allegato</strong> - una comunicazione con un file allegato.</p></li>
+</ul>
+<h3 id="passo-3-oggetto-e-corpo">Passo 3 - Oggetto e corpo</h3>
+<p>Infine decidi <strong>da dove prendere il testo</strong>:</p>
+<ul>
+<li><p><strong>Apri in email predefinite</strong> - parti da un testo già pronto (un template salvato).</p></li>
+<li><p><strong>Apri in Template</strong> - scegli tra i modelli formattati.</p></li>
+<li><p><strong>Apri in Documenti</strong> - usa un documento che hai già.</p></li>
+<li><p><strong>Usa Editor di testi</strong> - scrivi da zero nell'editor.</p></li>
+</ul>
+<p>"<strong>Template</strong>" e "<strong>Documenti</strong>" sono in realtà due <strong>cartelle</strong> dell'app: con l'<strong>Editor di testi</strong> ci crei e salvi i tuoi testi - newsletter, lettere, documenti - in una delle due, e li riusi quando ti servono scegliendoli proprio da qui.</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> I file salvati in <strong>Template</strong> e <strong>Documenti</strong> <strong>NON</strong> rientrano nel backup del Database ("Data Base + foto + firme"): vanno salvati a parte con le voci dedicate di <strong>Altro -&gt; Gestione archivi -&gt; Esportazione</strong> ("Documento Word" o "File generico" dalla Template / dalla Documenti). Tienine conto quando fai le copie di sicurezza.</p>
+</blockquote>
+<p><img src="/manuale/img/m051.webp" width="692" height="1500" alt="Passo 3: da dove prendere oggetto e corpo dell&#39;email" loading="lazy"></p>
+<p><em>Passo 3: da dove prendere oggetto e corpo dell'email</em></p>
+<p>Fatte le scelte, in fondo compare <strong>Prosegui ›</strong>: ti porta a comporre/confermare l'oggetto e il corpo e poi a spedire.</p>
+<p>Se al Passo 2 hai scelto <strong>Privacy</strong>, le scelte sono solo due: il Passo 3 non compare, perché per la richiesta di consenso il testo e l'allegato sono già quelli pronti nell'app (li personalizzi da <strong>Altro -&gt; Utilità</strong>, come spiegato sopra; vedi anche il Capitolo 6). Non devi quindi scegliere da dove prenderli: ti bastano i primi due passi, e poi <strong>Prosegui</strong>.</p>
+<p>Nel testo puoi usare le <strong>etichette automatiche</strong> come <strong>%DATA%</strong> e <strong>%USER%</strong>: l'app le sostituisce al momento dell'invio. Le spieghiamo in dettaglio più avanti, nella sezione <strong>L'Editor di testi</strong>.</p>
+<h3 id="che-cosa-succede-mentre-l-email-parte">Che cosa succede mentre l'email parte</h3>
+<p>Quando scrivi a più persone, goKlient non manda un'unica email con tutti in copia: ne spedisce <strong>una separata a ciascun destinatario</strong>, una dopo l'altra, con una breve pausa di circa cinque secondi tra l'una e l'altra (i fornitori di posta non gradiscono le raffiche). Per questo un invio lungo richiede qualche minuto.</p>
+<p>Mentre l'invio è in corso compare la finestra <strong>"Invio email in corso"</strong>: una barra di avanzamento, la scritta "Invio 3 di 40 - ok 2, falliti 1", l'indirizzo che sta partendo in quel momento e, all'inizio, il "Tempo stimato" in minuti. Puoi toccare <strong>Annulla</strong> quando vuoi: l'invio si ferma e un avviso "Invio annullato" ti dice quante email sono partite e quante no. Se un'email non parte per un intoppo passeggero, l'app ci riprova una volta da sola dopo qualche secondo.</p>
+<p>Alla fine trovi uno di due avvisi: <strong>"Email inviate correttamente"</strong>, con il numero delle inviate, oppure un avviso che elenca gli indirizzi non raggiunti e ti chiede se riprovare solo con quelli (<strong>Riprova</strong>) o lasciar perdere (<strong>Chiudi</strong>). Se i destinatari sono più del limite prudente del tuo fornitore di posta (circa 400 per Gmail, 1000 per Microsoft, 300 per gli altri; 200 al giorno per le caselle TIM, cioè gli indirizzi tim.it, alice.it e tin.it), l'app te lo dice prima con l'avviso <strong>"Molti destinatari"</strong> e ti lascia scegliere se <strong>Prosegui</strong> o <strong>Annulla</strong>: oltre quel limite il fornitore potrebbe rifiutare gli invii o bloccare per un po' la casella.</p>
+<p>Il nome del <strong>mittente</strong> che il destinatario vede nella sua casella è la <strong>ragione sociale</strong> scritta in <strong>Altro -&gt; La mia azienda</strong> (Capitolo 9): se non l'hai compilata, compare il solo indirizzo email. Non c'è invece nessun nome di comodo per il destinatario: resta quello che mostra il suo programma di posta.</p>
+<h3 id="se-la-app-si-chiude-durante-un-invio">Se la app si chiude durante un invio</h3>
+<p>Il telefono può chiudere goKlient all'improvviso mentre un invio è in corso (poca memoria, un cambio di app). Al rientro, un avviso ti dice <strong>a che punto si era fermato</strong>:</p>
+<ul>
+<li><p><strong>"Invio non partito"</strong> - la app si è chiusa mentre aspettava <strong>l'accesso</strong> al tuo account di posta (il consenso Google o Microsoft), prima ancora di spedire: "NON è partita. Il [ora] la app aspettava l'accesso al tuo account di posta ed è stata chiusa dal telefono prima di poterla inviare. Riprova a inviarla." Non è partito niente: riprova con tranquillità.</p></li>
+<li><p><strong>"Invio da controllare"</strong> - la chiusura è arrivata mentre l'invio <strong>era in corso</strong>: "potrebbe non essere partita. Il [ora] la app è stata chiusa mentre la stava inviando. Guarda nella posta inviata: se non c'è, riprova a inviarla." Qui la app non può saperlo con certezza: controlla la cartella Posta inviata della tua casella prima di decidere se rispedire.</p></li>
+</ul>
+<h3 id="privacy-e-invii-di-gruppo">Privacy e invii di gruppo</h3>
+<p>Quando scrivi a più persone insieme la <strong>riservatezza è già tutelata</strong>: goKlient spedisce una email separata a ciascun destinatario, e nessuno vede gli indirizzi degli altri. La funzione <strong>A me per test</strong> resta la tua prova del nove prima di un invio importante.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Prepara una volta i <strong>gruppi di destinatari</strong> e i <strong>testi predefiniti</strong>: da lì in poi un invio è questione di tre tocchi. La cura sta tutta nel preparare bene i modelli.</p>
+</blockquote>
+<h2 id="cercare-nella-casella-di-posta">Cercare nella casella di posta</h2>
+<p><em><strong>Ritrovi un'email, inviata o ricevuta, in pochi tocchi.</strong></em></p>
+<p>Dal menu Email, <strong>Cerca nella casella di posta</strong> ti fa frugare tra i messaggi. Ogni volta che lo tocchi, goKlient ti chiede prima <strong>cosa vuoi cercare</strong> e poi ti mostra <strong>solo i campi che servono</strong> a quella ricerca: niente pagina piena di opzioni, solo quelle che ti interessano.</p>
+<p><img src="/manuale/img/m052.webp" width="1100" height="1417" alt="&quot;Cosa vuoi cercare?&quot;: tre strade, una per ogni modo di ritrovare una email" loading="lazy"></p>
+<p><em>"Cosa vuoi cercare?": tre strade, una per ogni modo di ritrovare una email</em></p>
+<ul>
+<li><p><strong>Le ultime email</strong> - le più recenti della casella, <strong>quante ne vuoi tu</strong>.</p></li>
+<li><p><strong>Cerca nel periodo</strong> - per date, per casella (inviate o ricevute) e per testo.</p></li>
+<li><p><strong>Email dei contatti</strong> - solo le email di chi è in archivio. Segna anche chi ha chiesto di non ricevere più email.</p></li>
+</ul>
+<p>Se ci ripensi, tocca <strong>Annulla</strong> (o il tasto Indietro): torni al menu, senza aver cercato nulla. La scelta ti viene riproposta <strong>ogni volta</strong> che tocchi la voce del menu.</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Per cercare serve la <strong>casella di posta configurata</strong> (vedi la sezione dedicata) e una connessione internet. Se la casella non è ancora configurata, l'app te lo dice subito, con la scelta <strong>Configura ora</strong>: la pagina con le tre strade compare dopo.</p>
+<p class="n"><strong>Attenzione</strong> Se la tua casella è <strong>Gmail con l'accesso Google</strong> e non hai ancora salvato la "password per le app", questa voce <strong>non compare</strong> nel menu Email: con quell'accesso si può solo inviare (vedi "Lettura della posta (facoltativa)" nella sezione precedente).</p>
+</blockquote>
+<h3 id="le-ultime-email">Le ultime email</h3>
+<p>Si apre la pagina <strong>Ricerca delle Email</strong> con due schede. In alto <strong>Quale casella di posta?</strong>: <strong>Inviate</strong> (le email che hai spedito) oppure <strong>Ricevute</strong> (quelle arrivate: è la scelta di partenza). La casella <strong>Cerca solo tra i contatti</strong> limita la lettura alle email di chi è già nel tuo archivio.</p>
+<p>Sotto, la scheda <strong>Le più recenti</strong>: scrivi <strong>quante email</strong> vuoi vedere (da 1 a 99; di serie è 1) e tocca <strong>Leggi ultime email</strong>. Le email trovate si aprono <strong>una alla volta</strong>: con <strong>Continua</strong> passi alla successiva, con <strong>Esci</strong> ti fermi.</p>
+<p><img src="/manuale/img/m053.webp" width="692" height="1500" alt="Le ultime email: la casella e, sotto, quante email leggere" loading="lazy"></p>
+<p><em>Le ultime email: la casella e, sotto, quante email leggere</em></p>
+<h3 id="cerca-nel-periodo">Cerca nel periodo</h3>
+<p>Stessa pagina, ma al posto di <strong>Le più recenti</strong> trovi la scheda <strong>Cerca nel periodo</strong>: la casella resta sempre in alto, sopra.</p>
+<p><img src="/manuale/img/m054.webp" width="1100" height="1180" alt="Cerca nel periodo: casella, date, dove cercare e testo" loading="lazy"></p>
+<p><em>Cerca nel periodo: casella, date, dove cercare e testo</em></p>
+<ul>
+<li><p><strong>Data iniziale</strong> e <strong>Data finale</strong> - il periodo da guardare (di serie, l'ultimo mese).</p></li>
+<li><p><strong>Dove cercare?</strong> - scegli dall'elenco: <strong>nel mittente</strong>, <strong>nell'oggetto</strong>, <strong>nel corpo della email</strong> oppure <strong>nei destinatari</strong>.</p></li>
+<li><p><strong>Testo da cercare</strong> - la parola o la frase da ritrovare.</p></li>
+</ul>
+<p>Poi <strong>Cerca tra le email</strong>: i risultati si aprono una alla volta, come per le ultime email.</p>
+<blockquote>
+<p><strong>Attenzione Dove cercare</strong> e <strong>Testo da cercare</strong> sono <strong>obbligatori</strong>: se ne manca uno, l'app ti avvisa ("Ricerca non valida") e ti dice cosa completare. Non si può cercare per le sole date.</p>
+</blockquote>
+<h3 id="email-dei-contatti">Email dei contatti</h3>
+<p>È la ricerca che prima stava in <strong>Altro -&gt; Utilità</strong> con il nome "Cerca email ricevute dai Contatti": ora è qui, insieme alle altre. Legge la posta <strong>ricevuta</strong> nel periodo che indichi e ti mostra solo le email di chi è in archivio tra i tuoi contatti.</p>
+<p><img src="/manuale/img/m055.webp" width="1100" height="773" alt="Email dei contatti: il periodo e il pulsante che avvia la ricerca (sta in cima alla scheda)" loading="lazy" class=l></p>
+<p><em>Email dei contatti: il periodo e il pulsante che avvia la ricerca (sta in cima alla scheda)</em></p>
+<p>Scegli <strong>Data iniziale</strong> e <strong>Data finale</strong> (di serie, l'ultimo mese) e tocca <strong>Cerca tra le email dei contatti</strong>: il pulsante sta <strong>sopra</strong> le due date. Qui non si sceglie la casella: si guarda sempre la posta ricevuta. Se la ricerca non trova nulla, un avviso ti dice "Nessun messaggio trovato"; se invece manca la connessione internet l'avviso è "Nessun collegamento", perché la posta non si può leggere sul server: controlla la rete e riprova.</p>
+<p>Quando chiudi un'email con <strong>Esci</strong> resti sulla pagina di ricerca, pronto per un'altra prova; con <strong>Continua</strong> passi alla successiva. Con Gmail la ricerca è rapida (in genere pochi secondi), ma se hai molte email può servire un momento: la rotella ti dice che l'app sta lavorando.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Questa ricerca <strong>segna anche le disiscrizioni</strong>: chi ha risposto con il pulsante <strong>"Cancella iscrizione alle email"</strong> (quello in fondo alle email spedite da goKlient) viene registrato come cancellato dalla lista, e un avviso "Cancellazioni dalla lista" te lo dice. Da quel momento le email di gruppo non lo raggiungono più. Le risposte alla tua richiesta di privacy, invece, le leggi da <strong>Altro -&gt; Utilità</strong> con la voce <strong>"Privacy: Elabora email ricevute"</strong> (vedi il Capitolo 6).</p>
+</blockquote>
+<p>Se la casella non si riesce a leggere compare l'avviso "Posta non letta": controlla la connessione e riprova fra poco; se succede ancora, verifica i dati in Email -&gt; Configura casella. Il dettaglio di una email lasciato aperto si chiude da solo dopo 60 minuti.</p>
+<h2 id="liste-gruppi-e-testi-predefiniti">Liste, gruppi e testi predefiniti</h2>
+<p><em><strong>Il magazzino della tua posta: destinatari pronti e testi riutilizzabili.</strong></em></p>
+<p>La voce <strong>Liste e Gruppi</strong> del menu raccoglie tre cose:</p>
+<p><img src="/manuale/img/m056.webp" width="692" height="1500" alt="Liste e Gruppi: gruppi destinatari, email predefinite, email inviate" loading="lazy"></p>
+<p><em>Liste e Gruppi: gruppi destinatari, email predefinite, email inviate</em></p>
+<ul>
+<li><p><strong>Gruppi destinatari delle email</strong> - gli insiemi di contatti a cui scrivi di solito ("clienti abituali", "contatti del Veneto"...). Li prepari una volta e li riusi a ogni invio.</p></li>
+<li><p><strong>Lista delle email predefinite</strong> - i <strong>testi pronti</strong>: presentazioni, conferme, auguri, offerte. Li crei, li modifichi, li cancelli.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Non parti da un foglio bianco: all'installazione trovi già due <strong>lettere pronte</strong> nella cartella Template - <strong>"Benvenuto nuovo cliente"</strong> e <strong>"Auguri Buone Feste"</strong> - buone per qualunque mestiere (con i dati di esempio le sostituiscono, con lo stesso nome, quelle del mestiere scelto, e tornano quando togli la demo), con la carta intestata che si compila con i dati della tua azienda e una fotografia. Appena apri per la prima volta la Lista delle email predefinite trovi anche una <strong>email di prova</strong>, "Test macrosostituzioni": si crea da sola in quel momento e ti fa vedere come lavorano le <strong>etichette automatiche</strong> <strong>%USER%</strong> e <strong>%DATA%</strong> (le spieghiamo più avanti, in <strong>Le etichette automatiche</strong>). I testi pensati per un <strong>mestiere preciso</strong> (vini, formaggi, olio, articoli sportivi, idraulici e altri ancora) arrivano invece solo se provi l'<strong>archivio dimostrativo</strong>: insieme ai contatti di prova ricevi le lettere e le email del mestiere che hai scelto. Servono da esempio, ma puoi anche <strong>usarle così come sono</strong>: scegli quella più vicina alla tua attività e adattala con i tuoi dati. Se ne hai modificata una, l'azzeramento dell'archivio dimostrativo non la cancella.</p>
+</blockquote>
+<ul>
+<li><p><strong>Lista delle email inviate</strong> - lo <strong>storico</strong>: cosa hai mandato e a chi.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> I gruppi di destinatari si costruiscono anche dai <strong>Contatti</strong>: con la lente selezioni i clienti che ti servono e li aggiungi a un gruppo (vedi il Capitolo 3). Qui invece li gestisci e li riusi.</p>
+</blockquote>
+<p><strong>Chi si è cancellato dalla Email-List</strong> resta tra i tuoi Contatti, ma non entra in un gruppo. Quando aggiungi dei contatti a un gruppo e tra loro c'è qualcuno cancellato, l'app te lo dice con l'avviso "Email-List": elenca fino a otto nomi con il loro indirizzo, conta gli altri e ti dice quanti contatti restano da inserire ("Restano 12 contatti da inserire"). Poi prosegue con quelli rimasti; se non ne resta nessuno, l'avviso te lo dice ("Non resta nessun contatto da inserire").</p>
+<h3 id="gruppi-destinatari-cosa-trovi-nella-pagina">Gruppi destinatari: cosa trovi nella pagina</h3>
+<p>Nella pagina dei gruppi i contatti di ogni gruppo aperto si vedono tutti in fila: scorre <strong>una sola lista</strong>, quella dei gruppi, senza piccole liste dentro la lista che trattengono il dito. Sul telefono Android a destra c'è una <strong>barra di scorrimento larga</strong>, che puoi trascinare per arrivare in fondo in un attimo anche con centinaia di destinatari.</p>
+<p>Aprendo <strong>Gruppi destinatari delle email</strong> vedi un gruppo per riga, con il <strong>Codice</strong>, il numero di <strong>Destinatari</strong>, la <strong>Descrizione</strong>, il pulsante <strong>Exp.Excel</strong> che esporta l'elenco in un foglio Excel e il cestino <strong>Canc.</strong>. Tocca il <strong>+</strong> a sinistra di un gruppo per vedere i contatti che contiene. Il pulsante <strong>Genera nuovo gruppo</strong> ne crea uno: scrivi un <strong>Codice</strong> (deve essere unico) e una <strong>Descrizione</strong>.</p>
+<p>Se selezioni una o più righe dentro un gruppo compare in basso la barra <strong>Selezionati</strong>, con tre comandi: <strong>Elimina</strong> toglie quei destinatari dal gruppo (i contatti restano nel tuo archivio: escono solo da quel gruppo, e l'app ti chiede conferma), <strong>Sposta</strong> li trasferisce in un altro gruppo, già esistente oppure nuovo, e <strong>Annulla</strong> toglie la selezione. Non si possono selezionare insieme righe di gruppi diversi. Cancellare un intero gruppo, con il cestino, chiede sempre conferma.</p>
+<h3 id="email-predefinite-e-email-inviate-cosa-trovi-nella-pagina">Email predefinite e email inviate: cosa trovi nella pagina</h3>
+<p>Nella <strong>Lista delle email predefinite</strong> trovi, per ogni testo pronto, il <strong>Codice</strong>, la <strong>Descrizione</strong>, l'<strong>Oggetto</strong> e il <strong>Corpo Email</strong>, con il cestino <strong>Canc.</strong> per cancellarlo.</p>
+<p>Nella <strong>Lista delle email inviate</strong> (lo storico degli invii) ogni riga è un testo che hai spedito: vedi la <strong>Descrizione</strong>, la data dell'<strong>Ultimo invio</strong>, quante volte l'hai mandato (<strong>N.Invii</strong>), a quanti contatti (<strong>N.Contatti</strong>) e il cestino <strong>Canc.</strong>. Il <strong>+</strong> a sinistra apre l'elenco dei <strong>Destinatari</strong>, con il pulsante <strong>"Visita contatto"</strong> per aprire la scheda di quel contatto e, accanto all'intestazione, il pulsante <strong>"Mostra email"</strong> per rivedere il testo spedito (con più invii mostra il primo riferimento e, al tocco, fa scegliere quale aprire). In basso il cursore dei caratteri ingrandisce o rimpicciolisce le scritte (vedi il Capitolo 6).</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> "Mostra email" legge la cartella Inviate sul server: con una casella <strong>Gmail solo invio</strong> (accesso Google senza password per le app) il pulsante non compare, anche se l'email risulta spedita nello storico.</p>
+</blockquote>
+<h2 id="l-editor-di-testi">L'Editor di testi</h2>
+<p><em><strong>Il tuo piccolo Word dentro l'app: perché un'email curata si vede.</strong></em></p>
+<p>Se hai già usato <strong>Word</strong>, <strong>Google Documenti</strong> o un programma simile, l'<strong>Editor di testi</strong> (lo chiameremo <strong>WP</strong>) non ti spiazzerà: è un piccolo elaboratore di testi <strong>dentro</strong> goKlient. Un foglio bianco dove scrivi, e mentre scrivi puoi <strong>renderlo bello da leggere</strong>: grassetto sulle parole importanti, colori, un titolo più grande, il tuo logo in testa - esattamente come in un documento vero.</p>
+<p>A cosa serve, in pratica? Un'email scritta al volo, tutta uguale, senza un minimo di cura, <strong>si vede</strong>: sembra un messaggio buttato lì. Un'email preparata nel WP invece assomiglia a una <strong>vera comunicazione aziendale</strong> - con il tuo logo, le parole chiave in evidenza, un aspetto curato - e questo si riflette su come i tuoi clienti percepiscono te e la tua attività. Più avanti in questa sezione trovi un <strong>esempio reale</strong> che mostra esattamente questo risultato.</p>
+<p>Il bello è che non riparti mai da un foglio bianco a ogni invio: nel WP prepari i tuoi <strong>modelli</strong> con calma, una volta sola, e poi li richiami in un tocco per ogni email (li ritrovi anche nel Passo 3 dell'invio, visto poco fa, come <strong>"Apri in Template"</strong>).</p>
+<p><img src="/manuale/img/m057.webp" width="692" height="1500" alt="L&#39;Editor di testi: il foglio di scrittura e la barra degli strumenti" loading="lazy"></p>
+<p><em>L'Editor di testi: il foglio di scrittura e la barra degli strumenti</em></p>
+<p>Se il testo contiene delle scritte fra i segni % (le macro), sopra il foglio compare la spiegazione: "Dove leggi una scritta fra i segni %, per esempio %USER/Cliente%, goKlient mette da solo il nome di ogni cliente quando spedisci la lettera.", con il pulsante <strong>Ho capito</strong>: dopo averlo toccato non compare più. Se la casella di posta è impostata, la spiegazione aggiunge che la lettera si spedisce con Invia; se manca, dice di impostarla prima. Sul telefono in orizzontale non compare. Le voci del menu sono in italiano: Immagine, Modifica immagine, Togli immagine, Collegamento, Incolla solo testo; sul telefono la voce Immagine sta nei tre puntini.</p>
+<h3 id="la-barra-degli-strumenti-due-toolbar-in-una">La barra degli strumenti: due toolbar in una</h3>
+<p>In fondo alla pagina c'è <strong>un'unica barra</strong> che però riunisce <strong>due toolbar affiancate</strong>, con compiti completamente diversi - vale la pena capirle bene, perché è da qui che passa tutto il lavoro nel WP:</p>
+<ul>
+<li><p><strong>La toolbar dei file</strong> (a sinistra, il menu <strong>Documento</strong>) - <strong>non tocca il testo</strong>: serve solo ad <strong>aprire e salvare</strong> i tuoi scritti, come il menu File di un programma di scrittura qualsiasi.</p></li>
+<li><p><strong>La toolbar di formattazione</strong> (a destra, integrata nell'editor) - questa invece agisce <strong>sul testo che stai scrivendo</strong>: font, dimensione, grassetto/corsivo/sottolineato, allineamento, e sotto <strong>(⋮)</strong> l'inserimento di link e immagini. È il pennello con cui dipingi il documento.</p></li>
+</ul>
+<p><img src="/manuale/img/m058.webp" width="1100" height="183" alt="La barra in basso: a sinistra la toolbar dei file, a destra quella di formattazione" loading="lazy" class=l></p>
+<p><em>La barra in basso: a sinistra la toolbar dei file, a destra quella di formattazione</em></p>
+<p>Su uno schermo stretto (telefono in verticale) la toolbar di <strong>formattazione</strong> sta a destra, fuori vista: <strong>scorri la barra verso sinistra</strong> per raggiungerla. Su schermo largo (telefono in orizzontale, tablet, o PC) compaiono <strong>entrambe insieme</strong>, senza bisogno di scorrere.</p>
+<p>L'Editor di testi lavora con il formato <strong>.docx</strong> (lo standard di Word): apri e salvi documenti e modelli in .docx, nelle due cartelle dell'app <strong>Documenti</strong> e <strong>Template</strong>. Così puoi preparare un testo al computer in Word e riusarlo qui, o viceversa.</p>
+<h3 id="la-toolbar-dei-file-il-menu-documento">La toolbar dei file: il menu Documento</h3>
+<p>Il menu <strong>Documento</strong> (in basso a sinistra, con la freccetta) raccoglie tutte le operazioni sui file:</p>
+<ul>
+<li><p><strong>Apri in Documenti</strong> - apre un .docx dalla cartella <strong>Documenti</strong>.</p></li>
+<li><p><strong>Apri in Template</strong> - apre un modello dalla cartella <strong>Template</strong>.</p></li>
+<li><p><strong>Salva in Documenti</strong> - salva il testo attuale nella cartella Documenti.</p></li>
+<li><p><strong>Salva in Template</strong> - salva il testo attuale come modello nella cartella Template.</p></li>
+<li><p><strong>Esci</strong> - chiude l'Editor di testi.</p></li>
+</ul>
+<p>Nella stessa barra può esserci anche il pulsante <strong>Invia</strong>, ma solo quando serve: compare se hai aperto l'Editor di testi dal <strong>Passo 3 dell'invio</strong> (per esempio con "Usa Editor di testi" o "Apri in Template"). Quando il testo è pronto lo tocchi per spedire quello che hai scritto. Se invece apri il WP dal menu Email con <strong>Lettere e modelli</strong>, o una lettera dalla Home, il pulsante <strong>Invia</strong> c'è solo se hai impostato la tua casella di posta: apre l'invio con la lettera già pronta, scegli i destinatari, tocchi Prosegui, scrivi l'oggetto e la rivedi un'ultima volta prima di spedirla. E se stai preparando l'allegato della <strong>Privacy</strong>, al suo posto trovi <strong>Salva Allegato</strong>.</p>
+<p>Due cartelle, una domanda semplice per scegliere: <strong>questo testo lo riaprirai tante volte come punto di partenza, o l'hai scritto per un'occasione precisa?</strong></p>
+<ul>
+<li><p><strong>Template</strong> - il raccoglitore dei tuoi "moduli prestampati": la newsletter mensile, la lettera di presentazione, l'offerta di stagione. Tutto ciò che riaprirai <strong>più e più volte</strong>, magari cambiando solo qualche riga, per generare ogni volta un nuovo invio.</p></li>
+<li><p><strong>Documenti</strong> - la cartella dei testi <strong>già scritti e finiti</strong>: un preventivo per un cliente specifico, la comunicazione di quel giorno. Cose che difficilmente riaprirai come base per qualcos'altro.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Un modo semplice per non sbagliarti: se un domani ti chiedi "da dove riparto per scrivere la prossima newsletter?", la risposta è sempre la stessa cartella - <strong>Template</strong>. Se invece ti chiedi "dov'è finito il preventivo che ho scritto martedì?", la risposta è <strong>Documenti</strong>.</p>
+<p class="n"><strong>Attenzione</strong> I file salvati in <strong>Template</strong> e <strong>Documenti</strong> <strong>NON</strong> rientrano nel backup del Database ("Data Base + foto + firme"): vanno salvati a parte con le voci dedicate di <strong>Altro -&gt; Gestione archivi -&gt; Esportazione</strong> ("Documento Word" o "File generico" dalla Template / dalla Documenti). Tienine conto quando fai le copie di sicurezza.</p>
+</blockquote>
+<h3 id="la-toolbar-di-formattazione-cosa-puoi-scrivere">La toolbar di formattazione: cosa puoi scrivere</h3>
+<p>Questa è la parte che dà <strong>vita</strong> al testo: i pulsanti per <strong>tutte le funzioni di formattazione</strong>, proprio come in un piccolo elaboratore di testi.</p>
+<ul>
+<li><p><strong>Formattazione del testo</strong> - grassetto, corsivo, sottolineato, barrato.</p></li>
+<li><p><strong>Carattere</strong> - tipo (famiglia), dimensione, colore del testo e colore di sfondo.</p></li>
+<li><p><strong>Elenchi</strong> - puntati e numerati.</p></li>
+<li><p><strong>Allineamento e rientri</strong> - allinei il testo (sinistra, centro, destra) e ne regoli i rientri.</p></li>
+<li><p><strong>Apice e pedice</strong> - per simboli, unità di misura, richiami.</p></li>
+<li><p><strong>Collegamenti ipertestuali</strong> - crei, modifichi o rimuovi i link.</p></li>
+<li><p><strong>Annulla / Ripristina</strong> - torni indietro o rifai le ultime modifiche.</p></li>
+</ul>
+<p>L'editor lavora in <strong>HTML</strong> (lo stesso linguaggio delle pagine web): il documento può contenere paragrafi formattati, <strong>immagini</strong>, <strong>tabelle</strong> ed elenchi - tutto ciò che serve a una comunicazione curata, non solo righe di testo semplice.</p>
+<p>Puoi mettere in testa al documento il tuo <strong>logo</strong>: lo definisci una volta in <strong>Altro -&gt; Parametri della App -&gt; Logo</strong>, e diventa la tua carta intestata in email e documenti - un solo passaggio, e da quel momento ogni testo che scrivi qui parte già con la tua immagine aziendale.</p>
+<h3 id="un-esempio-reale-passo-per-passo">Un esempio reale, passo per passo</h3>
+<p>Ecco un modello vero, con tutto quello che abbiamo appena visto messo al lavoro insieme:</p>
+<p><img src="/manuale/img/m059.webp" width="1100" height="1378" alt="Esempio nell&#39;Editor di testi: logo in testa, testo formattato e le etichette %DATA% e %USER%" loading="lazy"></p>
+<p><em>Esempio nell'Editor di testi: logo in testa, testo formattato e le etichette %DATA% e %USER%</em></p>
+<ul>
+<li><p><strong>Il logo</strong> in testa al documento (quello impostato una volta in <strong>Parametri della App</strong>, visto sopra): basta questo per dare subito un'aria da carta intestata, non da messaggio improvvisato.</p></li>
+<li><p><strong>Il nome dell'azienda e la dicitura sotto</strong> sono in grassetto e a colori: ottenuti con i pulsanti della <strong>toolbar di formattazione</strong> appena vista - nessuna magia, solo grassetto e colore del testo applicati con calma mentre si scriveva.</p></li>
+<li><p><strong>%DATA% e %USER%</strong> sono le <strong>etichette automatiche</strong> che spieghiamo subito qui sotto: nell'editor le vedi ancora scritte così, come testo - la sostituzione vera avviene solo <strong>al momento dell'invio</strong>, non prima.</p></li>
+</ul>
+<p>Il risultato: prepari questo modello <strong>una volta sola</strong>, lo salvi in Template (o tra le <strong>email predefinite</strong>), e da quel momento ogni destinatario riceve un'email con <strong>il suo nome</strong> e <strong>la data del giorno</strong> già corrette, ma con <strong>lo stesso aspetto curato per tutti</strong> - senza che tu debba riscrivere o correggere nulla a mano, invio dopo invio.</p>
+<h3 id="le-etichette-automatiche-data-e-user">Le etichette automatiche: %DATA% e %USER%</h3>
+<p>Nel corpo dei tuoi modelli puoi inserire delle <strong>etichette</strong> - parole speciali racchiuse tra simboli di percentuale - che l'app <strong>sostituisce da sola al momento dell'invio</strong>. Le scrivi qui, dentro il testo del modello, dove vuoi che compaia il dato.</p>
+<ul>
+<li><p><strong>%DATA%</strong> - viene rimpiazzata con la <strong>data di invio</strong>. La puoi scrivere in qualsiasi forma (%data%, %Data%, %DATA%): l'app non bada a maiuscole e minuscole. Così un modello come "Roma, %DATA%" riporta sempre la data del giorno, senza che tu la aggiorni a mano. <strong>Già attiva.</strong></p></li>
+<li><p><strong>%USER%</strong> - viene sostituita con il <strong>nominativo del destinatario</strong> (il Cognome e, se presente, anche il Nome): una riga come "Gentile %USER%," arriva al signor Rossi come "Gentile Mario Rossi,". Così ogni destinatario riceve un messaggio personalizzato, invece di un testo anonimo uguale per tutti. Se quel contatto non ha un nominativo, la riga che contiene il semplice %USER% viene tolta (per non lasciare un saluto a vuoto).</p></li>
+<li><p><strong>%USER/testo%</strong> - la stessa etichetta con un <strong>testo di riserva</strong>. Se il contatto ha un nominativo compare quello; se manca, al suo posto va il testo che scrivi dopo la barra. Esempio: "Gentile %USER/Cliente%," diventa "Gentile Mario Rossi," quando il nome c'è, oppure "Gentile Cliente," quando manca. È la forma consigliata per i saluti, così l'email è sempre corretta.</p></li>
+</ul>
+<p>A un gruppo l'app invia <strong>sempre una email individuale per ogni destinatario</strong>, anche se nel testo non usi %USER%: gli altri indirizzi <strong>non sono visibili</strong> (rispetto della privacy). Con %USER% in più ogni email porta il nome di chi la riceve. Se un indirizzo non è valido, sarà il tuo gestore di posta a inviarti un avviso di <strong>mancato recapito</strong> per quel solo contatto.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Scrivi le etichette <strong>esattamente</strong> così, con le due percentuali (%DATA%, %USER%, oppure %USER/testo%) e senza spazi all'interno, altrimenti l'app non le riconosce e le lascia nel testo. Tutto il resto lo formatti liberamente.</p>
+</blockquote>
+<p></p>
+<p><strong>goKlient</strong></p>
+<p><em>Vicino ai miei clienti</em></p>
+<p>Manuale d'uso</p>
+</main></body></html>

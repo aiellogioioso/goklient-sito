@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Concetti di base - Manuale goKlient</title><style>:root{color-scheme:light dark;--f:#fff;--t:#1c2b2b;--a:#0b6f69;--s:#eef6f5;--b:#cfe0de}
+@media(prefers-color-scheme:dark){:root{--f:#10191a;--t:#e6eeee;--a:#5fd0c6;--s:#1a2829;--b:#314344}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--f);color:var(--t);font:18px/1.6 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:20px 18px 64px}h1{font-size:1.7rem;line-height:1.2;color:var(--a);margin:.2em 0 .6em}h2{font-size:1.35rem;line-height:1.25;color:var(--a);margin:2em 0 .5em;scroll-margin-top:12px}h3{font-size:1.1rem;margin:1.6em 0 .3em}
+.k{font-size:.9rem;margin:0;opacity:.8}img{display:block;max-width:min(100%,420px);max-height:85vh;width:auto;height:auto;margin:1.2em auto .5em;border:1px solid var(--b);border-radius:12px}img.l{max-width:100%}
+nav{background:var(--s);border-radius:12px;padding:10px 16px}nav summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}nav ul{list-style:none;padding:0;margin:0}nav a{display:block;padding:10px 0;color:var(--a)}
+.t{overflow-x:auto}table{border-collapse:collapse;font-size:.95rem}td,th{border:1px solid var(--b);padding:8px;text-align:left;vertical-align:top}li{margin:.35em 0}li p{margin:0}.n{background:var(--s);border-left:4px solid var(--a);padding:10px 14px;border-radius:8px}</style></head><body><main>
+<p class="k">Manuale goKlient, capitolo 1</p><h1>Concetti di base</h1>
+<nav><details><summary>In questo capitolo</summary><ul><li><a href="#benvenuto-in-goklient">Benvenuto in goKlient</a></li><li><a href="#come-orientarsi-nelle-schermate">Come orientarsi nelle schermate</a></li><li><a href="#personalizzare-l-aspetto-tema-e-dimensione-del-testo">Personalizzare l'aspetto: tema e dimensione del testo</a></li><li><a href="#le-griglie-ordinare-e-raggruppare">Le griglie: ordinare e raggruppare</a></li><li><a href="#i-contatti">I Contatti</a></li><li><a href="#la-casella-di-posta">La Casella di posta</a></li><li><a href="#il-database-il-cuore-dei-tuoi-dati">Il Database: il cuore dei tuoi dati</a></li><li><a href="#il-listino-prodotti">Il Listino prodotti</a></li><li><a href="#i-gruppi-di-destinatari">I Gruppi di destinatari</a></li><li><a href="#i-template-testi-predefiniti">I Template (testi predefiniti)</a></li><li><a href="#le-cartelle-dell-app">Le cartelle dell'app</a></li><li><a href="#il-backup-e-il-ripristino">Il Backup e il ripristino</a></li><li><a href="#cose-da-fare-subito">Cose da fare subito</a></li></ul></details></nav>
+<h2 id="benvenuto-in-goklient">Benvenuto in goKlient</h2>
+<p><em><strong>Il tuo lavoro e i tuoi clienti, sempre a portata di mano.</strong></em></p>
+<p>goKlient nasce per una cosa sola: tenerti <strong>vicino ai tuoi clienti</strong>. Raccogli i loro contatti, ricordi cosa hai concordato, prepari le proposte d'ordine e mandi le email - tutto da un unico posto, senza saltare da un'app all'altra.</p>
+<p>È fatta per chi segue clienti e vendite da solo, in due o in tre: <strong>artigiani, piccoli produttori, negozi, agenti di commercio</strong>. Niente fronzoli da informatici. Se sai usare il telefono, sai usare goKlient.</p>
+<p>Gira su <strong>telefono</strong> e <strong>tablet Android</strong>, e non ti lascia a piedi quando manca la rete: lavori lo stesso, e i dati si rimettono in fila da soli appena torni online.</p>
+<p>Arriverà presto anche la versione per Windows: i riquadri "Su PC Windows" di questo manuale valgono da quel momento.</p>
+<p>Questo primo capitolo è la mappa: come è fatta l'app, come ci si muove e cosa vogliono dire le parole che incontrerai più spesso. I capitoli successivi entrano nel dettaglio, una funzione alla volta.</p>
+<h2 id="come-orientarsi-nelle-schermate">Come orientarsi nelle schermate</h2>
+<p><em><strong>Tre punti fermi, anche se su Windows cambiano posto.</strong></em></p>
+<p>Nell'app ci sono tre punti di riferimento sempre uguali nel loro ruolo: la barra del titolo (nelle pagine che ce l'hanno), la barra delle sezioni e il modo per tornare indietro. Il RUOLO è identico su telefono, tablet e PC Windows; la POSIZIONE sullo schermo no - questo capitolo li marca entrambi, voce per voce.</p>
+<p><img src="/manuale/img/m001.webp" width="1067" height="1500" alt="Le tre barre per muoverti, evidenziate sulla schermata Invio Email (esempio su telefono Android)" loading="lazy"></p>
+<p><em>Le tre barre per muoverti, evidenziate sulla schermata Invio Email (esempio su telefono Android)</em></p>
+<h3 id="barra-del-titolo-in-alto">Barra del titolo (in alto)</h3>
+<p>In molte pagine c'è in cima una <strong>barra colorata</strong> che ti dice <strong>dove sei</strong>: con il colore di serie è turchese nel tema chiaro e verde molto scuro nel tema scuro (se hai scelto un'altra tinta, la barra prende quel colore: vedi più avanti "Il colore dell'app"), e mostra il nome della pagina (per esempio "Invio Email"). Le pagine principali, come Home, Contatti e la scheda del contatto, non hanno questa barra: hanno una loro intestazione, con il titolo scritto in grande. Nella scheda del contatto, per tornare indietro, in alto a sinistra c'è un pulsante tondo con la freccia "‹": esce dalla scheda; se hai modificato qualcosa l'app chiede prima "La pagina è stata modificata - Vuoi salvare i dati?" (Annulla, invece, scarta senza chiedere).</p>
+<blockquote>
+<p><strong>Su Android e tablet</strong> Nelle pagine di dettaglio, a sinistra della barra del titolo compare la <strong>freccia indietro</strong>: un tocco e torni alla schermata precedente.</p>
+<p class="n"><strong>Su PC Windows</strong> La freccia per tornare indietro non è dentro la barra colorata ma appena sopra, nell'angolo in alto a sinistra della finestra (vedi la sezione "Tornare indietro" più sotto): un clic e torni alla schermata precedente.</p>
+</blockquote>
+<h3 id="barra-delle-sezioni">Barra delle sezioni</h3>
+<p>Cinque icone, sempre lì: è il tuo telecomando. Tocchi (o clicchi) un'icona e atterri nell'area giusta, da qualunque punto. L'icona della sezione in cui ti trovi resta <strong>evidenziata</strong>, così sai sempre dove sei.</p>
+<blockquote>
+<p><strong>Su Android e tablet</strong> La trovi <strong>in basso</strong>, sempre visibile.</p>
+<p class="n"><strong>Su PC Windows</strong> La trovi <strong>in alto</strong>, appena sotto la barra del titolo della finestra: stessa funzione, posizione diversa.</p>
+</blockquote>
+<ul>
+<li><p><strong>Home</strong> - il punto di partenza: riepilogo della tua attività e scorciatoie.</p></li>
+<li><p><strong>Contatti</strong> - l'elenco dei tuoi clienti, con ricerca e schede.</p></li>
+<li><p><strong>Email</strong> - la posta: invii, casella, liste e testi pronti.</p></li>
+<li><p><strong>Listino</strong> - il catalogo dei tuoi prodotti e i prezzi.</p></li>
+<li><p><strong>Altro</strong> - impostazioni, backup, utilità e funzioni avanzate.</p></li>
+</ul>
+<h3 id="tornare-indietro">Tornare indietro</h3>
+<blockquote>
+<p><strong>Su Android e tablet</strong> Il pulsante più importante è la <strong>freccia ‹</strong> del telefono (sotto lo schermo, fisica o a gesto secondo il modello): premila per <strong>tornare indietro o uscire da una funzione</strong>, funziona ovunque nell'app. Accanto trovi il pulsante Home del telefono e quello che mostra le app aperte - non riguardano goKlient.</p>
+<p class="n"><strong>Su PC Windows</strong> Usa la <strong>freccia ‹</strong> nell'angolo in alto a sinistra della finestra: è l'unico modo per tornare indietro, non essendoci pulsanti fisici come sul telefono. Compare solo quando ha senso, cioè quando c'è una pagina precedente a cui tornare.</p>
+<p class="n"><strong>Suggerimento</strong> Regola d'oro se non sai come tornare indietro: su telefono e tablet c'è sempre il <strong>‹ di Android in basso</strong>; su PC la stessa freccia è in alto a sinistra nella finestra. Funziona ovunque.</p>
+</blockquote>
+<h3 id="il-pulsante-aiuto">Il pulsante "?" (Aiuto)</h3>
+<p>Su molte pagine (Home, Contatti, Nuovo contatto, scheda del contatto, lista degli eventi, Impostazioni e altre) in alto a destra c'è un piccolo <strong>pulsante tondo con il punto interrogativo</strong>. Toccalo e si apre una finestra chiamata <strong>Aiuto</strong>: ti spiega in breve cosa puoi fare in quella pagina ("Funzionalità") e, dove serve, i "Problemi noti". La chiudi con il pulsante <strong>Chiudi</strong>. È l'aiuto più veloce: ce l'hai sottomano senza aprire il manuale.</p>
+<h3 id="la-schermata-home-a-colpo-d-occhio">La schermata Home a colpo d'occhio</h3>
+<p>La Home è il tuo cruscotto. Oltre alle scorciatoie, ci trovi:</p>
+<ul>
+<li><p><strong>I tre riquadri con i numeri</strong> - in cima alla Home: Contatti, Eventi e Prodotti, con quanti ne hai. Toccane uno e vedi gli ultimi inseriti. Con il telefono o il tablet coricati i riquadri si nascondono, per lasciare posto alle card.</p></li>
+<li><p><strong>Il pulsante (i)</strong> - apre la finestra con la versione, la descrizione dell'app, i crediti e le licenze (i dati delle città sono di GeoNames), l'elenco dei componenti di terze parti e la <strong>tabella delle funzioni</strong>: la riga di presentazione dice "Gestione contatti, email, scadenze, prodotti, preventivi e newsletter - archivi in cloud raggiungibili da tutti i dispositivi dell'utente.", poi una riga per area, in quest'ordine: Contatti, Email, Scadenziario, Eventi, Preventivi, Prodotti, Selezione, Rubrica, Biglietti da visita, Foto, File (la colonna Area è larga quanto la parola più lunga: "Scadenziario" non si spezza più su due righe). Per Eventi la riga dice "lista dei prodotti richiesti"; per Prodotti "Il prezzo ufficiale è il riferimento nei preventivi; puoi applicare sconti per singolo preventivo."; per Preventivi "Creazione + PDF + invio per email", e il tocco sul pulsante "i" di quella riga apre:</p></li>
+<li><p><strong>Lo spazio nel cloud</strong> - nella stessa finestra, solo se usi dati tuoi, la sincronizzazione cloud è accesa e c'è la rete, compare dopo un istante una riga come "Il tuo archivio nel cloud: 22.829 righe, 20,0 MB di dati.": è il peso dei dati dell'archivio nel cloud, non lo spazio occupato sul dispositivo.</p></li>
+</ul>
+<blockquote>
+<p><em>Componi il preventivo per un contatto scegliendo i prodotti dal listino. Ogni riga include: prodotto, quantità, prezzo e sconto. Lo sconto è calcolato rispetto al listino ufficiale e mostrato in percentuale. Il preventivo diventa un PDF con il logo e i dati della tua azienda; il numero (per esempio 2026/011) lo assegna il cloud. Lo invii per email al contatto direttamente dalla app. Il quadratino con la P accanto al contatto conta i suoi preventivi e ne mostra lo stato: bozza, da inviare, inviato.</em></p>
+</blockquote>
+<p><img src="/manuale/img/m002.webp" width="692" height="1500" alt="Il pannello Informazioni: l&#39;intestazione e le prime aree della tabella, nell&#39;ordine nuovo" loading="lazy"></p>
+<p><em>Il pannello Informazioni: l'intestazione e le prime aree della tabella, nell'ordine nuovo</em></p>
+<p><img src="/manuale/img/m003.webp" width="692" height="1500" alt="Il pannello Informazioni: il resto della tabella, con le righe di presentazione di Eventi, Preventivi e Prodotti" loading="lazy"></p>
+<p><em>Il pannello Informazioni: il resto della tabella, con le righe di presentazione di Eventi, Preventivi e Prodotti</em></p>
+<p><img src="/manuale/img/m004.webp" width="692" height="1500" alt="Il popup &quot;i&quot; della riga Preventivi, con il testo completo" loading="lazy"></p>
+<p><em>Il popup "i" della riga Preventivi, con il testo completo</em></p>
+<ul>
+<li><p><strong>Le card</strong> - le scorciatoie alle aree più usate, tutte con lo stesso stile a vetro e un solo colore di accento: "I tuoi contatti", "I tuoi prodotti", "Le tue lettere", "Le tue email", "Gestisci foto" e "Manuale". Ognuna ha il pulsante "Apri -&gt;" e, per contatti, prodotti, lettere ed email, anche un "+" per creare al volo un elemento nuovo. "Le tue lettere" ("Modelli pronti da adattare e mandare ai clienti") apre l'elenco "Quale lettera vuoi aprire?"; il suo "+" apre un foglio vuoto per scriverne una nuova (Capitolo 5).</p></li>
+<li><p><strong>Le notifiche scadenze</strong> - quando hai impegni scaduti o in scadenza, sotto l'intestazione compare una striscia con un pallino, i numeri (per esempio "93 scadute . 16 in scadenza") e, a destra, "Vedi". È rossa se c'è qualcosa di già scaduto, ambra se ci sono solo scadenze vicine. Toccala e si apre il riquadro "Notifiche scadenze", con l'elenco degli eventi scaduti e di quelli in scadenza: con "Apri scadenziario" vai dritto allo Scadenziario, con "Chiudi" torni alla Home. I dettagli sono nel Capitolo 6.</p></li>
+<li><p><strong>La riga della versione</strong> - in alto a sinistra, per esempio "Release 4.3.46 - 25/09/26 (14:50 D)": dice quale versione di goKlient hai installata e quando è stata preparata. Se chiedi assistenza, cita sempre questa riga.</p></li>
+<li><p><strong>La sincronizzazione</strong> - mentre goKlient allinea i dati con il cloud, al posto del motto "Vicino ai miei clienti" compare una piccola rotella con la scritta "Sincronizzazione con il cloud..." (oppure "Cloud:" e il passo in corso). Sul telefono coricato la riga sta accanto al marchio. Finita la sincronizzazione ricompare il motto, nello stesso punto: le schede della Home non si spostano. La rotella compare anche quando la sincronizzazione parte da sola.</p></li>
+</ul>
+<p><img src="/manuale/img/m005.webp" width="692" height="1500" alt="La schermata Home" loading="lazy"></p>
+<p><em>La schermata Home</em></p>
+<h3 id="gli-avvisi-all-apertura">Gli avvisi all'apertura</h3>
+<p>Quando apri goKlient, l'app può avere qualcosa da dirti: per esempio che la sincronizzazione con il cloud è spenta ("Sincronizzazione cloud spenta", con i pulsanti <strong>Attiva</strong> e <strong>Lascia spenta</strong>), oppure che l'ultima volta si è chiusa in modo anomalo ("Chiusura anomala rilevata"). Se l'archivio è vuoto, ti propone anche di provare l'app con una dimostrazione (la trovi spiegata in "Cose da fare subito", in fondo a questo capitolo). Non ti arrivano tutti insieme: compaiono <strong>uno alla volta</strong>, e il successivo solo dopo che hai risposto al precedente.</p>
+<p>Se scegli <strong>Attiva</strong>, un secondo avviso ti chiede "Recuperare le modifiche?": con "Sì, rimanda tutto" i dati già presenti vengono mandati al cloud, con "No, solo da ora in poi" si parte da adesso.</p>
+<h3 id="se-qualcosa-non-va">Se qualcosa non va</h3>
+<p>Se l'app si è chiusa male o ha trovato un guaio, in Home compare un riquadro <strong>C'è un problema</strong> con tre pulsanti: <strong>Azzera messaggio</strong> (toglie il riquadro, quando non serve più), <strong>Leggi messaggio</strong> (ti mostra cosa è successo) e <strong>Segnala via email</strong> (prepara la segnalazione in una email da inviare). Se l'archivio dei dati non si riesce a leggere, il riquadro dice <strong>Non riesco a leggere l'archivio</strong>: i numeri della Home, in quel caso, non sono attendibili. Chiudi e riapri l'app; se il problema resta, tocca il riquadro e usa "Ripristina dal cloud".</p>
+<h2 id="personalizzare-l-aspetto-tema-e-dimensione-del-testo">Personalizzare l'aspetto: tema e dimensione del testo</h2>
+<p><em><strong>L'app si adatta a te, non il contrario.</strong></em></p>
+<p>Il tema chiaro o scuro lo decidi nelle impostazioni del telefono (o di Windows) e goKlient lo segue da sola, così appare sempre come sei abituato a vedere le altre app. Anche la dimensione dei caratteri di sistema viene rispettata. In più, dentro l'app scegli due cose: la grandezza del testo delle liste, con un cursore, e il colore dell'app.</p>
+<h3 id="tema-chiaro-e-tema-scuro">Tema chiaro e tema scuro</h3>
+<p>Il <strong>tema chiaro</strong> ha sfondo chiaro e testo scuro: perfetto con molta luce. Il <strong>tema scuro</strong> rovescia tutto - sfondo scuro, testo chiaro - riposa gli occhi la sera e su molti telefoni risparmia batteria. goKlient è pensata per essere bella e leggibile in entrambi, su qualunque dispositivo.</p>
+<p><img src="/manuale/img/m005.webp" width="692" height="1500" alt="Tema chiaro" loading="lazy"> <img src="/manuale/img/m006.webp" width="692" height="1500" alt="Tema scuro" loading="lazy"></p>
+<p><em>Tema chiaro Tema scuro</em></p>
+<blockquote>
+<p><strong>Su Android e tablet</strong> Lo cambi da: <strong>Impostazioni del telefono -&gt; Schermo</strong>, poi scegli <strong>Chiaro</strong> o <strong>Scuro</strong>. Più veloce ancora: scorri dall'alto e tocca l'icona <strong>Modo scuro</strong> nella tendina rapida.</p>
+<p class="n"><strong>Su PC Windows</strong> Lo cambi da: <strong>Impostazioni di Windows -&gt; Personalizzazione -&gt; Colori</strong>, alla voce <strong>Scegli la modalità</strong> selezioni <strong>Chiaro</strong> o <strong>Scuro</strong>.</p>
+<p class="n"><strong>Suggerimento</strong> Appena cambi il tema nel sistema, goKlient lo segue all'istante: non serve riavviarla.</p>
+</blockquote>
+<h3 id="la-dimensione-del-testo">La dimensione del testo</h3>
+<p>Testi troppo piccoli? Ingrandiscili. goKlient rispetta la <strong>dimensione del carattere</strong> del dispositivo e ridisegna le schermate di conseguenza, <strong>senza tagliare le scritte</strong>. Chi ha bisogno di caratteri grandi lavora comodo, su telefono come su PC.</p>
+<blockquote>
+<p><strong>Su Android e tablet</strong> La regoli da: <strong>Impostazioni del telefono -&gt; Schermo -&gt; Dimensione e stile carattere</strong>, spostando il cursore <strong>Dimensione carattere</strong>. Alcuni telefoni hanno anche <strong>Dimensione schermo</strong>, che ingrandisce un po' tutto.</p>
+<p class="n"><strong>Su PC Windows</strong> La regoli da: <strong>Impostazioni di Windows -&gt; Accessibilità -&gt; Dimensioni testo</strong>, spostando il cursore. goKlient legge lo stesso valore usato dalle altre app di sistema.</p>
+<p class="n"><strong>Suggerimento</strong> Se cambi queste impostazioni di sistema mentre goKlient è aperta, può comparire l'avviso <strong>"Impostazioni di visualizzazione cambiate"</strong>: "Le impostazioni di visualizzazione sono cambiate. Per evitare selezioni imprecise, si consiglia di riavviare la app." <strong>Riavvia</strong> la chiude e riapre da sola; <strong>Più tardi</strong> rimanda. L'app aspetta che tu sia tornato sullo schermo da almeno 2 secondi prima di deciderlo, così non ti propone più un riavvio inutile appena rientri da un popup esterno (per esempio il consenso di Google per l'email, Capitolo 5).</p>
+</blockquote>
+<p><strong>In più, dentro l'app: il cursore del testo.</strong> Lo trovi in fondo alla lista dei Contatti (nella barra in basso) e in altre liste: il Listino, la lista degli eventi, la lista delle Scadenze (dentro lo Scadenziario), le email inviate e l'elenco "Tutti gli eventi". Ha una "A" piccola a sinistra, una "A" grande a destra e, accanto, la percentuale (per esempio 100%). Trascinalo verso destra per ingrandire, verso sinistra per rimpicciolire: da 80% a 160%. Ogni pagina si ricorda la sua misura, quindi lo regoli una volta sola.</p>
+<h3 id="il-colore-dell-app">Il colore dell'app</h3>
+<p>Il colore, invece, è una scelta che fai sempre <strong>dentro</strong> goKlient: da <strong>Altro -&gt; Aspetto della app</strong> scegli la tinta con cui l'app si presenta. Si apre un elenco con tre voci: <strong>Blu Cobalto</strong>, <strong>Turchese</strong> (quella di serie) e <strong>Verde Vigna</strong>; la tinta in uso è segnata con una spunta. Vale solo sul dispositivo che stai usando.</p>
+<p>Dopo la scelta compare l'avviso "Tema 'Blu Cobalto' salvato. Per applicarlo l'app deve riavviarsi." (col nome della tinta scelta), con due pulsanti: <strong>Riavvia ora</strong> e <strong>Più tardi</strong>. Con Riavvia ora l'app si chiude e si riapre da sola con i colori nuovi; con Più tardi la tinta si applicherà alla prossima apertura. I dettagli nel Capitolo 6.</p>
+<h2 id="le-griglie-ordinare-e-raggruppare">Le griglie: ordinare e raggruppare</h2>
+<p><em><strong>Tante righe? Le metti in riga tu, con un tocco.</strong></em></p>
+<p>In <strong>Contatti</strong> e nel <strong>Listino</strong> i tuoi dati vivono in una griglia - una tabella con le colonne. Ma non è solo da guardare: ci puoi lavorare sopra, e con due gesti la pieghi come vuoi.</p>
+<p><img src="/manuale/img/m007.webp" width="1067" height="1500" alt="La griglia dei Contatti: ordina toccando un&#39;intestazione, raggruppa trascinando un titolo nella fascia in alto" loading="lazy"></p>
+<p><em>La griglia dei Contatti: ordina toccando un'intestazione, raggruppa trascinando un titolo nella fascia in alto</em></p>
+<h3 id="ordinare-le-righe">Ordinare le righe</h3>
+<p>Tocca l'<strong>intestazione di una colonna</strong> - per esempio Cognome - e le righe si rimettono in fila per quel valore. Tocchi di nuovo la stessa intestazione e l'ordine si inverte (da A-Z a Z-A).</p>
+<h3 id="raggruppare-per-una-colonna">Raggruppare per una colonna</h3>
+<p>Vuoi vedere i contatti raccolti per gruppi - per tipo, per zona? <strong>Trascina</strong> il titolo di una colonna <strong>nella fascia in alto</strong>, quella che dice "trascina qui i titoli di colonna". Le righe si raggruppano da sole per quel valore. Funziona sia in Contatti sia nel Listino.</p>
+<blockquote>
+<p><strong>Su Android e tablet</strong> Il gesto: <strong>tieni premuto</strong> il titolo un istante, poi spostalo. Un tocco singolo, invece, ordina soltanto: è questa la differenza tra ordinare e raggruppare.</p>
+<p class="n"><strong>Su PC Windows</strong> Il gesto: clic sul titolo, <strong>tieni premuto il tasto del mouse</strong> e trascina. Un clic singolo, invece, ordina soltanto.</p>
+</blockquote>
+<h3 id="altre-comodita-della-griglia">Altre comodità della griglia</h3>
+<ul>
+<li><p><strong>Cambia l'ordine delle colonne</strong> (dove consentito) - tieni premuta un'intestazione e trascinala a destra o a sinistra per spostarla.</p></li>
+<li><p><strong>Regola la larghezza delle colonne</strong> - in alcune griglie puoi allargare o stringere una colonna trascinando il bordo tra due intestazioni.</p></li>
+<li><p><strong>Scegli quali colonne vedere</strong> - nei Contatti, il pulsante <strong>Col</strong> nel pannellino in basso apre l'elenco delle colonne: spunta quelle da mostrare e togli quelle che non ti servono.</p></li>
+<li><p><strong>Apri una riga</strong> - toccala per vederne i dettagli: le proposte d'ordine e gli eventi collegati a quel contatto.</p></li>
+<li><p><strong>Cerca</strong> - la lente accanto a una colonna ti fa cercare al volo dentro la griglia.</p></li>
+</ul>
+<h2 id="i-contatti">I Contatti</h2>
+<p><em><strong>Il cuore di tutto: chi sono i tuoi clienti.</strong></em></p>
+<p>Un contatto è una persona o un'azienda con cui hai a che fare: un cliente, un potenziale cliente, un fornitore. Per ognuno tieni email, nome, azienda, telefono, note - tutto ciò che ti serve per ricordarti <strong>chi è</strong> e <strong>cosa avete in sospeso</strong>.</p>
+<p>Per inserirli hai due strade:</p>
+<p><strong>A mano</strong> - dalla card "I tuoi contatti" (o dalla sezione Contatti) tocchi "+". Puoi anche partire dalla sola email: se è di un contatto già esistente, l'app apre la sua scheda; se è nuova, ti porta alla scheda da compilare.</p>
+<p><strong>In automatico</strong> - per non perdere tempo: importi i contatti dalla rubrica del telefono, oppure - sul cellulare - <strong>fotografi un biglietto da visita</strong> e l'app ne legge i dati per te.</p>
+<h2 id="la-casella-di-posta">La Casella di posta</h2>
+<p><em><strong>La tua posta, dentro l'app.</strong></em></p>
+<p>La casella di posta è l'indirizzo da cui goKlient <strong>spedisce le email</strong> ai tuoi contatti. La imposti una volta sola e poi scrivi ai clienti, mandi comunicazioni e newsletter senza uscire dall'app.</p>
+<p>La configuri nella sezione <strong>Email</strong>: indichi il tuo indirizzo e i dati del servizio di posta che già usi. Fatto questo, resta pronta all'uso.</p>
+<p>Il bello: ogni email parte già agganciata al contatto giusto, così hai sempre sott'occhio la storia delle comunicazioni con ciascun cliente.</p>
+<h2 id="il-database-il-cuore-dei-tuoi-dati">Il Database: il cuore dei tuoi dati</h2>
+<p><em><strong>Dove vivono - al sicuro - tutte le tue informazioni.</strong></em></p>
+<p>Il database è l'archivio dove stanno contatti, prodotti, proposte d'ordine, email, eventi. Non è un file da aprire a mano - ci pensa l'app - ma capirlo ti fa lavorare sereno.</p>
+<h3 id="cosa-significa-cloud">Cosa significa "cloud"</h3>
+<p><strong>Cloud</strong> vuol dire, semplicemente, che una copia dei tuoi dati è custodita al sicuro su internet, non solo sul telefono. Doppio vantaggio: se il dispositivo si rompe o si perde, i dati non spariscono; e li ritrovi da qualunque apparecchio.</p>
+<h3 id="check-in-e-check-out">Check-in e check-out</h3>
+<p>Immagina l'archivio come un quaderno condiviso. Quando inizi a lavorarci fai il <strong>check-out</strong>: è come prenderlo in prestito per modificarlo in sicurezza. Quando hai finito fai il <strong>check-in</strong>: lo restituisci aggiornato, e le modifiche diventano disponibili anche sugli altri tuoi dispositivi.</p>
+<p>Serve a una cosa precisa: evitare che le modifiche fatte da un dispositivo vadano a sbattere contro quelle fatte da un altro. Quasi sempre avviene in modo trasparente; la barra di stato ti mostra a che punto sei.</p>
+<h3 id="lavorare-offline">Lavorare offline</h3>
+<p>Sei dal cliente, in un capannone dove il telefono non prende una tacca. Nessun problema: inserisci il contatto, butti giù la proposta d'ordine, prepari l'email. goKlient <strong>tiene tutto da parte</strong> e, appena torni sotto rete, allinea ogni cosa da sola - senza che tu ci pensi.</p>
+<h3 id="piu-dispositivi-multidevice">Più dispositivi (multidevice)</h3>
+<p>Con lo stesso utente lavori indifferentemente da computer, tablet o telefono, trovando sempre gli stessi dati aggiornati. Cominci un lavoro in ufficio e lo finisci dal telefono mentre sei in giro: è tutto collegato.</p>
+<h2 id="il-listino-prodotti">Il Listino prodotti</h2>
+<p><em><strong>Il tuo catalogo, pronto all'uso.</strong></em></p>
+<p>Il listino è l'elenco dei tuoi prodotti o servizi, ognuno con descrizione e prezzo. Averlo già dentro l'app ti fa <strong>risparmiare tempo</strong> e ti salva dagli sbagli: quando prepari una proposta d'ordine, scegli dal listino invece di riscrivere tutto a mano.</p>
+<p>Lo gestisci nella sezione <strong>Listino</strong>: aggiungi prodotti, ne modifichi i dettagli, aggiorni i prezzi.</p>
+<h2 id="i-gruppi-di-destinatari">I Gruppi di destinatari</h2>
+<p><em><strong>Scrivi a molti con un tocco solo.</strong></em></p>
+<p>Un gruppo è un insieme di contatti da trattare insieme: "clienti abituali", "contatti di zona", "chi era in fiera". Servono per gli invii: invece di scegliere i destinatari uno per uno ogni volta, <strong>prepari il gruppo una volta</strong> e poi lo riusi.</p>
+<p>Così mandi la stessa comunicazione a decine di persone con pochi tocchi, tenendo i contatti ordinati per categorie che hanno senso per il tuo lavoro.</p>
+<h2 id="i-template-testi-predefiniti">I Template (testi predefiniti)</h2>
+<p><em><strong>Scrivi una volta, riusa per sempre.</strong></em></p>
+<p>Un template è un testo già pronto da riutilizzare: la presentazione, la conferma di un appuntamento, gli auguri, l'offerta di stagione. Invece di ripartire da zero ogni volta, lo <strong>richiami con un tocco</strong> e, se vuoi, lo personalizzi.</p>
+<p>Li gestisci dalla sezione <strong>Email</strong>, alla voce <strong>Liste e gruppi -&gt; Lista delle email predefinite</strong>: ne crei di nuovi, li modifichi, li cancelli.</p>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> I testi pronti non fanno solo risparmiare tempo: danno un tono <strong>coerente e professionale</strong> a tutte le tue comunicazioni.</p>
+</blockquote>
+<h2 id="le-cartelle-dell-app">Le cartelle dell'app</h2>
+<p><em><strong>Dove finisce ogni cosa.</strong></em></p>
+<p>goKlient tiene i file in alcune cartelle dedicate. Di solito non devi aprirle, ma sapere cosa contengono torna utile - per esempio quando fai un backup o cerchi un documento:</p>
+<ul>
+<li><p><strong>Documenti</strong> - i testi e i documenti che scrivi con l'<strong>Editor di testi</strong> per un'occasione precisa (un preventivo, una comunicazione di quel giorno): cose che difficilmente riaprirai come base per altro.</p></li>
+<li><p><strong>Template</strong> - i <strong>modelli riutilizzabili</strong>: la newsletter mensile, la lettera di presentazione, l'offerta di stagione. Ciò che riaprirai più volte come punto di partenza per un nuovo invio. L'Editor di testi e la differenza tra le due cartelle sono spiegati per bene nel Capitolo 5.</p></li>
+<li><p><strong>Photos</strong> - le foto legate ai contatti, biglietti da visita compresi.</p></li>
+</ul>
+<h2 id="il-backup-e-il-ripristino">Il Backup e il ripristino</h2>
+<p><em><strong>La rete di sicurezza che non vorresti mai usare - ma che un giorno ti salva.</strong></em></p>
+<p>Il backup è una <strong>copia di sicurezza</strong> di tutti i tuoi dati. Un telefono cade, sparisce in taxi, decide di non riaccendersi più: capita. Con una copia recente scrolli le spalle e riparti da dove eri. Senza, ricominci da zero - e quella è una serata che non torna.</p>
+<p>La copia si fa dalla sezione <strong>Altro</strong>: l'app crea un file con tutti i tuoi dati, che metti al sicuro dove vuoi.</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Conserva il backup su un supporto <strong>esterno</strong> - una chiavetta di memoria (pen drive) - non solo sul telefono: se il dispositivo si guasta, la copia è al sicuro altrove. E ripetilo con regolarità, soprattutto dopo aver inserito molti dati nuovi.</p>
+</blockquote>
+<p>Non devi ricordartelo da solo, ma solo se hai attivato la sincronizzazione cloud (Capitolo 7): quando passa un po' di tempo dall'ultima copia e nel frattempo hai lavorato, in Home compare un riquadro <strong>Fai una copia di sicurezza</strong>. Se lavori solo in locale, senza cloud, il riquadro non compare mai: ricordati tu di fare la copia con regolarità. Quando il riquadro compare, toccalo: l'app chiede "Faccio la copia adesso? Contiene archivi, foto e firme.", con <strong>Sì</strong> (si apre Gestione archivi con il nome della copia già scritto) e <strong>Più tardi</strong> (il promemoria sparisce per tre giorni). I dettagli sono nel Capitolo 6.</p>
+<p>Il <strong>ripristino</strong> è l'operazione inversa: parti da un file di backup e l'app ricarica tutto quello che conteneva. È così che recuperi il tuo archivio su un dispositivo nuovo o dopo un guaio.</p>
+<p>Con il cloud attivo una copia è già custodita online in automatico; ma il backup su pen drive resta una buona abitudine. La sicurezza non è mai troppa.</p>
+<h2 id="cose-da-fare-subito">Cose da fare subito</h2>
+<p><em><strong>Prima di tuffarti nei contatti, quattro minuti per partire con il piede giusto.</strong></em></p>
+<p>Ora che conosci i concetti di base, prima di riempire l'app di contatti conviene sistemare <strong>quattro cose</strong>: costano pochi minuti adesso e ti evitano di dover tornare indietro a sistemare centinaia di righe più avanti. Ognuna è spiegata per bene nel suo capitolo - qui trovi solo la mappa.</p>
+<ul>
+<li><p>(<strong>Capitolo 6</strong>) <strong>Definisci i tuoi tipi e le tue categorie</strong> - la prima volta che inserisci un contatto l'app ti fa scegliere una <strong>tipologia</strong> (quella standard o una pensata per il tuo settore) e crea in un colpo solo <strong>Tipo Contatto</strong> (cliente, fornitore, rivenditore...), <strong>Tipo Evento</strong> e <strong>Categorie Prodotto</strong> (Capitolo 2). Poi, da <strong>Altro -&gt; Parametri della App</strong>, li adatti alle parole che usi davvero nel tuo lavoro. Conviene farlo presto: cambiarli a posteriori vuol dire ripassare su tutto quello che hai già scritto.</p></li>
+<li><p>(<strong>Capitolo 5</strong>) <strong>Configura la casella di posta</strong> - da <strong>Email -&gt; Configura casella</strong> indichi il tuo indirizzo: basta questo, goKlient riconosce da solo il fornitore. Senza questo passo non puoi inviare nessuna email dall'app.</p></li>
+<li><p>(<strong>Capitolo 7</strong>) <strong>L'account, e se vuoi il cloud</strong> - l'account goKlient te lo chiede l'app fin dal primo avvio: senza, non si lavora con dati propri. Il cloud è un passo diverso e resta facoltativo: se lavori anche da tablet o computer, oltre che dal telefono, da <strong>Altro -&gt; Sincronizzazione cloud</strong> accendi la sincronizzazione che tiene tutti i dispositivi allineati e ti salva i dati se uno si rompe o si perde.</p></li>
+<li><p>(<strong>Capitolo 2</strong>) <strong>Importa i contatti che hai già</strong> - se li tieni altrove (rubrica del telefono, un foglio Excel, un file .txt esportato da un altro programma), non ribatterli a mano: dalla scheda "I tuoi contatti" o da <strong>Altro -&gt; Gestione archivi</strong> li importi in blocco.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Non è un obbligo né un ordine rigido: se hai solo qualche contatto da inserire subito, puoi anche saltare questa pagina e tornarci quando la lista comincia a crescere. Ma se sai già che userai l'app sul serio, i primi due punti - tipi e casella di posta - conviene farli davvero per primi.</p>
+</blockquote>
+<h3 id="la-prima-volta-l-accesso-e-la-dimostrazione">La prima volta: l'accesso e la dimostrazione</h3>
+<p>goKlient chiede un <strong>account goKlient</strong> fin dal primissimo avvio: se sull'apparecchio non c'è ancora nessun account, prima della Home compare la pagina <strong>"Benvenuto in goKlient"</strong>, che non si può saltare. Offre <strong>"Crea l'account o accedi"</strong> e, se l'archivio non ha ancora dati tuoi, anche <strong>"Prova con i dati di esempio"</strong> senza bisogno di nessun account. Il dettaglio di questa pagina, e la differenza fra account (obbligatorio) e cloud (facoltativo), è nel Capitolo 7, sezione "La prima volta: creare il tuo accesso".</p>
+<ul>
+<li><p><strong>Scegli l'account</strong> - la prima volta scegli una password e confermi la tua email su una pagina di Microsoft; da lì in poi l'avvio è quello di sempre. Se in archivio c'erano dati di esempio, l'app li toglie: parti con l'archivio vuoto.</p></li>
+<li><p><strong>Scegli la demo</strong> - nessun account, nessuna email. Se l'archivio è del tutto vuoto, goKlient apre subito la pagina <strong>Demo iniziale</strong> ("Scegli il tuo mestiere"): in alto ci sono quattro tipologie (Cibo e bevande, Terra piante e fiori, Artigiani e servizi, Negozi e laboratori); toccandone una appaiono i suoi mestieri in ordine alfabetico, ciascuno con una breve descrizione. I codici dei prodotti di esempio sono sigle leggibili (tre lettere della categoria, trattino, tre cifre, per esempio ARR-012) e gli importi hanno il punto delle migliaia. Puoi combinare fino a tre mestieri, anche di tipologie diverse: la riga "Hai scelto: ..." li elenca nell'ordine di scelta. I numeri di contatti e prodotti sono già compilati e le scadenze di esempio hanno al massimo quattro date passate, mai di sabato, domenica o in un giorno di festa. Con <strong>Avvia demo</strong> crea contatti, prodotti, eventi e scadenze d'esempio; con <strong>Annulla</strong> non crea niente, e te lo riproporrà al prossimo avvio. In questa modalità le modifiche ai dati di esempio <strong>restano tre giorni</strong>, poi tornano come nuovi; il dettaglio (limiti e come passare a un account vero) è nel Capitolo 7.</p></li>
+</ul>
+<p><img src="/manuale/img/m008.webp" width="720" height="1442" alt="La scelta del mestiere: in alto le quattro tipologie, sotto i mestieri della tipologia toccata" loading="lazy"></p>
+<p><em>La scelta del mestiere: in alto le quattro tipologie, sotto i mestieri della tipologia toccata</em></p>
+<p>Se invece sull'apparecchio un account c'è già (o l'hai appena creato) e l'archivio è del tutto vuoto, compare l'avviso "Benvenuto in goKlient": "Il tuo archivio è ancora vuoto. Vuoi riempirlo con clienti e prodotti di prova, per vedere subito come funziona?", con i pulsanti <strong>Sì</strong> e <strong>No</strong>. La domanda arriva una volta sola: se rispondi No, finché l'archivio resta vuoto trovi in Home la scheda <strong>"Prova con i dati di esempio"</strong>, col pulsante "Scegli il mestiere". Al primo contatto o prodotto la scheda sparisce.</p>
+<p>Con <strong>No</strong> parti da zero. Con <strong>Sì</strong> si apre la stessa pagina <strong>Demo iniziale</strong> di cui sopra. A demo pronta, una finestra intitolata "Archivi demo pronti per provare" (una volta sola) ti chiede "Da dove vuoi partire?": le lettere già scritte, la lista dei contatti, la lista dei prodotti o lo scadenziario.</p>
+<p>La demo porta anche un'<strong>azienda di fantasia</strong> (in Altro -&gt; La mia azienda) con il marchio del mestiere, e due <strong>preventivi di esempio</strong> sui primi due contatti dell'elenco: uno finito, con il numero DEMO/001, che si può solo rileggere, e uno in bozza, da aprire dalla scheda dell'evento con il pulsante Preventivo e modificare come vuoi.</p>
+<p>Se rispondi <strong>No</strong> e non sei già collegato al cloud, un'altra finestra ti chiede <strong>"Vuoi collegare goKlient al cloud?"</strong>: i tuoi dati restano al sicuro e li ritrovi uguali su telefono, tablet e pc, serve solo attivare la sincronizzazione (l'account serve comunque, ma ce l'hai già). <strong>"Collegati ora"</strong> apre subito Sincronizzazione cloud; <strong>"Più tardi"</strong> te lo richiede al prossimo avvio; <strong>"Non chiederlo più"</strong> lo spegne su questo dispositivo (una reinstallazione lo riaccende). Compare una volta sola per avvio (Capitolo 7).</p>
+<p><img src="/manuale/img/m009.webp" width="692" height="1500" alt="La proposta &quot;Vuoi collegare goKlient al cloud?&quot; con le tre scelte" loading="lazy"></p>
+<p><em>La proposta "Vuoi collegare goKlient al cloud?" con le tre scelte</em></p>
+<p>Nomi ed email della demo sono inventati (finiscono con @demo.it). Quando non ti servono più, li togli da <strong>Altro -&gt; Azzera archivi</strong> (Capitolo 6) - o, in demo senza account, basta creare l'account: l'app li toglie da sola.</p>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> Se hai già inserito anche dati tuoi, prima di usare Azzera archivi leggi il Capitolo 6: azzerare significa cancellare.</p>
+</blockquote>
+<p></p>
+<p><strong>goKlient</strong></p>
+<p><em>Vicino ai miei clienti</em></p>
+<p>Manuale d'uso</p>
+</main></body></html>

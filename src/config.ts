@@ -25,9 +25,11 @@ export const config = {
   emailAssistenza: 'info@goklient.app',
   emailInfo: 'info@goklient.app',
 
-  /** Il manuale si pubblica solo quando il PDF e' stato ripulito (note interne, email, Windows). */
+  /** Manuale completo sul sito (/manuale/1-9 e PDF). Le pagine esistono sempre; con true compaiono i collegamenti e i
+   *  testi dicono "nell'app la guida breve, qui il manuale completo". Da mettere a true SOLO quando e' pubblica la
+   *  versione dell'app con la guida breve: fino ad allora l'app contiene ancora il manuale completo. */
   manualePubblicato: false,
-  manualeUrl: '/goKlient_Manuale_d_uso.pdf',
+  manualeUrl: '/manuale/goKlient_Manuale_completo.pdf',
 
   /** Video: arriveranno nel tempo. */
   videoDisponibili: false,
@@ -77,6 +79,19 @@ export const testoWindows = config.windowsDisponibile
   : 'Arriverà presto anche la versione per Windows, compresa nello stesso abbonamento.';
 
 export const rigaRequisiti = `Telefono e tablet Android 11 o successivo. ${testoWindows}`;
+
+/** Capitoli del manuale, nell'ordine: il capitolo N e' /manuale/N (gli stessi numeri usati dall'app). */
+export const capitoliManuale = [
+  'Concetti di base',
+  'I Contatti',
+  "La lista dei contatti, gli eventi e le proposte d'ordine",
+  'Il Listino prodotti',
+  'Le Email',
+  'Altro: Impostazioni e Utilità',
+  'Il cloud: più dispositivi, un solo archivio',
+  'Risoluzione dei problemi',
+  'I Preventivi',
+];
 
 /** Menu principale: 5 voci + pulsante Scarica. */
 export const menu = [

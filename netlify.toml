@@ -25,6 +25,9 @@
   [headers.values]
     Cache-Control = "public, max-age=86400, stale-while-revalidate=604800"
 
+# /manuale/img/* resta senza cache (il browser ricontrolla ogni volta): quando il manuale si rigenera i numeri delle
+# figure cambiano, e una copia vecchia mostrerebbe la figura sbagliata.
+
 # Un solo sito per i motori di ricerca: il vecchio indirizzo dell'anteprima rimanda a quello vero, stessa pagina.
 # Le anteprime delle PR (deploy-preview-N--...) hanno un altro indirizzo e non cambiano.
 [[redirects]]

@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Risoluzione dei problemi - Manuale goKlient</title><style>:root{color-scheme:light dark;--f:#fff;--t:#1c2b2b;--a:#0b6f69;--s:#eef6f5;--b:#cfe0de}
+@media(prefers-color-scheme:dark){:root{--f:#10191a;--t:#e6eeee;--a:#5fd0c6;--s:#1a2829;--b:#314344}}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}body{margin:0;background:var(--f);color:var(--t);font:18px/1.6 system-ui,-apple-system,Roboto,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+main{max-width:720px;margin:0 auto;padding:20px 18px 64px}h1{font-size:1.7rem;line-height:1.2;color:var(--a);margin:.2em 0 .6em}h2{font-size:1.35rem;line-height:1.25;color:var(--a);margin:2em 0 .5em;scroll-margin-top:12px}h3{font-size:1.1rem;margin:1.6em 0 .3em}
+.k{font-size:.9rem;margin:0;opacity:.8}img{display:block;max-width:min(100%,420px);max-height:85vh;width:auto;height:auto;margin:1.2em auto .5em;border:1px solid var(--b);border-radius:12px}img.l{max-width:100%}
+nav{background:var(--s);border-radius:12px;padding:10px 16px}nav summary{font-weight:600;min-height:44px;display:flex;align-items:center;cursor:pointer}nav ul{list-style:none;padding:0;margin:0}nav a{display:block;padding:10px 0;color:var(--a)}
+.t{overflow-x:auto}table{border-collapse:collapse;font-size:.95rem}td,th{border:1px solid var(--b);padding:8px;text-align:left;vertical-align:top}li{margin:.35em 0}li p{margin:0}.n{background:var(--s);border-left:4px solid var(--a);padding:10px 14px;border-radius:8px}</style></head><body><main>
+<p class="k">Manuale goKlient, capitolo 8</p><h1>Risoluzione dei problemi</h1>
+<nav><details><summary>In questo capitolo</summary><ul><li><a href="#recuperare-l-archivio-dal-cloud">Recuperare l'archivio dal cloud</a></li><li><a href="#gli-avvisi-all-apertura-dell-app">Gli avvisi all'apertura dell'app</a></li><li><a href="#i-preventivi-se-qualcosa-non-ti-convince">I preventivi: se qualcosa non ti convince</a></li></ul></details></nav>
+<h2 id="recuperare-l-archivio-dal-cloud">Recuperare l'archivio dal cloud</h2>
+<p><em><strong>Telefono perso, rotto o nuovo: i tuoi clienti non sono spariti con lui.</strong></em></p>
+<p>Se usi il cloud (Capitolo 7), l'archivio <strong>non vive solo nel dispositivo</strong>: la copia completa e aggiornata all'ultima sincronizzazione sta al sicuro sui server. Recuperarla su un dispositivo nuovo - o su uno appena reinstallato - richiede solo le <strong>credenziali goKlient</strong> (email + password) e cinque minuti.</p>
+<h3 id="la-procedura-passo-per-passo">La procedura, passo per passo</h3>
+<ol type="1">
+<li><p>Sul dispositivo nuovo (o reinstallato) <strong>installa goKlient</strong> e aprila. Non inserire niente a mano. Se compare "Benvenuto in goKlient" con la proposta dei dati di esempio (Capitolo 1), rispondi <strong>"No"</strong>: i dati dimostrativi e il cloud non vanno d'accordo. Se li hai già creati, tocca <strong>Azzera archivi dimostrativi</strong>, in alto nella Home, prima di collegarti, altrimenti "Accedi" ti risponde "Cloud non disponibile con la demo".</p></li>
+<li><p>Apri <strong>Altro -&gt; Sincronizzazione cloud</strong> e premi <strong>Accedi</strong>: entra con la <strong>stessa email e la stessa password</strong> del tuo account goKlient. NON creare un account nuovo: è l'account che identifica il tuo archivio.</p></li>
+<li><p>Torna in <strong>Home</strong>. Se il dispositivo è vuoto, come dovrebbe essere un dispositivo nuovo, l'app scarica da sola tutto l'archivio dal cloud. Al termine l'avviso <strong>"I tuoi dati sono arrivati"</strong> dice quanti contatti e quanti prodotti sono arrivati e conferma che la sincronizzazione è attiva. Se invece sul dispositivo c'è già qualcosa, premi <strong>Sincronizza ora</strong>. Compare la domanda "Primo sync - dati locali": scegli <strong>"Riparti dal cloud (cancella i dati locali)"</strong> e, alla conferma, "Cancella e ripristina". Sopra i pulsanti vedi una rotella con l'avanzamento ("Scarico aggiornamenti...").</p></li>
+<li><p>Attendi la fine (la prima volta può servire qualche minuto: sta scaricando tutto) e controlla i <strong>contatori in Home</strong>: contatti, eventi e prodotti devono essere quelli che ti aspetti.</p></li>
+</ol>
+<blockquote>
+<p class="n"><strong>Attenzione</strong> La domanda "Primo sync - dati locali" compare solo se il dispositivo contiene già dei dati. "Riparti dal cloud" va scelto solo se quei dati non ti servono, come su un dispositivo <strong>NUOVO</strong>. Se invece il dispositivo contiene dati veri non ancora sincronizzati, scegli "Unisci" - "Riparti" li cancellerebbe (Capitolo 7, sezione "Unisci o Riparti").</p>
+</blockquote>
+<h3 id="cosa-torna-e-cosa-no">Cosa torna e cosa no</h3>
+<ul>
+<li><p><strong>Torna tutto ciò che era sincronizzato</strong>, allo stato dell'<strong>ultima sincronizzazione riuscita</strong> del vecchio dispositivo. Anagrafica e attività: contatti (con la firma per la privacy), eventi e scadenze, proposte d'ordine. Listino: prodotti, listini e categorie del listino. Impostazioni e comunicazioni: tipi di contatto e di evento, gruppi di destinatari, email inviate e modelli di email, città aggiunte a mano, testi della privacy.</p></li>
+<li><p><strong>Non tornano</strong> le modifiche fatte sul vecchio dispositivo <strong>dopo</strong> la sua ultima sincronizzazione (se era offline o con la registrazione spenta): quelle vivevano solo lì.</p></li>
+<li><p>La <strong>password della casella di posta</strong> (invio email) va reinserita o riautorizzata sul dispositivo nuovo: per sicurezza non viaggia mai nel cloud (Capitolo 5).</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> La miglior assicurazione è l'abitudine di un <strong>"Sincronizza ora"</strong> a fine giornata di lavoro: qualunque cosa succeda al telefono, perdi al massimo poche ore, non il tuo archivio.</p>
+</blockquote>
+<h3 id="se-qualcosa-si-mette-di-traverso">Se qualcosa si mette di traverso</h3>
+<ul>
+<li><p><strong>Password dimenticata</strong> - si sostituisce da soli con "Ho dimenticato la password" nella pagina di accesso: Capitolo 7, sezione "La password".</p></li>
+<li><p><strong>"Account non trovato"</strong> - stai facendo "Accedi" con un indirizzo diverso da quello dell'account, oppure su "Creane uno" per sbaglio. L'archivio è legato all'email con cui ti sei registrato: usa quella.</p></li>
+<li><p><strong>Contatori a zero dopo il ripristino</strong> - probabilmente hai creato un account NUOVO (cloud vuoto) invece di entrare nel tuo. Esci e ripeti l'accesso con l'email giusta; l'archivio nel cloud non si è perso.</p></li>
+<li><p><strong>"NEL CLOUD NON C'È NESSUN DATO"</strong> (o, con pochi dati, la domanda "Ripristino dal cloud" con i numeri affiancati) - l'app si è fermata prima di cancellare qualcosa perché nel cloud non ha trovato i tuoi dati: quasi sempre è l'account sbagliato. Rispondi "Annulla", esci e rientra con l'email giusta. Nella pagina Sincronizzazione cloud, "Archivio cloud: ..." ti dice a quale archivio sei collegato: sui tuoi dispositivi deve essere lo stesso nome.</p></li>
+<li><p><strong>"Ripristino annullato"</strong> - l'app non è riuscita a sapere quanti dati ci sono nel cloud e, per prudenza, non ha toccato niente: l'archivio di questo dispositivo è intatto. Riprova fra qualche minuto.</p></li>
+<li><p><strong>"ATTENZIONE: il ripristino ha rimesso molto meno di quello che doveva"</strong> - non spegnere e non modificare niente: controlla l'account e riprova "Sincronizza ora".</p></li>
+<li><p><strong>"Cloud non disponibile con la demo"</strong> - in archivio ci sono i dati dimostrativi: <strong>Altro -&gt; Azzera archivi</strong>, poi riprova (Capitolo 7).</p></li>
+<li><p><strong>"Non riesco a leggere l'archivio"</strong> - in Home compare un riquadro rosso: i numeri dei contatori non sono attendibili, ma i dati non sono perduti. Chiudi l'app del tutto e riaprila. Se il riquadro resta, toccalo ("Apri"): ti porta in Sincronizzazione cloud, dove "Ripristina dal cloud" rimette l'archivio in pari (se usi il cloud). Se non usi il cloud, l'ultima copia di sicurezza si rimette con Importazione -&gt; Data Base + Foto + Firme (vedi "Senza cloud" qui sotto). Se leggi "Archivio non leggibile" e "Non ho modificato niente", la cosa da fare è la stessa: chiudere l'app del tutto e riaprirla.</p></li>
+<li><p><strong>Senza cloud</strong> - se non l'avevi attivato, il recupero passa dai <strong>backup esportati</strong> (Altro -&gt; Gestione archivi -&gt; Esportazione): un file di backup si reimporta con Importazione -&gt; Data Base + Foto + Firme. Se non hai nemmeno un backup, l'archivio del dispositivo perso non è recuperabile: attiva il cloud, è il suo mestiere.</p></li>
+<li><p><strong>Archivi azzerati per sbaglio</strong> - prima di cancellare, goKlient ha fatto da sola una copia di sicurezza: si rimette da <strong>Altro -&gt; Gestione archivi -&gt; Importazione</strong>, voce "Data Base + Foto + Firme": scegli la copia con la data dell'azzeramento.</p></li>
+</ul>
+<h2 id="gli-avvisi-all-apertura-dell-app">Gli avvisi all'apertura dell'app</h2>
+<p><em><strong>Non sono guasti: è goKlient che ti avverte di quello che ha visto.</strong></em></p>
+<h3 id="se-l-app-si-e-chiusa-da-sola">Se l'app si è chiusa da sola</h3>
+<p>Su Android ogni tanto l'app riordina la memoria: a schermo fermo vedi una rotella per circa un secondo, e durante l'uso può comparire "Un attimo: faccio ordine nella memoria". Non è un blocco e non devi fare niente.</p>
+<p>Se l'ultima volta goKlient si è chiusa senza passare dall'uscita normale, alla riapertura compare <strong>"Chiusura anomala rilevata"</strong>, con il giorno e l'ora del fatto e la rassicurazione che i tuoi dati non sono stati toccati. Se rispondi "Si" compaiono tre pulsanti: <strong>"Leggi messaggio"</strong>, <strong>"Segnala via email"</strong> (per segnalarlo allo sviluppatore) e <strong>"Azzera messaggio"</strong>. L'avviso compare una sola volta per ogni chiusura, e non compare finché in archivio ci sono solo i dati dimostrativi o non c'è ancora niente. Non compare nemmeno quando è stato il sistema Android a chiudere la app mentre non era in uso, in sottofondo: in quel caso i dati erano già salvati e non c'è niente da segnalare. Resta per le chiusure avvenute con la app in primo piano.</p>
+<p>Nelle stesse circostanze, su Android, può comparire anche <strong>"Risparmio energetico attivo"</strong>: compare <strong>solo</strong> dopo una chiusura anomala come questa (non al primo avvio né quando esci normalmente), e la prima riga ti dice perché: "L'ultima volta goKlient è stata chiusa da Android (...), mentre era in uso" (o "in background"). Il resto spiega che il telefono può chiudere goKlient all'improvviso per il risparmio energetico, soprattutto sui telefoni con poca memoria. Il consiglio è "Apri impostazioni" e, nella scheda dell'app, scegliere <strong>Batteria -&gt; Senza restrizioni</strong> (o "Nessuna limitazione"). Se non vuoi farlo ora, "Più tardi": l'avviso non torna più di una volta ogni tre giorni.</p>
+<h3 id="se-compare-memoria-quasi-piena">Se compare "Memoria quasi piena"</h3>
+<p>Su Android, e solo sugli apparecchi più piccoli, con la app in primo piano può comparire l'avviso <strong>"Memoria quasi piena"</strong>, pulsanti <strong>"Riavvia ora"</strong> e <strong>"Più tardi"</strong>, testo:</p>
+<blockquote>
+<p><em>L'app sta usando molta memoria su questo apparecchio e potrebbe venire chiusa dal sistema. Per lavorare tranquillo riavviala adesso: salva tutto da sola e riparte in pochi secondi, non perdi nulla. Se rimandi, te lo ricordo tra qualche minuto.</em></p>
+</blockquote>
+<p>Compare solo quando è goKlient <strong>stessa</strong> ad aver superato la soglia di memoria piena - non per il solo fatto che il sistema segnala poca memoria per colpa di altre app. Con <strong>Riavvia ora</strong> la app salva tutto, si chiude e si riapre da sola in pochi secondi; con <strong>Più tardi</strong> l'avviso torna dopo qualche minuto.</p>
+<h3 id="se-compare-l-archivio-riparte-da-una-copia-precedente">Se compare "L'archivio riparte da una copia precedente"</h3>
+<p>Può succedere, per esempio, dopo uno spegnimento anomalo o dopo aver rimesso una copia vecchia dell'archivio: goKlient si accorge che l'archivio è più indietro dell'ultimo lavoro che conosceva e te lo dice, con l'ora da cui riparte (per esempio "L'archivio riparte dalle 14:30 di oggi"). Il lavoro fatto dopo quell'ora non c'è più su quel dispositivo.</p>
+<ul>
+<li><p><strong>Se usi il cloud</strong> non è un dramma: il segnalibro del cloud viene riportato indietro e alla prossima sincronizzazione torna da solo tutto quello che era già arrivato al cloud. Sono perduti solo i cambiamenti che non erano ancora stati inviati.</p></li>
+<li><p><strong>Se il cloud non l'hai mai usato</strong>, non c'è nessuna copia da cui rimettere l'archivio in pari: se hai una copia di sicurezza più recente, è il momento di rimetterla (<strong>Altro -&gt; Gestione archivi -&gt; Importazione -&gt; Data Base + Foto + Firme</strong>).</p></li>
+</ul>
+<p>L'avviso compare una volta sola.</p>
+<h2 id="i-preventivi-se-qualcosa-non-ti-convince">I preventivi: se qualcosa non ti convince</h2>
+<p><em><strong>Una funzione nuova (Capitolo 9): questi sono i punti da controllare per primi.</strong></em></p>
+<ul>
+<li><p><strong>Il preventivo composto non ti sembra giusto</strong> - controlla totali, IVA, sconti, i testi di apertura e condizioni, e come viene impaginato il PDF. Puoi sempre correggere il foglio prima di toccare "Preventivo PDF": dopo, il documento non si modifica più.</p></li>
+<li><p><strong>Hai visto due preventivi con lo stesso numero, o un numero saltato</strong> - il numero lo assegna sempre il cloud: senza una sincronizzazione raggiungibile il documento resta bozza e non prende nessun numero (Capitolo 9). Se il dubbio resta, apri Altro -&gt; Preventivi: l'elenco mostra tutti i numerati di tutti i tuoi apparecchi, dal più recente.</p></li>
+<li><p><strong>"Nuova revisione" non riesce a mettere la lettera: "Il cloud non conosce ancora le revisioni dei preventivi"</strong> - il servizio cloud di quell'azienda non è ancora stato aggiornato alla catena delle revisioni: la bozza resta tale, riprova più tardi (Capitolo 9).</p></li>
+<li><p><strong>L'invio per email non sembra partito</strong> - controlla la scheda dell'evento: data e destinatario compaiono solo dopo un invio riuscito. Se la app si è chiusa durante l'invio, al rientro trovi un avviso che ti dice a che punto si era fermata (Capitolo 5).</p></li>
+<li><p><strong>Il logo non compare</strong> - il logo si imposta da Altro -&gt; Parametri della App -&gt; Logo e arriva sugli altri apparecchi alla sincronizzazione successiva; senza di lui il preventivo esce semplicemente senza immagine, non con un riquadro vuoto (Capitolo 9).</p></li>
+<li><p><strong>Su più apparecchi non vedi la stessa cosa</strong> - La mia azienda, il logo, la numerazione, le bozze, i preventivi emessi e lo storico delle revisioni viaggiano nel cloud e si allineano alla sincronizzazione successiva (Capitolo 7); il file PDF resta dove è stato prodotto ma si rimanda per email da qualunque apparecchio, rifatto al volo dal foglio se serve (Capitolo 9).</p></li>
+<li><p><strong>Il colore del quadratino P nella griglia Contatti non corrisponde a quello che hai fatto</strong> - tocca il quadratino: si apre l'elenco dei preventivi di quel contatto, bozze comprese, e il pulsante "i" della pagina Preventivi ricorda il significato dei tre colori.</p></li>
+</ul>
+<blockquote>
+<p class="n"><strong>Suggerimento</strong> Per segnalare qualcosa: una email a <strong>info@goklient.app</strong> con una schermata è il modo più chiaro. Se l'app si blocca o qualcosa non si vede su schermo, i <strong>5 tocchi sul marchio goKlient</strong> in Home aprono la diagnosi, da cui <strong>"Invia il registro"</strong> ci manda il registro della app (Capitolo 6).</p>
+</blockquote>
+<p></p>
+<p><strong>goKlient</strong></p>
+<p><em>Vicino ai miei clienti</em></p>
+<p>Manuale d'uso</p>
+</main></body></html>
