@@ -40,6 +40,8 @@ azzerati; azienda, nomi e indirizzi sono di fantasia.
 | Centro estetico | `estetica` | verificata il 26/11 | orhakim | https://unsplash.com/it/foto/un-salone-di-bellezza-con-un-sacco-di-manicure-alle-pareti-GxS92Kl-4DA |
 | Abbigliamento e calzature | `moda` | verificata il 26/11, ritagliata per escludere le due persone ai lati | hugo_cmt | https://unsplash.com/it/foto/uno-scaffale-di-vestiti-e-scarpe-in-un-negozio-JGtPrdnMgQc |
 | Casa e regalo | `casa` | verificata il 26/11 | claybanks | https://unsplash.com/it/foto/tavolo-da-pranzo-con-piatti-bianchi-UQwpRxPY80I |
+| Imprese di pulizia | `pulizie` | verificata il 29/12 | Toon Lambrechts | https://unsplash.com/photos/0FTI9ceTUOc |
+| Pane e pasta fresca | `pane` | verificata il 29/12 | Eric Prouzet | https://unsplash.com/photos/Q7b7nURc0YE |
 
 Le tre foto del 29/11/2026 (centro estetico, abbigliamento, casa e regalo) sono state scelte con Eugenio una alla
 volta il 26/11: pagine aperte, "Foto gratuita su Unsplash", nessuna Unsplash+ (nota 47 della sessione dell'app,

@@ -1,5 +1,5 @@
 ---
-// Pagina di settore: una sola pagina modello genera le 28 pagine (struttura a-h, sez. 5 del brief; testi: parte C).
+// Pagina di settore: una sola pagina modello genera tutte le pagine (struttura a-h, sez. 5 del brief; testi: parte C).
 import { srcsetAvif, misure } from '../../leggere';
 import { inAttesa, etichetta } from '../../distribuzione';
 import Base from '../../layouts/Base.astro';
@@ -7,7 +7,7 @@ import DownloadButtons from '../../components/DownloadButtons.astro';
 import PhoneFrame from '../../components/PhoneFrame.astro';
 import Icon from '../../components/Icon.astro';
 import Testimonianze from '../../components/Testimonianze.astro';
-import { mestieri, perKey, type Mestiere } from '../../data/mestieri';
+import { mestieri, perKey, quantiMestieri, type Mestiere } from '../../data/mestieri';
 import { config, rigaRequisiti } from '../../config';
 
 export function getStaticPaths() {
@@ -95,6 +95,7 @@ const testimonianze = config.testimonianze.filter((t) =>
           <DownloadButtons />
         </div>
         <figure class="scena">
+          {m.immagine ? (<>
           <a class="scena__foglio" href={m.immagine}>
             <picture>
               <source type="image/avif" srcset={await srcsetAvif(m.immagine)} sizes={misure.lettere} />
@@ -102,6 +103,9 @@ const testimonianze = config.testimonianze.filter((t) =>
             </picture>
           </a>
           <figcaption class="small">Una delle tre lettere pronte nella demo per {m.tessera}: la mandi a te stesso per email e vedi come arriva a un cliente. <a href={m.immagine}>Apri la lettera a grandezza piena</a>.</figcaption>
+          </>) : (
+            <p class="placeholder">[La lettera d'esempio per {m.tessera}, da inserire quando è pronta nell'app]</p>
+          )}
         </figure>
       </div>
     </div>
@@ -284,7 +288,7 @@ const testimonianze = config.testimonianze.filter((t) =>
     <div class="container">
       <div class="vicini__head">
         <h2 id="vicini-titolo">Altri mestieri vicini</h2>
-        <a class="vicini__tutti" href="/mestieri">Tutti i 28 mestieri <Icon name="freccia" size={20} /></a>
+        <a class="vicini__tutti" href="/mestieri">Tutti i {quantiMestieri} mestieri <Icon name="freccia" size={20} /></a>
       </div>
       <ul class="tessere tessere--vicini">
         {vicini.map((v) => (

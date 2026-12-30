@@ -1,6 +1,7 @@
 // Domande frequenti: testi della sezione 7 del brief, parola per parola.
 // Le parti che dipendono da Windows, dai prezzi e dalla casella di posta si leggono da config.ts,
 // cosi' basta cambiare l'interruttore e tutte le pagine (anche la Home) si aggiornano.
+import { quantiMestieri } from './mestieri';
 import { config, testoWindows } from '../config';
 import { via } from '../distribuzione';
 
@@ -37,7 +38,7 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
     titolo: 'Per iniziare',
     domande: [
       faq('1', `Che cos'è goKlient?`,
-        `È un'app per chi lavora in proprio: artigiani, piccoli produttori, negozi, agenti. Tieni la scheda di ogni cliente, segni eventi e scadenze, prepari le proposte d'ordine dal tuo listino, ne fai preventivi in PDF e mandi le email ai clienti, tutto in una sola app.`),
+        `È un'app per chi segue di persona clienti e vendite, da solo, in due o in tre: artigiani, piccoli produttori, negozi, agenti. Tieni la scheda di ogni cliente, segni eventi e scadenze, prepari le proposte d'ordine dal tuo listino, ne fai preventivi in PDF e mandi le email ai clienti, tutto in una sola app.`),
       faq('2', `Su quali apparecchi funziona?`,
         `Su telefoni e tablet Android, con Android 11 o successivo. ${testoWindows} goKlient non c'è per iPhone, iPad e Mac.`),
       faq('2b', `Come installo goKlient sul telefono?`,
@@ -51,11 +52,11 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
         `No. Puoi importarli dalla rubrica del telefono (su Android), da un file Excel o CSV, oppure da un file di testo esportato da un altro programma. Puoi anche fotografare un biglietto da visita: l'app legge nome, azienda, telefono ed email e tu confermi. Per ogni cliente serve l'indirizzo email: quelli che non ce l'hanno non vengono importati, e alla fine l'app ti dice quanti sono.`),
       faq('5b', `Posso inserire un cliente che non ha l'email?`,
         `No. goKlient riconosce ogni cliente dal suo indirizzo email: senza, la scheda non si registra. Il telefono e gli altri dati li aggiungi quando vuoi.`),
-      faq('6', `Il mio mestiere non c'è tra i 28. Va bene lo stesso?`,
+      faq('6', `Il mio mestiere non c'è tra i ${quantiMestieri}. Va bene lo stesso?`,
         `Sì. Scegli le tipologie standard (Cliente, Fornitore, Rivenditore, Grossista) o il mestiere più vicino, poi cambi i nomi come vuoi da Altro, Parametri della App. Rinominare si può sempre, anche quando un tipo è già usato.`,
         [{ testo: 'il mestiere più vicino', href: '/mestieri' }]),
       faq('6b', `Che cosa trovo nella dimostrazione del mio mestiere?`,
-        `Clienti, prodotti, eventi e scadenze d'esempio e, per ognuno dei 28 mestieri, tre lettere già scritte per quel lavoro, con titoli, grassetti e colori, lo stemma del mestiere e una fotografia, e due preventivi d'esempio, uno già numerato e uno in bozza da aprire e modificare. Le apri, le modifichi e, se configuri la tua casella di posta, le mandi a te stesso per email: vedi esattamente come arriverebbero a un tuo cliente.`),
+        `Clienti, prodotti, eventi e scadenze d'esempio e, per ognuno dei ${quantiMestieri} mestieri, tre lettere già scritte per quel lavoro, con titoli, grassetti e colori, lo stemma del mestiere e una fotografia, e due preventivi d'esempio, uno già numerato e uno in bozza da aprire e modificare. Le apri, le modifichi e, se configuri la tua casella di posta, le mandi a te stesso per email: vedi esattamente come arriverebbero a un tuo cliente.`),
       faq('6c', `goKlient mi avvisa delle scadenze anche con l'app chiusa?`,
         `Sì, sul telefono Android. Lo attivi da Scadenziario, Parametri, "Avviso del mattino sul telefono": il giorno della scadenza goKlient ti manda di mattina una notifica con i clienti da sentire, anche se l'app è chiusa. Nei giorni prima le scadenze vicine le trovi in Home e nello Scadenziario. Su alcuni telefoni, per esempio Honor e Huawei, serve un passo in più nelle impostazioni: goKlient te lo spiega quando attivi l'avviso.`),
       faq('6d', `Posso far ripetere una scadenza ogni anno?`,
@@ -67,7 +68,7 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
     titolo: 'Dati e riservatezza',
     domande: [
       faq('7', `Dove stanno i dati dei miei clienti?`,
-        `Sui tuoi apparecchi, nell'archivio di goKlient. Se attivi il cloud, una copia viaggia nel tuo archivio su internet per allineare i tuoi apparecchi. Quell'archivio è separato da quello di ogni altro account goKlient: chi ha un altro account non vede i tuoi clienti. Chi usa goKlient con il tuo account, per esempio un collaboratore sul suo apparecchio, li vede tutti.`),
+        `Sui tuoi apparecchi, nell'archivio di goKlient. Se attivi il cloud, una copia viaggia nel tuo archivio su internet per allineare i tuoi apparecchi. Quell'archivio è separato da quello di ogni altro account goKlient: chi ha un altro account non vede i tuoi clienti. Chi usa goKlient con il tuo account, per esempio chi lavora con te, sul suo apparecchio, li vede tutti.`),
       faq('8', `Chi può vedere i miei dati?`,
         `Sul tuo apparecchio, chi lo usa. Nel cloud, chi conosce l'email e la password del tuo account goKlient: per questo vanno custodite come quelle della banca, non scritte su un foglietto in vista e non dette per telefono. Il cloud di goKlient sta su server Microsoft Azure in Italia, con un archivio separato per ogni account, e i dati viaggiano su una connessione protetta. Il personale di goKlient accede al cloud solo per la manutenzione del servizio: non consulta i tuoi dati e non li trasmette a nessuno.`),
       faq('9', `L'app manda dati a voi?`,
@@ -110,8 +111,8 @@ export const sezioniFaq: { id: string; titolo: string; domande: Faq[] }[] = [
         `Se usi il cloud, no: sul telefono nuovo installi goKlient, entri con il tuo accesso e premi "Sincronizza ora". Torna tutto ciò che era stato sincronizzato. Le foto dei contatti non passano dal cloud: per quelle serve la copia di sicurezza su file. Se non usi il cloud, ti serve una copia di sicurezza su file fatta prima.`),
       faq('18b', `Ho cambiato o ripristinato il telefono: occupo un posto in più?`,
         `Sì, il telefono nuovo, o lo stesso dopo un ripristino o una nuova installazione, conta come un apparecchio nuovo. Dall'app apri l'elenco dei tuoi apparecchi e togli quello che non usi più: il posto si libera subito. Puoi farlo in qualsiasi momento, senza scriverci.`),
-      faq('19', `Posso dare l'accesso a un collaboratore?`,
-        `goKlient è pensata per una persona con più apparecchi: l'archivio è legato al tuo account. Non ci sono utenti diversi con permessi diversi. Chi conosce email e password del tuo account vede e modifica tutto. L'abbonamento è intestato a te: puoi farlo usare ai collaboratori che autorizzi, ognuno sul suo apparecchio, che conta fra i tuoi ${apparecchi}. Di quello che fanno con il tuo account rispondi tu. Se un collaboratore smette, togli il suo apparecchio dall'elenco e cambia la password. Non modificate gli stessi clienti nello stesso momento: per la stessa scheda vale la modifica più recente.`),
+      faq('19', `Siamo in due o tre a seguire i clienti, in famiglia o fra soci: possiamo usarla insieme?`,
+        `Sì. Usate lo stesso account, ognuno sul suo apparecchio, fino a ${apparecchi} in tutto, e con il cloud attivo vedete gli stessi clienti. Non ci sono utenti diversi con permessi diversi. Chi conosce email e password del tuo account vede e modifica tutto. L'abbonamento è intestato a te: puoi farlo usare ai collaboratori che autorizzi, ognuno sul suo apparecchio, che conta fra i tuoi ${apparecchi}. Di quello che fanno con il tuo account rispondi tu. Se un collaboratore smette, togli il suo apparecchio dall'elenco e cambia la password. Non modificate gli stessi clienti nello stesso momento: per la stessa scheda vale la modifica più recente.`),
       faq('20', `Che cosa succede se modifico lo stesso cliente su due apparecchi?`,
         `Vale la modifica più recente, per tutta la scheda. Se il cloud rifiuta una tua modifica perché ne ha già una più recente, l'app te lo dice e ti invita a rifarla. Consiglio: prima di modificare lo stesso cliente da un altro apparecchio, premi "Sincronizza ora".`),
       faq('21', `Ho dimenticato la password del cloud. Ho perso i dati?`,

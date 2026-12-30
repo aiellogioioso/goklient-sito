@@ -1,4 +1,5 @@
 ---
+import { quantiMestieri } from '../data/mestieri';
 import SceltaMestiere from '../components/SceltaMestiere.astro';
 // Pagina Prezzi (brief: sez. 5 punto 10, testi B10, cosa NON e' dalla sez. 4).
 // Un solo piano. Prezzi e numeri da config.prezzi.
@@ -70,7 +71,7 @@ const fraseWindows = config.windowsDisponibile
           </li>
           <li>
             <strong>Tutte le funzioni:</strong> clienti, scadenze, listino, proposte d'ordine, preventivi in PDF, email ai clienti,
-            lettura del biglietto da visita, 28 mestieri pronti. Nessuna funzione a pagamento a parte.
+            lettura del biglietto da visita, {quantiMestieri} mestieri pronti. Nessuna funzione a pagamento a parte.
           </li>
           <li>
             <strong>Fino a {p.apparecchi} apparecchi:</strong> l'abbonamento è intestato a te e vale su telefoni e tablet Android e sui
@@ -103,7 +104,7 @@ const fraseWindows = config.windowsDisponibile
         <p class="muted">Per sapere subito se fa per te.</p>
         <ul class="crosses">
           <li>Non fa le fatture e non incassa i pagamenti dei clienti.</li>
-          <li>Non è per squadre: l'account è uno solo, senza utenti e permessi diversi.</li>
+          <li>Non è per una rete di vendita: è pensata per chi segue di persona clienti e vendite, da solo, in due o al massimo in tre. Quanti lavorano nei campi, in cantina o in laboratorio non conta. L'account è uno solo, senza utenti e permessi diversi.</li>
           <li>Non è un negozio online.</li>
           <li>Non c'è per iPhone, iPad e Mac.</li>
           <li>Non si usa dal browser.</li>
