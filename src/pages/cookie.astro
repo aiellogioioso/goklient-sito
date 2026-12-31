@@ -1,0 +1,59 @@
+---
+// Cookie policy. Il controllo di LegalBlink chiede un collegamento a questa pagina nel piede del sito.
+// Il testo definitivo e' quello di LegalBlink, mostrato con l'iframe che LegalBlink fornisce (codice mandato da Eugenio
+// il 20/12/2026): cosi' resta sempre uguale a quello aggiornato da loro. Lo script del banner (loader.js) e il link
+// "Aggiorna le preferenze sui cookie" servono solo se il sito usa cookie di profilazione: oggi no, quindi non ci sono.
+// Niente riassunto "In breve" scritto da noi: il testo di LegalBlink dice che il sito rilascia cookie tecnici, e
+// l'iframe stesso carica risorse da app.legalblink.it. Vale solo il loro testo.
+// Il sito non conta le visite: se un giorno si aggiunge uno strumento, vanno aggiornati prima i testi legali.
+// Nessun banner: se servira', lo prepara lo studio legale (CLAUDE.md).
+import Base from '../layouts/Base.astro';
+---
+<Base
+  title="Cookie - goKlient"
+  description="Quali cookie usa il sito goklient.app: la cookie policy di goKlient S.R.L."
+>
+  <section class="section section--brand lg-hero">
+    <div class="container container--narrow">
+      <span class="eyebrow">I tuoi dati</span>
+      <h1>Cookie</h1>
+      <p class="lead">Quali cookie usa questo sito.</p>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container--narrow">
+      <h2>Cookie policy</h2>
+      <iframe
+        class="lg-policy"
+        src="https://app.legalblink.it/api/documents/6b095f8dd930720023f5cc0b/cookie-policy-it"
+        title="Cookie policy di goKlient S.R.L."
+        loading="lazy"
+      ></iframe>
+      <p class="muted">
+        Non si legge bene?{' '}
+        <a href="https://app.legalblink.it/api/documents/6b095f8dd930720023f5cc0b/cookie-policy-it" target="_blank" rel="noopener">Apri la cookie policy in una pagina a parte</a>.
+      </p>
+
+      <p class="muted lg-links">
+        <a href="/privacy">Informativa sulla privacy</a> · <a href="/condizioni">Condizioni d'uso</a>
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lg-hero h1 { margin-bottom: 0.3em; }
+  .lg-hero .lead { margin: 0; }
+  .lg-links { margin-top: 32px; }
+  .lg-policy {
+    display: block;
+    width: 100%;
+    height: 80vh;
+    min-height: 480px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-sm);
+    background: #fff;
+    margin-bottom: 8px;
+  }
+</style>
