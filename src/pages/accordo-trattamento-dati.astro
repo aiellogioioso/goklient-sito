@@ -1,0 +1,37 @@
+---
+// Allegato A alle Condizioni d'uso: Accordo art. 28 GDPR. Indirizzo citato nelle Condizioni: non cambiare.
+// Testo dello studio legale, identico al docx: lo genera _docs/legali/gen_html_sito.py nel repository dell'app.
+// Non correggere il testo qui: si rigenera dal documento.
+import Base from '../layouts/Base.astro';
+import testo from '../legali/accordo.html?raw';
+---
+<Base
+  title="Accordo sul trattamento dei dati - goKlient"
+  description="Allegato alle condizioni d'uso: come goKlient conserva nel cloud, per tuo conto, i dati dei tuoi clienti (art. 28 GDPR)."
+>
+  <section class="section section--brand lg-hero">
+    <div class="container container--narrow">
+      <span class="eyebrow">Allegato A alle condizioni d'uso</span>
+      <h1>Accordo sul trattamento dei dati (art. 28 GDPR)</h1>
+    </div>
+  </section>
+
+  <section class="section section--tight">
+    <div class="container container--narrow">
+      <div class="lg-testo" set:html={testo} />
+      <p class="muted lg-links"><a href="/condizioni">Condizioni d'uso</a> · <a href="/privacy">Informativa sulla privacy</a></p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .lg-hero h1 { margin: 0; }
+  .lg-testo :global(h2) { margin-top: 1.6em; scroll-margin-top: 80px; }
+  .lg-testo :global(h3) { margin-top: 1.2em; font-size: 1.15rem; scroll-margin-top: 80px; }
+  .lg-testo :global(ul) { padding-left: 1.3em; }
+  .lg-testo :global(li) { margin-bottom: 0.4em; }
+  .lg-testo :global(.lg-data) { color: var(--muted, inherit); }
+  .lg-testo :global(p), .lg-testo :global(li) { overflow-wrap: anywhere; }
+  .lg-testo :global(span.placeholder) { display: inline; padding: 1px 6px; margin: 0; }
+  .lg-links { margin-top: 32px; }
+</style>
