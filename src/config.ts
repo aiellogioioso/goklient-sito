@@ -34,7 +34,36 @@ export const config = {
 
   /** Testimonianze: Eugenio ne sta raccogliendo due, con liberatoria. Compaiono in Home e, se `chiave` e' quella di
    *  un mestiere (es. 'vino', 'impianti': vedi src/data/mestieri.ts), anche nella pagina di quel mestiere. */
-  testimonianze: [] as { nome: string; mestiere: string; zona: string; frase: string; anteprima?: boolean; chiave?: string }[],
+  testimonianze: [
+    {
+      nome: 'Marco',
+      mestiere: 'vinificatore indipendente',
+      zona: 'Faedis (UD)',
+      chiave: 'vino',
+      frase: "Uso goKlient ogni giorno in cantina e nella nostra frasca, e lo porto anche alle fiere a cui partecipiamo. È utilissimo per salvare in un unico luogo i nuovi contatti e costruire un database da cui mandare facilmente email per ricontattarli o newsletter, in cui informiamo i nostri clienti sulle nostre attività o su iniziative promozionali, con buoni risultati. Molte funzioni dell'app sono nate da quello che mi serviva nel lavoro, e in particolare per mantenere un contatto diretto e continuo con le persone che hanno apprezzato i nostri vini.",
+      legame: "Marco è il genero del fondatore di goKlient e collabora allo sviluppo dell'app fin dalla prima versione.",
+      foto: {
+        src: '/img/testimonianze/vigneti-marco.webp', w: 1000, h: 750,
+        alt: "I vigneti di Marco a Faedis in autunno: filari con le foglie gialle, un albero rosso e una collina a terrazze.",
+        didascalia: 'I vigneti di Marco, a Faedis.',
+      },
+      storia: [
+        { testo: "Marco produce vino nella cantina Blanc & Ben di Cecchini Marco, a Faedis (UD), e lo vende in Italia e all'estero, a privati, ristoranti ed enoteche." },
+        { testo: "goKlient è nato anche grazie a lui. Marco lo usa da quando l'app era ancora in sviluppo e ne ha seguito la crescita con lo sguardo di chi lavora e si relaziona ogni giorno con le persone. Ha individuato che cosa serviva in cantina o in fiera per raccogliere velocemente i dati dei visitatori, che cosa andava migliorato e che cosa mancava. Molte delle funzioni di oggi sono nate dalle sue proposte." },
+        { titolo: 'In cantina.', testo: "Marco tiene in goKlient la scheda di ogni cliente, con le note e le scadenze: per esempio chi richiamare per il riordino, le consegne da fissare, le annate da proporre. Anche il listino prezzi sta nell'app, insieme alle offerte commerciali, che si compongono nell'app e si salvano per riutilizzarle in occasioni successive." },
+        { titolo: 'In fiera.', testo: "Registra i contatti nuovi, anche fotografando il biglietto da visita. Dopo la fiera manda a ciascuno un'email, che può preparare prima, per ringraziare della visita o ricordare i propri prodotti. A questa può affiancare una newsletter diretta a tutta la clientela." },
+        { testo: "Mentre l'app cresce, Marco la usa ogni giorno sul lavoro, in azienda e alle fiere. È il collaudo più severo che si possa avere: se una cosa non va, lui lo dice subito." },
+      ],
+    },
+  ] as {
+    nome: string; mestiere: string; zona: string; frase: string; anteprima?: boolean; chiave?: string;
+    /** Legame con goKlient (parentela, collaborazione): si mostra sempre, anche in Home. */
+    legame?: string;
+    /** Racconto lungo: solo nella pagina del mestiere; in Home c'e' il collegamento. */
+    /** Foto: solo nella pagina del mestiere. */
+    foto?: { src: string; w: number; h: number; alt: string; didascalia: string };
+    storia?: { titolo?: string; testo: string }[];
+  }[],
 
   /** Motto: brief "Vicino ai miei clienti", schermata di avvio "Vicino ai tuoi clienti" [da decidere con Eugenio]. */
   motto: 'Vicino ai miei clienti',
