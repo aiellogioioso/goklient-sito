@@ -15,7 +15,7 @@ import { trovaFaq, faqHome, type Faq } from '../data/faq';
 
 const title = 'App per gestire clienti, scadenze e preventivi - goKlient';
 const description =
-  "L'app per artigiani, produttori, commercianti e professionisti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
+  "L'app per artigiani, produttori, negozi e agenti: clienti, scadenze, listino, proposte d'ordine e preventivi in PDF. Prova gratis 30 giorni.";
 // Scheda della societa' e dell'app per Google (piano SEO del 04/12/2026, nota 74 punto 7).
 // Solo dati gia' scritti sul sito: societa' e prezzi da config. Niente valutazioni o recensioni.
 const sitoHome = Astro.site ?? new URL('https://www.goklient.app');
@@ -139,7 +139,7 @@ const cinque = [
 // 1.6 I dati dei tuoi clienti restano tuoi: punti del Completo, parola per parola.
 // ATTENZIONE (brief, riga 456): sul cloud si dice solo cio' che sta nell'ultimo punto, niente "cifrati con la tua chiave".
 const puntiDati = [
-  `Il tuo archivio vive sui tuoi apparecchi (telefono e tablet Android${config.windowsDisponibile ? ' e computer Windows' : ''}). Se attivi il cloud, è separato da quello di ogni altro account goKlient: chi ha un altro account non vede i tuoi clienti. Chi usa goKlient con il tuo account, per esempio un collaboratore sul suo apparecchio, li vede tutti.`,
+  `Il tuo archivio vive sui tuoi apparecchi (telefono e tablet Android${config.windowsDisponibile ? ' e computer Windows' : ''}). Se attivi il cloud, è separato da quello di ogni altro account goKlient: chi ha un altro account non vede i tuoi clienti. Chi usa goKlient con il tuo account, per esempio chi lavora con te, sul suo apparecchio, li vede tutti.`,
   'La copia di sicurezza su file è cifrata: non si legge aprendola con un altro programma, ma va custodita come un documento con i dati dei tuoi clienti.',
   'La password della tua casella di posta non viaggia mai nel cloud.',
   'Chi ti chiede per email di essere cancellato lo registri con "Elabora email ricevute": da quel momento gli invii di gruppo non lo raggiungono più.',
@@ -179,7 +179,7 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   <section class="section section--brand hero" aria-labelledby="hero-title">
     <div class="container hero__grid">
       <div class="hero__text">
-        <span class="eyebrow">Per artigiani, produttori, negozi e agenti</span>
+        <span class="eyebrow">Artigiani, produttori, negozi, agenti: se i clienti li segui tu</span>
         <h1 id="hero-title">I tuoi clienti, sempre a portata di mano.</h1>
         <p class="lead hero__sub">
           Contatti, scadenze, proposte d'ordine, preventivi ed email in una sola app.{' '}
@@ -303,8 +303,11 @@ const domande = faqHome.map((n) => trovaFaq(n)).filter((f): f is Faq => Boolean(
   <section class="section" aria-labelledby="cinque-title">
     <div class="container">
       <div class="section-head section-head--center">
-        <h2 id="cinque-title">Cinque cose che goKlient fa per te</h2>
-        <p class="lead">Semplici, ogni giorno.</p>
+        <h2 id="cinque-title">Cinque strumenti? Ne basta uno.</h2>
+        <p class="lead">
+          La rubrica per i clienti, il calendario per le scadenze, un foglio per il listino, un documento per i preventivi,
+          la posta per le lettere. Con goKlient è tutto in una sola app.
+        </p>
       </div>
 
       <div class="feats-wrap">

@@ -6,8 +6,9 @@ import { readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import sharp from 'sharp';
 
-/** Larghezze per cartella: la piu' piccola per i computer, la piu' grande per i telefoni (schermi a 3 punti per pixel). */
-export const larghezze = { schermate: [480, 700], lettere: [700, 1000] } as const;
+/** Larghezze per cartella. Schermate: 480 per i computer e gli schermi a 2 punti per pixel, 640 per i telefoni Android
+ *  (360-412 px di larghezza), 700 per gli iPhone a 3 punti. Lettere: 700 per i computer, 1000 per i telefoni. */
+export const larghezze = { schermate: [480, 640, 700], lettere: [700, 1000] } as const;
 export type Cartella = keyof typeof larghezze;
 
 export const cartellaImmagini = (cartella: string) => join(process.cwd(), 'public', 'img', cartella);
