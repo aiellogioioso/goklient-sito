@@ -1,0 +1,357 @@
+---
+// Area cliente (note 97, 98, 104, 105 della sessione dell'app; Condizioni 5.3 e 5.4).
+// Entri con l'account goKlient; il server dice lo stato (fase "stato", nota 113). Disdetta e riattivazione si fanno
+// qui (fasi "disdetta" e "riattiva"); il cambio della carta apre la pagina di pagamento di Stripe (fase "carta"), che
+// torna da sola su /account?esito=carta. Niente portale di Stripe per i clienti (note 111-113).
+// Il recesso (fase "recesso") compare solo se il server da' recessoPossibileFino. I messaggi di rifiuto li scrive il server.
+import Base from '../layouts/Base.astro';
+import { config } from '../config';
+
+const title = 'Il tuo account - goKlient';
+const description = "Area cliente di goKlient: vedi il tuo abbonamento, cambia la carta, disdici o recedi dal contratto.";
+---
+<Base title={title} description={description} finalBlock={false} noindex>
+  <section class="section section--brand ac-hero" aria-labelledby="ac-title">
+    <div class="container container--narrow">
+      <h1 id="ac-title">Il tuo account goKlient</h1>
+      <p class="lead">Qui vedi il tuo abbonamento, cambi la carta o lo disdici.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-label="Area cliente">
+    <div class="container container--narrow ac" data-config={JSON.stringify(config.accesso)}>
+
+      <noscript>
+        <p class="card ac-msg">Per usare l'area cliente serve il JavaScript attivo nel browser.</p>
+      </noscript>
+
+      <!-- Accesso -->
+      <div class="card" id="passo-accesso">
+        <h2>Entra con il tuo account goKlient</h2>
+        <div id="fuori">
+          <p>Usa la stessa email e la stessa password dell'app.</p>
+          <button type="button" class="btn btn--primary ac-btn" id="entra" disabled>Entra</button>
+        </div>
+        <div id="dentro" hidden>
+          <p>Sei entrato come <strong id="chi"></strong>. <button type="button" class="ac-link" id="esci">Esci</button></p>
+        </div>
+      </div>
+
+      <p class="ac-msg ac-msg--ok ac-esito" id="esito" role="status" hidden></p>
+      <p class="ac-msg ac-msg--warn" id="avviso" role="alert" hidden></p>
+
+      <!-- Abbonamento -->
+      <div class="card" id="abbonamento" hidden>
+        <h2>Il tuo abbonamento</h2>
+        <p id="ab-stato"></p>
+        <p id="ab-prova" hidden></p>
+        <p id="ab-compra" hidden><a class="btn btn--primary ac-btn" href="/abbonati">Abbonati</a></p>
+        <p id="ab-carta" hidden></p>
+        <div id="ab-azioni" class="ac-azioni" hidden>
+          <button type="button" class="btn btn--ghost ac-btn" id="carta">Cambia la carta</button>
+          <button type="button" class="btn btn--ghost ac-btn" id="disdici" hidden>Disdici l'abbonamento</button>
+          <button type="button" class="btn btn--primary ac-btn" id="riattiva" hidden>Riattiva l'abbonamento</button>
+        </div>
+        <p class="small" id="nota-carta" hidden>La carta si cambia su una pagina sicura di Stripe; alla fine torni qui da solo.</p>
+
+        <!-- Conferma della disdetta, in due passi -->
+        <div class="ac-conferma" id="conferma-disdetta" role="group" aria-labelledby="cd-testo" hidden>
+          <p id="cd-testo"></p>
+          <div class="ac-azioni">
+            <button type="button" class="btn btn--primary ac-btn" id="cd-si">Sì, disdici</button>
+            <button type="button" class="btn btn--ghost ac-btn" id="cd-no">No, tienilo</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Recesso: solo se il server dice fino a quando si puo' (consumatori, 14 giorni dalla conclusione del contratto) -->
+      <div class="card ac-recesso" id="recesso" hidden>
+        <h2>Diritto di recesso</h2>
+        <p>Hai comprato senza partita IVA: puoi recedere dal contratto senza dare motivazioni fino al <strong id="rec-fino"></strong>{' '}compreso. L'abbonamento si chiude subito e, se hai già pagato, ti rimborsiamo l'intero importo sullo stesso mezzo
+          di pagamento.</p>
+        <button type="button" class="btn btn--ghost ac-btn" id="rec-apri">Recedi dal contratto qui</button>
+
+        <form id="rec-modulo" class="ac-form" novalidate hidden>
+          <p>Controlla i dati e premi "Conferma recesso". Ti mandiamo per email una ricevuta con il contenuto del recesso,
+            la data e l'ora.</p>
+          <p>Abbonamento: <strong id="rec-piano"></strong></p>
+          <label class="ac-field" for="rec-nome">Nome e cognome
+            <input id="rec-nome" name="nome" autocomplete="name" required />
+          </label>
+          <label class="ac-field" for="rec-email">La ricevuta arriva all'email del tuo account. Vuoi riceverla anche a un altro
+            indirizzo? (facoltativo)
+            <input id="rec-email" name="email" type="email" autocomplete="email" />
+          </label>
+          <button type="submit" class="btn btn--primary ac-btn" id="rec-conferma">Conferma recesso</button>
+        </form>
+
+        <p class="small">Puoi anche usare il modulo che trovi in fondo alle <a href="/condizioni">condizioni d'uso</a>.</p>
+      </div>
+
+      <p class="small ac-fondo">Vuoi eliminare l'account e i dati nel cloud? <a href="/elimina-account">Ecco come fare</a>.</p>
+    </div>
+  </section>
+</Base>
+
+<script>
+  import { Accesso, messaggioPer, type ConfigAccesso, type Risposta } from '../scripts/accesso';
+
+  const radice = document.querySelector<HTMLElement>('.ac')!;
+  const cfg = JSON.parse(radice.dataset.config!) as ConfigAccesso;
+  const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
+  const avviso = $('avviso');
+  const accesso = new Accesso(cfg);
+
+  const dataIt = (iso: string) => {
+    const [a, m, g] = iso.slice(0, 10).split('-');
+    return `${g}/${m}/${a}`;
+  };
+  const quandoIt = (iso: string) => {
+    const d = new Date(iso);
+    const g = d.toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Rome' });
+    const o = d.toLocaleTimeString('it-IT', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Rome' });
+    return `${g} alle ${o}`;
+  };
+  const nomePiano = (p: unknown) => (p === 'annuale' ? 'annuale' : p === 'mensile' ? 'mensile' : '');
+
+  function mostraAvviso(testo: string) {
+    avviso.textContent = testo;
+    avviso.hidden = false;
+    avviso.scrollIntoView({ block: 'center' });
+  }
+
+  function fuori(testo?: string) {
+    $('fuori').hidden = false;
+    $('dentro').hidden = true;
+    $('abbonamento').hidden = true;
+    $('recesso').hidden = true;
+    if (testo) mostraAvviso(testo);
+  }
+
+  let ultimoStato: Risposta | null = null;
+
+  function mostraEsito(testo: string) {
+    $('esito').textContent = testo;
+    $('esito').hidden = false;
+  }
+
+  // Sezione Abbonamento dalla risposta di "stato" (nota 113)
+  function mostraStato(st: Risposta) {
+    ultimoStato = st;
+    const s = $('ab-stato');
+    $('ab-prova').hidden = true;
+    $('ab-compra').hidden = true;
+    $('ab-azioni').hidden = true;
+    $('nota-carta').hidden = true;
+    $('ab-carta').hidden = true;
+    $('conferma-disdetta').hidden = true;
+    if (!(st.http === 200 && st.status === 'ok')) {
+      s.textContent = 'In questo momento non riusciamo a leggere il tuo abbonamento. Riprova fra qualche minuto.';
+      return;
+    }
+    const piano = nomePiano(st.piano);
+    const scad = typeof st.scadenzaAbbonamento === 'string' ? dataIt(st.scadenzaAbbonamento) : '';
+    const prova = typeof st.scadenzaProva === 'string' ? dataIt(st.scadenzaProva) : '';
+    if (st.abbonato) {
+      const quale = piano ? `Abbonamento ${piano}.` : 'Abbonamento attivo.';
+      if (st.disdettaAFinePeriodo) s.textContent = `${quale} Hai disdetto: goKlient resta attivo fino al ${scad}, poi non si rinnova.`;
+      else if (prova) s.textContent = `${quale} Sei nei giorni gratuiti fino al ${prova}: il primo addebito sarà il ${prova}.`;
+      else s.textContent = scad ? `${quale} Si rinnova il ${scad}.` : quale;
+      $('ab-azioni').hidden = false;
+      $('nota-carta').hidden = false;
+      const c = st.carta as { marca?: string; ultime4?: string; scadenza?: string } | null | undefined;
+      if (c && c.ultime4) {
+        const marche: Record<string, string> = { visa: 'Visa', mastercard: 'Mastercard', amex: 'American Express', maestro: 'Maestro', discover: 'Discover', diners: 'Diners', jcb: 'JCB', unionpay: 'UnionPay' };
+        const marca = c.marca ? (marche[c.marca] ?? c.marca.charAt(0).toUpperCase() + c.marca.slice(1)) : 'Carta';
+        $('ab-carta').textContent = `Carta attuale: ${marca} che finisce con ${c.ultime4}${c.scadenza ? `, scade ${c.scadenza}` : ''}.`;
+        $('ab-carta').hidden = false;
+      }
+      $('disdici').hidden = !!st.disdettaAFinePeriodo;
+      $('riattiva').hidden = !st.disdettaAFinePeriodo;
+    } else {
+      s.textContent = 'Non hai un abbonamento attivo.';
+      $('ab-compra').hidden = false;
+      if (prova) {
+        $('ab-prova').textContent = `Sei in prova fino al ${prova}. Se ti abboni ora, il primo addebito sarà il ${prova}.`;
+        $('ab-prova').hidden = false;
+      }
+    }
+
+    // Recesso: solo se il server da' una data futura
+    const fino = typeof st.recessoPossibileFino === 'string' ? new Date(st.recessoPossibileFino) : null;
+    $('recesso').hidden = true;
+    if (st.abbonato && fino && !isNaN(fino.getTime()) && fino.getTime() > Date.now()) {
+      // Il server da' la mezzanotte che chiude l'ultimo giorno utile: si mostra il giorno prima (nota 122, punto 3)
+      $('rec-fino').textContent = new Date(fino.getTime() - 1000).toLocaleDateString('it-IT', { day: '2-digit', month: '2-digit', year: 'numeric', timeZone: 'Europe/Rome' });
+      $('rec-piano').textContent = piano ? `goKlient Professional, ${piano}` : 'goKlient Professional';
+      $('recesso').hidden = false;
+    }
+  }
+
+  async function aggiornaStato() {
+    const st = await accesso.chiama({ fase: 'stato' });
+    if (st.http === 401) return fuori(messaggioPer(st));
+    mostraStato(st);
+  }
+
+  async function avvia() {
+    let account = null;
+    try {
+      account = await accesso.avvia();
+    } catch {
+      mostraAvviso("L'accesso non è riuscito. Riprova.");
+    }
+    $<HTMLButtonElement>('entra').disabled = false;
+    if (!account) return;
+
+    $('fuori').hidden = true;
+    $('dentro').hidden = false;
+    $('chi').textContent = account.username || account.name || '';
+    $('abbonamento').hidden = false;
+    await aggiornaStato();
+  }
+
+  $('entra').addEventListener('click', () => accesso.entra());
+  $('esci').addEventListener('click', () => accesso.esci());
+
+  // Risposta comune ai comandi: rifiuti e accesso scaduto
+  function rifiuto(r: Risposta) {
+    if (r.http === 401) return fuori(messaggioPer(r));
+    if (r.code === 'senza_abbonamento') return aggiornaStato();
+    mostraAvviso(messaggioPer(r));
+  }
+  const ok = (r: Risposta) => r.http === 200 && r.status === 'ok';
+
+  // Cambio della carta: pagina di pagamento di Stripe, che torna da sola su /account?esito=carta
+  $('carta').addEventListener('click', async () => {
+    avviso.hidden = true;
+    const b = $<HTMLButtonElement>('carta');
+    b.disabled = true;
+    const r = await accesso.chiama({ fase: 'carta' });
+    if (ok(r) && typeof r.url === 'string') { window.location.href = r.url; return; }
+    b.disabled = false;
+    rifiuto(r);
+  });
+
+  // Disdetta in due passi, sulla pagina
+  $('disdici').addEventListener('click', () => {
+    avviso.hidden = true;
+    $('esito').hidden = true;
+    const scad = typeof ultimoStato?.scadenzaAbbonamento === 'string' ? dataIt(ultimoStato.scadenzaAbbonamento) : '';
+    $('cd-testo').textContent = scad
+      ? `Vuoi davvero disdire? goKlient resta attivo fino al ${scad}, poi non si rinnova. Puoi riattivarlo fino a quel giorno.`
+      : 'Vuoi davvero disdire? goKlient resta attivo fino alla fine del periodo già pagato, poi non si rinnova.';
+    $('ab-azioni').hidden = true;
+    $('conferma-disdetta').hidden = false;
+    $<HTMLButtonElement>('cd-no').focus();
+  });
+  $('cd-no').addEventListener('click', () => {
+    $('conferma-disdetta').hidden = true;
+    $('ab-azioni').hidden = false;
+  });
+  $('cd-si').addEventListener('click', async () => {
+    const b = $<HTMLButtonElement>('cd-si');
+    b.disabled = true;
+    const r = await accesso.chiama({ fase: 'disdetta' });
+    b.disabled = false;
+    if (ok(r)) {
+      const fine = typeof r.fineAbbonamento === 'string' ? ` fino al ${dataIt(r.fineAbbonamento)}` : ' fino alla fine del periodo già pagato';
+      mostraEsito(`Hai disdetto: goKlient resta attivo${fine}, poi non si rinnova.`);
+      return aggiornaStato();
+    }
+    $('conferma-disdetta').hidden = true;
+    $('ab-azioni').hidden = false;
+    rifiuto(r);
+  });
+
+  // Riattivazione: un passo solo, non toglie niente
+  $('riattiva').addEventListener('click', async () => {
+    avviso.hidden = true;
+    const b = $<HTMLButtonElement>('riattiva');
+    b.disabled = true;
+    const r = await accesso.chiama({ fase: 'riattiva' });
+    b.disabled = false;
+    if (ok(r)) {
+      mostraEsito("L'abbonamento è di nuovo attivo: si rinnova come prima.");
+      return aggiornaStato();
+    }
+    rifiuto(r);
+  });
+
+  // Ritorno dalla pagina della carta
+  if (new URLSearchParams(location.search).get('esito') === 'carta') mostraEsito('La carta è aggiornata.');
+
+  // Recesso in due passi: "Recedi dal contratto qui", poi "Conferma recesso"
+  $('rec-apri').addEventListener('click', () => {
+    $('rec-apri').hidden = true;
+    $('rec-modulo').hidden = false;
+    $<HTMLInputElement>('rec-nome').focus();
+  });
+
+  $('rec-modulo').addEventListener('submit', async (ev) => {
+    ev.preventDefault();
+    avviso.hidden = true;
+    const nome = $<HTMLInputElement>('rec-nome').value.trim();
+    const email = $<HTMLInputElement>('rec-email').value.trim();
+    if (!nome) { $('rec-nome').focus(); return mostraAvviso('Scrivi il tuo nome e cognome.'); }
+    if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { $('rec-email').focus(); return mostraAvviso("Controlla l'indirizzo email, oppure lascia vuoto il campo."); }
+
+    const b = $<HTMLButtonElement>('rec-conferma');
+    b.disabled = true;
+    b.textContent = 'Un momento…';
+    const corpo: Record<string, unknown> = { fase: 'recesso', nome };
+    if (email) corpo.email = email;
+    const r = await accesso.chiama(corpo);
+    if (r.http === 200 && r.status === 'ok') {
+      // Testi della nota 122, punto 6: rimborso fatto, niente da rimborsare, rimborso in arrivo, in verifica
+      const quando = typeof r.registratoIl === 'string' ? ` il ${quandoIt(r.registratoIl)}` : '';
+      const conferma = ' Ti abbiamo mandato la conferma per email.';
+      let testo: string;
+      if (r.inVerifica) testo = `Richiesta di recesso ricevuta${quando}. La stiamo verificando: ti scriviamo entro due giorni lavorativi.`;
+      else if (typeof r.rimborso === 'string') testo = `Recesso registrato${quando}. L'abbonamento è chiuso. Ti abbiamo rimborsato ${r.rimborso} euro sullo stesso mezzo di pagamento.${conferma}`;
+      else if (r.rimborsoInArrivo) testo = `Recesso registrato${quando}. L'abbonamento è chiuso. Ti rimborsiamo l'intero importo entro 14 giorni da oggi e ti scriviamo quando parte.${conferma}`;
+      else testo = `Recesso registrato${quando}. L'abbonamento è chiuso. Non avevi ancora pagato niente: non c'è nessun addebito.${conferma}`;
+      mostraEsito(testo);
+      $('esito').scrollIntoView({ block: 'center' });
+      return aggiornaStato();
+    }
+    b.disabled = false;
+    b.textContent = 'Conferma recesso';
+    if (r.http === 401) return fuori(messaggioPer(r));
+    if (r.http === 500 || (r.http === 503 && !r.messaggio)) {
+      return mostraAvviso('Non siamo riusciti a confermare la richiesta. Riprova fra qualche minuto: se era già arrivata, non viene ripetuta.');
+    }
+    mostraAvviso(messaggioPer(r));
+  });
+
+  // Tornando indietro da Stripe con la freccia del browser, la pagina puo' riapparire com'era (pulsante gia'
+  // premuto e disattivato): in quel caso la si ricarica, cosi' tutto riparte pulito.
+  window.addEventListener('pageshow', (e) => { if (e.persisted) location.reload(); });
+
+  avvia();
+</script>
+
+<style>
+  .ac button:disabled { opacity: 0.55; cursor: not-allowed; }
+  .ac [hidden] { display: none !important; }
+  .ac-hero h1 { margin-bottom: 0.3em; }
+  .ac { display: grid; gap: 20px; }
+  .ac h2 { font-size: 1.25rem; margin: 0 0 0.6em; }
+  .ac-btn { min-height: 48px; width: 100%; justify-content: center; }
+  @media (min-width: 640px) { .ac-btn { width: auto; } }
+  .ac-link { background: none; border: 0; padding: 8px 4px; min-height: 44px; color: var(--brand-strong); text-decoration: underline; font: inherit; cursor: pointer; }
+  .ac-form { display: grid; gap: 4px; margin-top: 12px; }
+  .ac-field { display: grid; gap: 6px; margin-bottom: 14px; font-weight: 600; }
+  .ac-field input { font: inherit; font-weight: 400; min-height: 48px; padding: 10px 12px; border: 1px solid var(--ink-3); border-radius: var(--radius-sm); background: var(--surface); color: var(--ink); width: 100%; box-sizing: border-box; }
+  .ac-field input:focus { outline: 3px solid var(--brand-light); border-color: var(--brand-strong); }
+  .ac-msg h3 { font-size: 1.1rem; margin: 0 0 0.4em; }
+  .ac-msg--ok { border-left: 6px solid var(--green); padding: 12px 14px; margin-top: 12px; }
+  .ac-msg--warn { border-left: 6px solid var(--orange); padding: 12px 14px; background: var(--surface-2); border-radius: var(--radius-sm); margin: 0; }
+  .ac-recesso p { overflow-wrap: anywhere; }
+  .ac-fondo { margin: 0; }
+  .ac-azioni { display: grid; gap: 10px; margin: 8px 0 12px; }
+  @media (min-width: 640px) { .ac-azioni { display: flex; flex-wrap: wrap; } }
+  .ac-esito { margin: 0; background: var(--surface); border-radius: var(--radius-sm); }
+  .ac-conferma { border: 2px solid var(--orange); border-radius: var(--radius-sm); padding: 12px 14px; margin-top: 8px; }
+  .ac-conferma p { margin: 0 0 8px; font-weight: 600; }
+</style>

@@ -39,6 +39,16 @@ export const config = {
   /** Motto: brief "Vicino ai miei clienti", schermata di avvio "Vicino ai tuoi clienti" [da decidere con Eugenio]. */
   motto: 'Vicino ai miei clienti',
 
+  /** Acquisto e area cliente (/abbonati, /account). Dati dell'applicazione "goKlient Sito" in Entra (nota 96
+   *  della sessione dell'app, 09/12/2026): nessuno e' un segreto. L'indirizzo di ritorno e' la pagina stessa. */
+  accesso: {
+    clientId: '1cc87b0c-e9a8-46bf-9ab7-0dfc7a7d32b5',
+    authority: 'https://goklient.ciamlogin.com/ed6e624c-d28e-4597-a8d7-65dac7c4650e/v2.0',
+    knownAuthorities: ['goklient.ciamlogin.com'],
+    scope: 'api://0cc06c00-8bb5-464b-a656-238ca4bdcb38/sync.access',
+    api: 'https://func-goklient-sync.azurewebsites.net/api/abbonamento',
+  },
+
   /** Prezzi (decisione del 27/10/2026). L'annuale e' da ricontrollare: 10 x 9,75 = 97,50, non 98,28. */
   prezzi: {
     mensile: { imponibile: '9,75', ivato: '11,90' },
