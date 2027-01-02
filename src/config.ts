@@ -48,7 +48,7 @@ export const config = {
         didascalia: 'I vigneti di Marco, a Faedis.',
       },
       storia: [
-        { testo: "Marco produce vino nella cantina Blanc & Ben di Cecchini Marco, a Faedis (UD), e lo vende in Italia e all'estero, a privati, ristoranti ed enoteche." },
+        { testo: "Marco produce vino nell'Azienda Agricola Cecchini Marco, a Faedis (UD), e lo vende in Italia e all'estero, a privati, ristoranti ed enoteche." },
         { testo: "goKlient è nato anche grazie a lui. Marco lo usa da quando l'app era ancora in sviluppo e ne ha seguito la crescita con lo sguardo di chi lavora e si relaziona ogni giorno con le persone. Ha individuato che cosa serviva in cantina o in fiera per raccogliere velocemente i dati dei visitatori, che cosa andava migliorato e che cosa mancava. Molte delle funzioni di oggi sono nate dalle sue proposte." },
         { titolo: 'In cantina.', testo: "Marco tiene in goKlient la scheda di ogni cliente, con le note e le scadenze: per esempio chi richiamare per il riordino, le consegne da fissare, le annate da proporre. Anche il listino prezzi sta nell'app, insieme alle offerte commerciali, che si compongono nell'app e si salvano per riutilizzarle in occasioni successive." },
         { titolo: 'In fiera.', testo: "Registra i contatti nuovi, anche fotografando il biglietto da visita. Dopo la fiera manda a ciascuno un'email, che può preparare prima, per ringraziare della visita o ricordare i propri prodotti. A questa può affiancare una newsletter diretta a tutta la clientela." },
